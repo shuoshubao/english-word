@@ -1,45 +1,33 @@
-// 词库目录: 从 unpkg 上的 dict-data npm 包加载
-// 1. 请求 /dict-data/package.json 拿最新版本号
-// 2. 请求 /dict-data@{version}/books/meta.json 拿书本信息
-// 3. 按需请求 /dict-data@{version}/words/{path} 拿单词详情
-const CDN = 'https://unpkg.com';
-const PACKAGE = 'dict-data';
+// 词库目录与词条: 统一走 utils/request.js 从 unpkg 的 dict-data 包加载
+import { fetchDictData } from '@/utils/request';
 
-// 展示顺序沿用旧版倒序(小学放最后); 词书数据里已没有 PTE
+// 展示顺序沿用旧版倒序(小学放最后)
 export const stages = ['CET6', 'CET4', '高中', '初中', '小学'];
 
-const STAGE_BY_PREFIX = { primary: '小学', junior: '初中', senior: '高中' };
-const CATEGORY_BY_PREFIX = { primary: 'primary', junior: 'middle', senior: 'high' };
+// 词书路径前缀 -> 阶段名 / 单词 id 前缀(单词 id 沿用词根数据的 category__word 格式)
+const BOOK_TYPES = {
+    primary: { stage: '小学', category: 'primary' },
+    junior: { stage: '初中', category: 'middle' },
+    senior: { stage: '高中', category: 'high' },
+    cet4: { stage: 'CET4', category: 'cet4' },
+    cet6: { stage: 'CET6', category: 'cet6' }
+};
 
-// 最新版本号
-export const getLatestVersion = async () => {
-    const response = await fetch(`${CDN}/${PACKAGE}/package.json`);
-    const pkg = await response.json();
-    return pkg.version;
+// cet/4-x、cet/6-x -> cet4/cet6, 其余取路径首段
+const typeOf = id => {
+    const [prefix, name] = id.split('/');
+    return prefix === 'cet' ? `cet${name[0]}` : prefix;
 };
 
 // meta 条目 -> 词书对象(id 与 meta.json 路径一致, 不含 .json 后缀)
 const toBook = item => {
-    const [prefix, file] = item.path.split('/');
-    const name = file.replace(/\.json$/, '');
-    const isCet6 = prefix === 'cet' && name.split('-')[0] === '6';
-    const stage = prefix === 'cet' ? (isCet6 ? 'CET6' : 'CET4') : STAGE_BY_PREFIX[prefix];
-    const category = prefix === 'cet' ? (isCet6 ? 'cet6' : 'cet4') : CATEGORY_BY_PREFIX[prefix];
-    return {
-        id: item.path.replace(/\.json$/, ''),
-        title: item.title,
-        wordCount: item.count,
-        path: item.path,
-        stage,
-        category
-    };
+    const id = item.path.replace(/\.json$/, '');
+    return { id, title: item.title, wordCount: item.count, path: item.path, ...BOOK_TYPES[typeOf(id)] };
 };
 
 // 词书目录
 export const getVocabularyCatalog = async () => {
-    const version = await getLatestVersion();
-    const response = await fetch(`${CDN}/${PACKAGE}@${version}/books/meta.json`);
-    const meta = await response.json();
+    const meta = await fetchDictData('books/meta.json');
     return meta.map(toBook);
 };
 
@@ -48,20 +36,16 @@ export const getBookById = async bookId => {
     return catalog.find(book => book.id === bookId) ?? null;
 };
 
-// 拉取一本词书的完整词条, 并补上运行期字段(id/category/categoryLabel)
+// 拉取一本词书的完整词条, 补上运行期字段(id/bookId)
 export const loadBookWords = async bookId => {
     const book = await getBookById(bookId);
     if (!book) {
         return [];
     }
-    const version = await getLatestVersion();
-    const response = await fetch(`${CDN}/${PACKAGE}@${version}/words/${book.path}`);
-    const wordMap = await response.json();
+    const wordMap = await fetchDictData(`words/${book.path}`);
     return Object.values(wordMap).map(item => ({
         ...item,
         id: `${book.category}__${item.word}`,
-        bookId: book.id,
-        category: book.category,
-        categoryLabel: book.stage
+        bookId: book.id
     }));
 };
