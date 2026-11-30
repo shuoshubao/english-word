@@ -1,9 +1,8 @@
 // 主题分类词表加载: 按 word 跨词书查完整词条, 跨书合并去重
 import topicList from '@/data/topic/index';
-import { vocabularyCatalog } from '@/data/catalog';
+import { getVocabularyCatalog } from '@/data/catalog';
 import { getBookWords, ensureStages } from '@/utils/words';
-import * as stateStore from '@/utils/state';
-import { hasRecord } from '@/utils/records';
+import { getWordProgress, whenReady } from '@/utils/state';
 
 let builtIndex = null; // word(lowercase) -> 合并后的词条
 
@@ -32,9 +31,10 @@ const mergeWord = (a, b) => {
 };
 
 // 构建全局 word -> 词条 索引(只对已加载的词书)
-const buildIndex = () => {
+const buildIndex = async () => {
+    const catalog = await getVocabularyCatalog();
     const index = {};
-    vocabularyCatalog.forEach(book => {
+    catalog.forEach(book => {
         const words = getBookWords(book.id);
         words.forEach(word => {
             const key = word.word.toLowerCase();
@@ -57,7 +57,7 @@ export const loadTopicCategory = async title => {
     if (!builtIndex) {
         console.log('[主题] 首次加载, 构建索引...');
         await ensureStages(['小学', '初中', '高中', 'CET4', 'CET6']);
-        builtIndex = buildIndex();
+        builtIndex = await buildIndex();
         console.log('[主题] 索引构建完成, 共', Object.keys(builtIndex).length, '词');
     }
     // 按分类 words 列表取词条, 保持分类顺序; 查不到的词跳过.
@@ -74,21 +74,21 @@ export const listTopics = () => topicList;
 export const listTopicsWithStats = async () => {
     if (!builtIndex) {
         await ensureStages(['小学', '初中', '高中', 'CET4', 'CET6']);
-        builtIndex = buildIndex();
+        builtIndex = await buildIndex();
     }
-    await stateStore.whenReady();
-    const state = stateStore.getState();
-    return topicList.map(item1 => {
-        const words = item1.words.map(item2 => builtIndex[item2.toLowerCase()]).filter(Boolean);
+    await whenReady();
+    return topicList.map(category => {
+        const words = category.words.map(item => builtIndex[item.toLowerCase()]).filter(Boolean);
         let known = 0;
         let unknown = 0;
         words.forEach(word => {
-            if (hasRecord(state.known, word.id)) {
+            const progress = getWordProgress(word.bookId, word.word);
+            if (progress?.status === 'known') {
                 known += 1;
-            } else if (hasRecord(state.unknown, word.id)) {
+            } else if (progress?.status === 'unknown') {
                 unknown += 1;
             }
         });
-        return { title: item1.title, count: words.length, known, unknown, unread: words.length - known - unknown };
+        return { title: category.title, count: words.length, known, unknown, unread: words.length - known - unknown };
     });
 };

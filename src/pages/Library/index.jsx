@@ -1,6 +1,7 @@
-import { stages, vocabularyCatalog } from '@/data/catalog';
-import { hasRecord } from '@/utils/records';
+import { stages } from '@/data/catalog';
 import { useLearningState } from '@/utils/useStore';
+import { useVocabularyCatalog } from '@/utils/useVocabularyCatalog';
+import { getWordProgress } from '@/utils/state';
 import { ensureStages, getBookWords } from '@/utils/words';
 import { Card, Divider, Progress, Segmented, Typography } from 'antd';
 import { useEffect, useState } from 'react';
@@ -12,6 +13,7 @@ const STAGE_KEY = 'EnglishWord:selected-stage';
 
 export default function Library() {
     const state = useLearningState();
+    const vocabularyCatalog = useVocabularyCatalog();
     const navigate = useNavigate();
     const [stage, setStage] = useState(() => localStorage.getItem(STAGE_KEY) || '小学');
     const [books, setBooks] = useState([]);
@@ -29,9 +31,10 @@ export default function Library() {
                     let known = 0;
                     let unknown = 0;
                     getBookWords(book.id).forEach(word => {
-                        if (hasRecord(state.known, word.id)) {
+                        const progress = getWordProgress(book.id, word.word);
+                        if (progress?.status === 'known') {
                             known += 1;
-                        } else if (hasRecord(state.unknown, word.id)) {
+                        } else if (progress?.status === 'unknown') {
                             unknown += 1;
                         }
                     });
@@ -53,7 +56,7 @@ export default function Library() {
         return () => {
             alive = false;
         };
-    }, [stage, state]);
+    }, [stage, state, vocabularyCatalog]);
 
     const selectStage = s => {
         localStorage.setItem(STAGE_KEY, s);

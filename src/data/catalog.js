@@ -11,17 +11,10 @@ export const stages = ['CET6', 'CET4', '高中', '初中', '小学'];
 const STAGE_BY_PREFIX = { primary: '小学', junior: '初中', senior: '高中' };
 const CATEGORY_BY_PREFIX = { primary: 'primary', junior: 'middle', senior: 'high' };
 
-const fetchJson = async url => {
-    const response = await fetch(url);
-    if (!response.ok) {
-        throw new Error(`请求词库数据失败: ${response.status} ${url}`);
-    }
-    return response.json();
-};
-
 // 最新版本号
 export const getLatestVersion = async () => {
-    const pkg = await fetchJson(`${CDN}/${PACKAGE}/package.json`);
+    const response = await fetch(`${CDN}/${PACKAGE}/package.json`);
+    const pkg = await response.json();
     return pkg.version;
 };
 
@@ -49,7 +42,8 @@ const toBook = item => {
 // 词书目录
 export const getVocabularyCatalog = async () => {
     const version = await getLatestVersion();
-    const meta = await fetchJson(`${CDN}/${PACKAGE}@${version}/books/meta.json`);
+    const response = await fetch(`${CDN}/${PACKAGE}@${version}/books/meta.json`);
+    const meta = await response.json();
     return meta.map(toBook);
 };
 
@@ -65,7 +59,8 @@ export const loadBookWords = async bookId => {
         return [];
     }
     const version = await getLatestVersion();
-    const wordMap = await fetchJson(`${CDN}/${PACKAGE}@${version}/words/${book.path}`);
+    const response = await fetch(`${CDN}/${PACKAGE}@${version}/words/${book.path}`);
+    const wordMap = await response.json();
     return Object.values(wordMap).map(item => ({
         ...item,
         id: `${book.category}__${item.word}`,

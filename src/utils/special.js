@@ -1,26 +1,32 @@
-// 特殊单词: 词条自带释义, 不依赖词书索引; id 保留原词书前缀以沿用学习记录
+// 特殊单词: 词条自带释义, 不依赖词书索引; 进度归属到 special 伪书
 import specialList from '@/data/special';
 import * as stateStore from '@/utils/state';
-import { hasRecord } from '@/utils/records';
+import { getWordProgress } from '@/utils/state';
+
+const SPECIAL_BOOK_ID = 'special';
 
 export const loadSpecialCategory = title => {
     const category = specialList.find(item => item.title === title);
-    return { category: category ?? null, words: category?.words ?? [] };
+    return {
+        category: category ?? null,
+        words: (category?.words ?? []).map(word => ({ ...word, bookId: SPECIAL_BOOK_ID }))
+    };
 };
 
 export const listSpecialWithStats = async () => {
     await stateStore.whenReady();
-    const state = stateStore.getState();
     return specialList.map(category => {
         let known = 0;
         let unknown = 0;
         category.words.forEach(word => {
-            if (hasRecord(state.known, word.id)) {
+            const progress = getWordProgress(SPECIAL_BOOK_ID, word.word);
+            if (progress?.status === 'known') {
                 known += 1;
-            } else if (hasRecord(state.unknown, word.id)) {
+            } else if (progress?.status === 'unknown') {
                 unknown += 1;
             }
         });
-        return { title: category.title, count: category.words.length, known, unknown, unread: category.words.length - known - unknown };
+        const count = category.words.length;
+        return { title: category.title, count, known, unknown, unread: count - known - unknown };
     });
 };

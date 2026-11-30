@@ -1,40 +1,56 @@
 import { Card, Empty } from 'antd';
+import { useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { stages, vocabularyCatalog } from '@/data/catalog';
+import { stages } from '@/data/catalog';
+import { getIndex } from '@/utils/state';
 import { useLearningState } from '@/utils/useStore';
+import { useVocabularyCatalog } from '@/utils/useVocabularyCatalog';
 
-// 记录 id 前缀(category) -> 阶段名
-const CATEGORY_STAGE = { primary: '小学', middle: '初中', high: '高中', cet4: 'CET4', cet6: 'CET6' };
-vocabularyCatalog.forEach(book => {
-    if (book.category) {
-        CATEGORY_STAGE[book.category] = book.stage;
-    }
-});
-
-// 每个阶段词汇总数
-const STAGE_TOTAL = {};
-vocabularyCatalog.forEach(book => {
-    STAGE_TOTAL[book.stage] = (STAGE_TOTAL[book.stage] || 0) + book.wordCount;
-});
-
-// 生词本 / 收藏 概览页: 按标记记录的 category 前缀统计各阶段数量
+// 生词本 / 收藏 概览页: 按词书所属阶段统计当前状态
 export default function Collection({ collection, emptyText }) {
-    const state = useLearningState();
+    useLearningState();
+    const index = getIndex();
     const navigate = useNavigate();
+    const vocabularyCatalog = useVocabularyCatalog();
 
-    const marked = state[collection] || [];
-    const countBy = {};
-    marked.forEach(record => {
-        const stage = CATEGORY_STAGE[String(record.id ?? '').split('__')[0]];
-        if (stage) {
-            countBy[stage] = (countBy[stage] ?? 0) + 1;
-        }
-    });
-    const overview = stages
-        .filter(item => countBy[item])
-        .map(item => {
-            return { stage: item, count: countBy[item], total: STAGE_TOTAL[item] ?? 0 };
+    const { stageOfBook, stageTotal } = useMemo(() => {
+        const stageOfBook = {};
+        const stageTotal = {};
+        vocabularyCatalog.forEach(book => {
+            stageOfBook[book.id] = book.stage;
+            stageTotal[book.stage] = (stageTotal[book.stage] ?? 0) + book.wordCount;
         });
+        return { stageOfBook, stageTotal };
+    }, [vocabularyCatalog]);
+
+    // 每个阶段当前的认识/不认识/收藏数量(按词的最新状态, 专题/固定搭配等伪书不计入)
+    const countBy = useMemo(() => {
+        const countBy = {};
+        Object.entries(index).forEach(([bookId, words]) => {
+            const stage = stageOfBook[bookId];
+            if (!stage) {
+                return;
+            }
+            const bucket = (countBy[stage] ??= { known: 0, unknown: 0, favorites: 0 });
+            Object.values(words).forEach(({ status, star }) => {
+                if (status === 'known') {
+                    bucket.known += 1;
+                } else if (status === 'unknown') {
+                    bucket.unknown += 1;
+                }
+                if (star) {
+                    bucket.favorites += 1;
+                }
+            });
+        });
+        return countBy;
+    }, [index, stageOfBook]);
+
+    const overview = stages
+        .map(stage => {
+            return { stage, count: countBy[stage]?.[collection] ?? 0, total: stageTotal[stage] ?? 0 };
+        })
+        .filter(item => item.count);
 
     if (!overview.length) {
         return <Empty className="py-20" description={emptyText} />;

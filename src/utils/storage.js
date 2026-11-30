@@ -1,92 +1,47 @@
-// 持久化: localStorage. 对外(存储/导出)用「阶段嵌套 + word」结构, 内存用扁平 id 结构
-//   (id = category__word), 读写边界互转.
-import { toRecords } from '@/utils/records';
-import { vocabularyCatalog } from '@/data/catalog';
+// 学习进度持久化与导入导出
+// 结构: { version: 1, exportedAt: 秒级时间戳, books: { [bookId]: { [日期]: { [单词]: { status?, star? } } } } }
+// - status: 'known'(认识) | 'unknown'(不认识), 二者互斥
+// - star: true 表示收藏
+// - 同一天一个词只保留一条记录; status 和 star 都不存在时该词的当日记录删除
+const STORAGE_KEY = 'EnglishWord:progress';
 
-const STORAGE_KEY = 'EnglishWord:state';
+export const PROGRESS_VERSION = 1;
 
-// 阶段 key 与内部 id 前缀(category)的映射:
-const STAGE_KEYS = ['primary', 'junior', 'senior', 'cet4', 'cet6', 'collocation'];
-const STAGEKEY2CAT = { primary: 'primary', junior: 'middle', senior: 'high', cet4: 'cet4', cet6: 'cet6', collocation: 'collocation' };
-const CAT2STAGEKEY = { primary: 'primary', middle: 'junior', high: 'senior', cet4: 'cet4', cet6: 'cet6', collocation: 'collocation' };
-// PTE 等显式声明 category 的词书: 每分类一个独立 stageKey(与 category 同名), 动态加入
-vocabularyCatalog.forEach(book => {
-    if (book.category) {
-        STAGE_KEYS.push(book.category);
-        STAGEKEY2CAT[book.category] = book.category;
-        CAT2STAGEKEY[book.category] = book.category;
+const isValidStatus = status => status === 'known' || status === 'unknown';
+
+// 清洗一条记录: 只保留合法的 status/star; 两者都没有返回 null
+const sanitizeRecord = record => {
+    const status = isValidStatus(record?.status) ? record.status : null;
+    const star = record?.star === true;
+    if (!status && !star) {
+        return null;
     }
-});
-
-// 扁平(id) -> 嵌套(word): 用于写入 / 导出
-export const toNestedProgress = state => {
-    const out = {};
-    STAGE_KEYS.forEach(key => {
-        out[key] = { favorites: [], known: [], unknown: [] };
-    });
-    ['favorites', 'known', 'unknown'].forEach(bucket => {
-        (state?.[bucket] ?? []).forEach(record => {
-            const id = String(record?.id ?? '');
-            const i = id.indexOf('__');
-            if (i < 0 || !Number.isFinite(record.time)) {
-                return;
-            }
-            const stageKey = CAT2STAGEKEY[id.slice(0, i)];
-            if (stageKey) {
-                out[stageKey][bucket].push({ word: id.slice(i + 2), time: record.time });
-            }
-        });
-    });
-    return out;
-};
-
-// 嵌套(word)或旧版扁平(id) -> 扁平(id): 用于读取 / 导入, 兼容旧格式
-export const toFlatProgress = progress => {
-    if (!progress || typeof progress !== 'object') {
-        return { favorites: [], known: [], unknown: [] };
-    }
-    // 旧版: 顶层直接是 favorites/known/unknown(记录已含 id)
-    if ('favorites' in progress || 'known' in progress || 'unknown' in progress) {
-        return normalizeState(progress);
-    }
-    // 新版: 阶段嵌套
-    const flat = { favorites: [], known: [], unknown: [] };
-    STAGE_KEYS.forEach(stageKey => {
-        const cat = STAGEKEY2CAT[stageKey];
-        const stage = progress[stageKey];
-        if (!stage) {
-            return;
-        }
-        ['favorites', 'known', 'unknown'].forEach(bucket => {
-            (stage[bucket] ?? []).forEach(record => {
-                if (record && record.word && Number.isFinite(record.time)) {
-                    flat[bucket].push({ id: `${cat}__${record.word}`, time: record.time });
-                }
-            });
-        });
-    });
-    return flat;
-};
-
-export const normalizeState = state => {
     return {
-        favorites: toRecords(state?.favorites),
-        known: toRecords(state?.known),
-        unknown: toRecords(state?.unknown)
+        ...(status ? { status } : {}),
+        ...(star ? { star } : {})
     };
 };
 
-export const buildBackupContent = state => {
-    return JSON.stringify({
-        app: '背单词',
-        version: 1,
-        exportedAt: new Date().toISOString(),
-        updatedAt: Date.now(),
-        progress: toNestedProgress(state)
+// 清洗整棵 books 树, 丢弃非法/空记录
+const cleanBooks = books => {
+    if (!books || typeof books !== 'object' || Array.isArray(books)) {
+        return {};
+    }
+    const cleaned = {};
+    Object.entries(books).forEach(([bookId, days]) => {
+        Object.entries(days ?? {}).forEach(([date, words]) => {
+            Object.entries(words ?? {}).forEach(([word, record]) => {
+                const sanitized = sanitizeRecord(record);
+                if (!sanitized) {
+                    return;
+                }
+                const target = (cleaned[bookId] ??= {})[date] ??= {};
+                target[word] = { ...target[word], ...sanitized };
+            });
+        });
     });
+    return cleaned;
 };
-
-export const getSyncStatus = () => ({ enabled: false, error: '' });
 
 const readLocal = () => {
     try {
@@ -96,17 +51,14 @@ const readLocal = () => {
     }
 };
 
-export const loadState = async () => {
-    const raw = readLocal();
-    const progress = raw ? raw.progress || raw : null;
-    return toFlatProgress(progress);
-};
+// 读取本地进度
+export const loadState = () => cleanBooks(readLocal()?.books);
 
-export const saveState = state => {
+export const saveState = books => {
     try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify({ progress: toNestedProgress(state), updatedAt: Date.now() }));
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({ version: PROGRESS_VERSION, books }));
     } catch (error) {
-        console.error('本地保存失败', error);
+        console.error('本地进度保存失败', error);
     }
 };
 
@@ -116,4 +68,26 @@ export const clearState = async () => {
     } catch {
         // ignore
     }
+};
+
+export const buildBackupContent = state => {
+    return JSON.stringify({
+        app: '背单词',
+        version: PROGRESS_VERSION,
+        exportedAt: Math.floor(Date.now() / 1000),
+        books: state.books
+    });
+};
+
+// 校验并清洗导入内容(本地文件或云端备份), 无效时抛错
+export const parseBackup = content => {
+    const data = typeof content === 'string' ? JSON.parse(content) : content;
+    if (!data || typeof data !== 'object' || !data.books) {
+        throw new Error('invalid');
+    }
+    return {
+        version: PROGRESS_VERSION,
+        exportedAt: Number.isFinite(data.exportedAt) ? data.exportedAt : Math.floor(Date.now() / 1000),
+        books: cleanBooks(data.books)
+    };
 };

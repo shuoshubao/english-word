@@ -1,57 +1,46 @@
-// 词库数据访问
-// - 主包小学词书可同步取; 初中/高中/四六级在分包, 必须先 ensureBookWords 异步加载, 之后才能同步取.
-// - getWordIndex 只索引"已加载"的词书(生词本/收藏页会先 ensureStages 把需要的阶段拉起来).
-import { vocabularyCatalog, loadBookWordsSync, loadBookWordsAsync, isMainBook } from '@/data/catalog';
+// 词库数据访问: 全部词书都在 unpkg 上, 按需异步加载后缓存在内存.
+// getBookWords 只返回已加载的缓存; 需要 ensureBookWords / ensureStages 先加载.
+import { getVocabularyCatalog, loadBookWords } from '@/data/catalog';
 
 const bookCache = {};
+const pendingLoads = {};
 
-// 同步取某本词书(仅主包小学或已缓存的分包); 其余返回空数组
-export const getBookWords = bookId => {
-    if (!bookCache[bookId]) {
-        const sync = loadBookWordsSync(bookId);
-        if (sync) {
-            bookCache[bookId] = sync;
-        }
-    }
-    return bookCache[bookId] ?? [];
-};
+// 同步取某本词书(仅已加载的); 未加载返回空数组
+export const getBookWords = bookId => bookCache[bookId] ?? [];
 
-// 异步确保某本词书已加载(分包会按需下载); 返回该书单词
+// 异步确保某本词书已加载; 返回该书单词. 并发调用复用同一个请求.
 export const ensureBookWords = async bookId => {
-    if (!bookCache[bookId]) {
-        bookCache[bookId] = await loadBookWordsAsync(bookId);
+    if (!Object.hasOwn(bookCache, bookId)) {
+        pendingLoads[bookId] ??= loadBookWords(bookId);
+        try {
+            bookCache[bookId] = await pendingLoads[bookId];
+        } finally {
+            delete pendingLoads[bookId];
+        }
     }
     return bookCache[bookId];
 };
 
-// 异步确保若干阶段的全部词书已加载; 单本失败不影响其它(至少主包小学能正常展示)
+// 异步确保若干阶段的全部词书已加载; 单本失败不影响其它
 export const ensureStages = async stageList => {
-    const ids = vocabularyCatalog.filter(book => stageList.includes(book.stage)).map(book => book.id);
+    const catalog = await getVocabularyCatalog();
+    const ids = catalog.filter(book => stageList.includes(book.stage)).map(book => book.id);
     await Promise.all(
         ids.map(id =>
             ensureBookWords(id).catch(error => {
-                console.warn('分包词书加载失败', id, error);
+                console.warn('词书加载失败', id, error);
                 return null;
             })
         )
     );
 };
 
-// 预加载主包的小学词书(同步, 启动即可用)
-const preloadMain = () => {
-    vocabularyCatalog.forEach(book => {
-        if (isMainBook(book.id)) {
-            getBookWords(book.id);
-        }
-    });
-};
-
-// 基于"当前已加载"的词书构建索引: { byId, byStage }. 不会触发分包下载.
-export const getWordIndex = () => {
-    preloadMain();
+// 基于已加载的词书构建索引: { byId, byStage }. 不触发下载.
+export const getWordIndex = async () => {
+    const catalog = await getVocabularyCatalog();
     const byId = {};
     const byStage = {};
-    vocabularyCatalog.forEach(book => {
+    catalog.forEach(book => {
         byStage[book.stage] ??= [];
         const words = bookCache[book.id];
         if (!words) {

@@ -1,4 +1,3 @@
-import { vocabularyCatalog } from '@/data/catalog';
 import { createBackup } from '@/utils/backup-file';
 import BaiduTtsCard from '@/pages/Profile/BaiduTtsCard';
 import DebugZone from '@/pages/Profile/DebugZone';
@@ -7,8 +6,8 @@ import TtsSamplePanel from '@/pages/Profile/TtsSamplePanel';
 import { checkAuthStatus, downloadBackup, exchangeCode, isLocal, listBackups, startOobAuth, startRedirectAuth, uploadBackup } from '@/utils/baidu-pan';
 import { getSentenceTtsSource, setSentenceTtsSource } from '@/utils/sentence-tts';
 import { VOICE_SOURCES, getVoiceSource, setVoiceSource } from '@/utils/settings';
-import { merge, reset } from '@/utils/state';
-import { buildBackupContent, toFlatProgress } from '@/utils/storage';
+import { merge, reset, summarizeProgress } from '@/utils/state';
+import { buildBackupContent, parseBackup } from '@/utils/storage';
 import { useLearningState } from '@/utils/useStore';
 import { CloudDownloadOutlined, CloudUploadOutlined, DeleteOutlined, ExportOutlined, ImportOutlined } from '@ant-design/icons';
 import { App, Avatar, Button, Calendar, Card, Divider, Input, Modal, Progress, Segmented, Select, Skeleton, Space, Statistic, Typography } from 'antd';
@@ -18,19 +17,47 @@ import { useEffect, useMemo, useState } from 'react';
 
 const { Text } = Typography;
 
-const PROGRESS_KEYS = ['primary', 'junior', 'senior', 'cet4', 'cet6'];
-vocabularyCatalog.forEach(book => {
-    if (book.category && !PROGRESS_KEYS.includes(book.category)) {
-        PROGRESS_KEYS.push(book.category);
-    }
-});
-
+// 备份文件里可能出现的顶层阶段 key(含专题/词缀等本地分类)
 const pad = v => String(v).padStart(2, '0');
 const formatDate = date => `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
 
-const backupSummary = progress => {
-    const flat = toFlatProgress(progress);
-    return `生词 ${flat.unknown.length} · 收藏 ${flat.favorites.length} · 认识 ${flat.known.length}`;
+const backupSummary = backup => {
+    const summary = summarizeProgress(backup?.books);
+    return `生词 ${summary.unknown} · 收藏 ${summary.favorites} · 认识 ${summary.known}`;
+};
+
+// 读取用户选择的 JSON 文件; showOpenFilePicker 仅部分浏览器/安全上下文可用, 用 input 兜底
+const readJsonFile = () => {
+    if (typeof window.showOpenFilePicker === 'function') {
+        return window
+            .showOpenFilePicker({ types: [{ description: 'JSON', accept: { 'application/json': ['.json'] } }] })
+            .then(([handle]) => handle.getFile())
+            .then(file => file.text())
+            .then(text => JSON.parse(text));
+    }
+    return new Promise((resolve, reject) => {
+        const input = document.createElement('input');
+        input.type = 'file';
+        input.accept = 'application/json,.json';
+        input.onchange = () => {
+            const file = input.files?.[0];
+            if (!file) {
+                reject(new Error('cancel'));
+                return;
+            }
+            const reader = new FileReader();
+            reader.onload = () => {
+                try {
+                    resolve(JSON.parse(String(reader.result)));
+                } catch (error) {
+                    reject(error);
+                }
+            };
+            reader.onerror = () => reject(reader.error);
+            reader.readAsText(file);
+        };
+        input.click();
+    });
 };
 
 const SummaryLimit = pLimit(2);
@@ -55,13 +82,13 @@ const getBackup = fsId => {
 
 const buildActivity = state => {
     const activity = {};
-    [...state.known, ...state.unknown].forEach(record => {
-        const date = new Date(record.time);
-        if (Number.isNaN(date.getTime())) {
-            return;
-        }
-        const key = formatDate(date);
-        activity[key] = (activity[key] || 0) + 1;
+    Object.values(state.books ?? {}).forEach(days => {
+        Object.entries(days).forEach(([date, words]) => {
+            const count = Object.values(words).filter(record => record.status).length;
+            if (count) {
+                activity[date] = (activity[date] ?? 0) + count;
+            }
+        });
     });
     return activity;
 };
@@ -95,6 +122,7 @@ export default function Profile() {
     }, []);
 
     const activity = useMemo(() => buildActivity(state), [state]);
+    const summary = useMemo(() => summarizeProgress(state.books), [state]);
     const todayCount = activity[formatDate(new Date())] || 0;
 
     const exportProgress = () => {
@@ -110,17 +138,14 @@ export default function Profile() {
 
     const importProgress = async () => {
         try {
-            const [handle] = await window.showOpenFilePicker({ types: [{ description: 'JSON', accept: { 'application/json': ['.json'] } }] });
-            const file = await handle.getFile();
-            const value = JSON.parse(await file.text());
-            const p = value.progress;
-            const looksValid = p && typeof p === 'object' && (Array.isArray(p.favorites) || PROGRESS_KEYS.some(k => p[k]));
-            if (!looksValid) {
-                throw new Error('invalid');
-            }
-            merge(toFlatProgress(p));
+            const value = await readJsonFile();
+            merge(parseBackup(value));
             message.success('学习进度已合并');
-        } catch {
+        } catch (error) {
+            // 用户主动取消选择不算错误
+            if (error?.name === 'AbortError' || error?.message === 'cancel') {
+                return;
+            }
             message.error('请导入学习进度文件');
         }
     };
@@ -207,8 +232,8 @@ export default function Profile() {
                 const enriched = await Promise.all(files.map(item => {
                     return SummaryLimit(async () => {
                         try {
-                            const { progress } = await getBackup(item.fsId);
-                            return { ...item, summary: backupSummary(progress) };
+                            const backup = await getBackup(item.fsId);
+                            return { ...item, summary: backupSummary(backup) };
                         } catch {
                             return { ...item, summary: '摘要读取失败' };
                         } finally {
@@ -235,11 +260,7 @@ export default function Profile() {
         }
         runBaidu(async () => {
             const payload = await getBackup(chosen.fsId);
-            const progress = payload?.progress;
-            if (!progress || typeof progress !== 'object') {
-                throw new Error('备份文件格式不正确');
-            }
-            merge(toFlatProgress(progress));
+            merge(parseBackup(payload));
             message.success(`已恢复 ${chosen.name}`);
         }, 'sync');
     };
@@ -273,9 +294,9 @@ export default function Profile() {
                     <div className="flex flex-col gap-5 justify-center">
                         <div className="grid grid-cols-4 gap-3">
                             <Statistic className="text-center" title="今日学习" value={todayCount} styles={{ content: { color: '#6652d1' } }} />
-                            <Statistic className="text-center" title="已认识" value={state.known.length} styles={{ content: { color: '#52c41a' } }} />
-                            <Statistic className="text-center" title="不认识" value={state.unknown.length} styles={{ content: { color: '#ff4d4f' } }} />
-                            <Statistic className="text-center" title="收藏" value={state.favorites.length} styles={{ content: { color: '#faad14' } }} />
+                            <Statistic className="text-center" title="已认识" value={summary.known} styles={{ content: { color: '#52c41a' } }} />
+                            <Statistic className="text-center" title="不认识" value={summary.unknown} styles={{ content: { color: '#ff4d4f' } }} />
+                            <Statistic className="text-center" title="收藏" value={summary.favorites} styles={{ content: { color: '#faad14' } }} />
                         </div>
                         <Divider className="!my-0" />
                         <div className="grid grid-cols-3 gap-3">

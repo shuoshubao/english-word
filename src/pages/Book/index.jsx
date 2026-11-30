@@ -2,12 +2,12 @@ import { Empty, Spin } from 'antd';
 import { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import WordListView from '@/components/WordListView';
-import { vocabularyCatalog } from '@/data/catalog';
 import { loadCollocationLevel } from '@/utils/collocations';
 import { whenReady } from '@/utils/state';
 import { loadTopicCategory } from '@/utils/topic';
 import { loadRootCategory } from '@/utils/word-roots';
 import { loadSpecialCategory } from '@/utils/special';
+import { useVocabularyCatalog } from '@/utils/useVocabularyCatalog';
 import { ensureBookWords } from '@/utils/words';
 
 // 词书详情 / 主题 / 特殊单词 / 词缀 / 固定搭配 共用: 根据 mode 加载词表, 交给 WordListView 渲染
@@ -15,6 +15,7 @@ export default function Book({ mode = 'book' }) {
     const params = useParams();
     const [words, setWords] = useState(null);
     const [notFound, setNotFound] = useState(false);
+    const vocabularyCatalog = useVocabularyCatalog();
 
     const key = params.id || params.title || params.level;
 
@@ -22,6 +23,10 @@ export default function Book({ mode = 'book' }) {
         let alive = true;
         const resolve = async () => {
             if (mode === 'book') {
+                // 目录还在加载时不做判断, 等下一次 effect
+                if (!vocabularyCatalog.length) {
+                    return null;
+                }
                 const book = vocabularyCatalog.find(item => item.id === params.id);
                 if (!book) {
                     setNotFound(true);
@@ -56,7 +61,7 @@ export default function Book({ mode = 'book' }) {
         return () => {
             alive = false;
         };
-    }, [mode, key]); // eslint-disable-line react-hooks/exhaustive-deps
+    }, [mode, key, vocabularyCatalog, params.id]); // eslint-disable-line react-hooks/exhaustive-deps
 
     if (notFound) {
         return <Empty className="py-20" description="找不到这个词库" />;

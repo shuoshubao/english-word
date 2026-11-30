@@ -17,8 +17,7 @@ import {
 import { Button, Input, Listy, message, Progress, Segmented, Space, Table, Tag, Tooltip } from 'antd';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { speak, speakSentence } from '@/utils/audio';
-import { hasRecord } from '@/utils/records';
-import { setKnowledge, toggleFavorite } from '@/utils/state';
+import { getWordProgress, setKnowledge, toggleStar } from '@/utils/state';
 import { useLearningState } from '@/utils/useStore';
 
 const PAGE_SIZE = 20;
@@ -145,6 +144,9 @@ const renderDetail = record => {
     );
 };
 
+// 单词当前进度(最近一天): { status?, star?, date }
+const progressOf = record => getWordProgress(record.bookId, record.word) ?? {};
+
 // 桌面版单词列表: 顶部工具栏 + antd Table(例句可展开)
 export default function WordListView({ words, filterable = true, showMeaningToggle = false, meaningKey, quizEnabled = false }) {
     const state = useLearningState();
@@ -206,12 +208,12 @@ export default function WordListView({ words, filterable = true, showMeaningTogg
             return order;
         }
         const preds = {
-            unread: item => !hasRecord(state.known, item.id) && !hasRecord(state.unknown, item.id),
-            unknown: item => hasRecord(state.unknown, item.id),
-            known: item => hasRecord(state.known, item.id),
-            favorite: item => hasRecord(state.favorites, item.id)
+            unread: item => !progressOf(item).status,
+            unknown: item => progressOf(item).status === 'unknown',
+            known: item => progressOf(item).status === 'known',
+            favorite: item => Boolean(progressOf(item).star)
         };
-        return order.filter(preds[filter]);
+        return order.filter(item => preds[filter](item));
     }, [order, filter, filterable, state]);
 
     const counts = useMemo(() => {
@@ -220,12 +222,13 @@ export default function WordListView({ words, filterable = true, showMeaningTogg
         let known = 0;
         let favorite = 0;
         order.forEach(item => {
-            if (hasRecord(state.favorites, item.id)) {
+            const progress = progressOf(item);
+            if (progress.star) {
                 favorite += 1;
             }
-            if (hasRecord(state.known, item.id)) {
+            if (progress.status === 'known') {
                 known += 1;
-            } else if (hasRecord(state.unknown, item.id)) {
+            } else if (progress.status === 'unknown') {
                 unknown += 1;
             } else {
                 unread += 1;
@@ -264,7 +267,7 @@ export default function WordListView({ words, filterable = true, showMeaningTogg
     };
 
     const focusNextUnread = () => {
-        const unmarked = item => !hasRecord(state.known, item.id) && !hasRecord(state.unknown, item.id);
+        const unmarked = item => !progressOf(item).status;
         const cursorIndex = focusIdRef.current === null ? -1 : list.findIndex(item => item.id === focusIdRef.current);
         const from = cursorIndex + 1;
         let next = list.findIndex((item, index) => index >= from && unmarked(item));
@@ -390,7 +393,7 @@ export default function WordListView({ words, filterable = true, showMeaningTogg
             title: '中文释义',
             key: 'meaning',
             render: (_, record) => {
-                const show = quizMode || showAll || hasRecord(state.known, record.id) || revealed.has(record.id);
+                const show = quizMode || showAll || progressOf(record).status === 'known' || revealed.has(record.id);
                 if (!show) {
                     return (
                         <Button type="primary" onClick={() => reveal(record.id)}>
@@ -407,9 +410,10 @@ export default function WordListView({ words, filterable = true, showMeaningTogg
             key: 'actions',
             width: 140,
             render: (_, record) => {
-                const known = hasRecord(state.known, record.id);
-                const unknown = hasRecord(state.unknown, record.id);
-                const favorite = hasRecord(state.favorites, record.id);
+                const progress = progressOf(record);
+                const known = progress.status === 'known';
+                const unknown = progress.status === 'unknown';
+                const favorite = Boolean(progress.star);
                 return (
                     <Space>
                         <Tooltip title={known ? '取消认识' : '认识'}>
@@ -417,7 +421,7 @@ export default function WordListView({ words, filterable = true, showMeaningTogg
                                 type="text"
                                 icon={known ? <LikeFilled /> : <LikeOutlined />}
                                 style={known ? { background: '#e6f7ef', color: '#18a058' } : undefined}
-                                onClick={() => setKnowledge(record, known ? null : 'known')}
+                                onClick={() => setKnowledge(record.bookId, record.word, known ? null : 'known')}
                             />
                         </Tooltip>
                         <Tooltip title={unknown ? '取消不认识' : '不认识'}>
@@ -425,7 +429,7 @@ export default function WordListView({ words, filterable = true, showMeaningTogg
                                 type="text"
                                 icon={unknown ? <DislikeFilled /> : <DislikeOutlined />}
                                 style={unknown ? { background: '#fdecec', color: '#d03050' } : undefined}
-                                onClick={() => setKnowledge(record, unknown ? null : 'unknown')}
+                                onClick={() => setKnowledge(record.bookId, record.word, unknown ? null : 'unknown')}
                             />
                         </Tooltip>
                         <Tooltip title={favorite ? '取消收藏' : '收藏'}>
@@ -433,7 +437,7 @@ export default function WordListView({ words, filterable = true, showMeaningTogg
                                 type="text"
                                 icon={favorite ? <HeartFilled /> : <HeartOutlined />}
                                 style={favorite ? { background: '#fff3e6', color: '#e07714' } : undefined}
-                                onClick={() => toggleFavorite(record)}
+                                onClick={() => toggleStar(record.bookId, record.word)}
                             />
                         </Tooltip>
                     </Space>

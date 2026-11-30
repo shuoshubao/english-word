@@ -1,4 +1,3 @@
-import { vocabularyCatalog } from '@/data/catalog';
 import Book from '@/pages/Book';
 import Collection from '@/pages/Collection';
 import CollectionDetail from '@/pages/CollectionDetail';
@@ -12,6 +11,7 @@ import Topic from '@/pages/Topic';
 import Topics from '@/pages/Topics';
 import { finishAuth } from '@/utils/baidu-pan';
 import { isMobile } from '@/utils/device';
+import { useVocabularyCatalog } from '@/utils/useVocabularyCatalog';
 import { AppstoreOutlined, BookOutlined, FileTextOutlined, HeartOutlined, LeftOutlined, UserOutlined } from '@ant-design/icons';
 import { App as AntApp, Button, Divider, Layout, Segmented, Space, Tooltip, Typography } from 'antd';
 import { useEffect } from 'react';
@@ -35,7 +35,7 @@ const TAB_PATHS = NAV.map(n => n.key);
 const TOPIC_SUBROUTES = ['topic', 'special', 'roots', 'collocations', 'irregulars'];
 
 // 根据路由推导页面标题
-const titleOf = pathname => {
+const titleOf = (pathname, vocabularyCatalog) => {
     const parts = pathname.split('/').filter(Boolean);
     const dec = text => decodeURIComponent(text ?? '');
     if (parts.length === 0) {
@@ -75,6 +75,7 @@ export default function App() {
     const location = useLocation();
     const navigate = useNavigate();
     const { message } = AntApp.useApp();
+    const vocabularyCatalog = useVocabularyCatalog();
 
     // 百度网盘 OAuth 回调: 回调会整页重载到根路径, 需在顶层检测 code 换取 token
     useEffect(() => {
@@ -105,7 +106,7 @@ export default function App() {
         const firstSeg = `/${segs[0] || ''}`;
         selectedKey = TAB_PATHS.includes(firstSeg) ? firstSeg : '/';
     }
-    const title = titleOf(location.pathname);
+    const title = titleOf(location.pathname, vocabularyCatalog);
 
     const content = (
         <>
