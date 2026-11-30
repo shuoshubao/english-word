@@ -17,7 +17,9 @@ export default function Book({ mode = 'book' }) {
     const [notFound, setNotFound] = useState(false);
     const vocabularyCatalog = useVocabularyCatalog();
 
-    const key = params.id || params.title || params.level;
+    // 路由 /book/:stage/:name -> 书 id 与 meta.json 路径一致, 如 primary/3-1
+    const bookId = params.stage && params.name ? `${params.stage}/${params.name}` : null;
+    const key = bookId || params.title || params.level;
 
     useEffect(() => {
         let alive = true;
@@ -27,7 +29,7 @@ export default function Book({ mode = 'book' }) {
                 if (!vocabularyCatalog.length) {
                     return null;
                 }
-                const book = vocabularyCatalog.find(item => item.id === params.id);
+                const book = vocabularyCatalog.find(item => item.id === bookId);
                 if (!book) {
                     setNotFound(true);
                     return [];
@@ -61,7 +63,7 @@ export default function Book({ mode = 'book' }) {
         return () => {
             alive = false;
         };
-    }, [mode, key, vocabularyCatalog, params.id]); // eslint-disable-line react-hooks/exhaustive-deps
+    }, [mode, key, vocabularyCatalog, bookId]); // eslint-disable-line react-hooks/exhaustive-deps
 
     if (notFound) {
         return <Empty className="py-20" description="找不到这个词库" />;

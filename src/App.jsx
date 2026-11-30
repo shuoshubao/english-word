@@ -51,7 +51,7 @@ const titleOf = (pathname, vocabularyCatalog) => {
         case 'profile':
             return '我的';
         case 'book': {
-            const book = vocabularyCatalog.find(b => b.id === parts[1]);
+            const book = vocabularyCatalog.find(b => b.id === parts.slice(1).join('/'));
             return book ? book.title : '词书';
         }
         case 'topic':
@@ -130,7 +130,7 @@ export default function App() {
                 <Route path="/favorites" element={<Collection collection="favorites" emptyText='点单词的"收藏", 随时回来复习你的词汇本' />} />
                 <Route path="/topics" element={<Topics />} />
                 <Route path="/profile" element={<Profile />} />
-                <Route path="/book/:id" element={<Book mode="book" />} />
+                <Route path="/book/:stage/:name" element={<Book mode="book" />} />
                 <Route path="/topic" element={<Topic />} />
                 <Route path="/topic/:title" element={<Book mode="topic" />} />
                 <Route path="/special" element={<Special />} />

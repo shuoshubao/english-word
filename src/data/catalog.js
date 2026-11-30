@@ -18,25 +18,21 @@ export const getLatestVersion = async () => {
     return pkg.version;
 };
 
-// meta 条目 -> 词书对象(id 用于路由, category 用于生成单词 id 前缀, count -> wordCount)
+// meta 条目 -> 词书对象(id 与 meta.json 路径一致, 不含 .json 后缀)
 const toBook = item => {
     const [prefix, file] = item.path.split('/');
     const name = file.replace(/\.json$/, '');
-    const base = { title: item.title, wordCount: item.count, path: item.path };
-    if (prefix === 'primary') {
-        return { id: `p${name}`, category: CATEGORY_BY_PREFIX.primary, stage: STAGE_BY_PREFIX.primary, ...base };
-    }
-    if (prefix === 'junior') {
-        return { id: `m${name}`, category: CATEGORY_BY_PREFIX.junior, stage: STAGE_BY_PREFIX.junior, ...base };
-    }
-    if (prefix === 'senior') {
-        return { id: `h-${name}`, category: CATEGORY_BY_PREFIX.senior, stage: STAGE_BY_PREFIX.senior, ...base };
-    }
-    // cet/4-x, cet/6-x
-    const level = name.split('-')[0];
-    const stage = level === '6' ? 'CET6' : 'CET4';
-    const category = level === '6' ? 'cet6' : 'cet4';
-    return { id: `cet${name}`, category, stage, ...base };
+    const isCet6 = prefix === 'cet' && name.split('-')[0] === '6';
+    const stage = prefix === 'cet' ? (isCet6 ? 'CET6' : 'CET4') : STAGE_BY_PREFIX[prefix];
+    const category = prefix === 'cet' ? (isCet6 ? 'cet6' : 'cet4') : CATEGORY_BY_PREFIX[prefix];
+    return {
+        id: item.path.replace(/\.json$/, ''),
+        title: item.title,
+        wordCount: item.count,
+        path: item.path,
+        stage,
+        category
+    };
 };
 
 // 词书目录
