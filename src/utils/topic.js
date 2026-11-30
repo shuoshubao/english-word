@@ -1,6 +1,7 @@
 // 主题分类词表加载: 按 word 跨词书查完整词条, 跨书合并去重
 import topicList from '@/data/topic/index';
 import { getVocabularyCatalog } from '@/data/catalog';
+import { stages } from '@/data/catalog';
 import { getBookWords, ensureStages } from '@/utils/words';
 import { getWordProgress, whenReady } from '@/utils/state';
 
@@ -56,12 +57,12 @@ export const loadTopicCategory = async title => {
     }
     if (!builtIndex) {
         console.log('[主题] 首次加载, 构建索引...');
-        await ensureStages(['小学', '初中', '高中', 'CET4', 'CET6']);
+        await ensureStages(stages);
         builtIndex = await buildIndex();
         console.log('[主题] 索引构建完成, 共', Object.keys(builtIndex).length, '词');
     }
     // 按分类 words 列表取词条, 保持分类顺序; 查不到的词跳过.
-    // 不覆盖 id: 保留词书里原有的 id(如 middle__January), 学习进度与词书互通.
+    // 不覆盖 id: 保留词书里原有的 id(如 junior__January), 学习进度与词书互通.
     const words = category.words.map(item => builtIndex[item.toLowerCase()]).filter(Boolean);
     console.log('[主题]', title, '匹配到', words.length, '/', category.words.length, '词');
     return { category, words };
@@ -73,7 +74,7 @@ export const listTopics = () => topicList;
 // 所有分类(带统计: 总数/已认识/不认识/未读)
 export const listTopicsWithStats = async () => {
     if (!builtIndex) {
-        await ensureStages(['小学', '初中', '高中', 'CET4', 'CET6']);
+        await ensureStages(stages);
         builtIndex = await buildIndex();
     }
     await whenReady();

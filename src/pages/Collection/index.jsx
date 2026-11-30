@@ -18,7 +18,7 @@ export default function Collection({ collection, emptyText }) {
         const stageTotal = {};
         vocabularyCatalog.forEach(book => {
             stageOfBook[book.id] = book.stage;
-            stageTotal[book.stage] = (stageTotal[book.stage] ?? 0) + book.wordCount;
+            stageTotal[book.stage] = (stageTotal[book.stage] ?? 0) + book.count;
         });
         return { stageOfBook, stageTotal };
     }, [vocabularyCatalog]);

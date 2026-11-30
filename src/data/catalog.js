@@ -1,34 +1,21 @@
 // 词库目录与词条: 统一走 utils/request.js 从 unpkg 的 dict-data 包加载
 import { fetchDictData } from '@/utils/request';
 
-// 展示顺序沿用旧版倒序(小学放最后)
-export const stages = ['CET6', 'CET4', '高中', '初中', '小学'];
+// 阶段展示顺序与 meta.json 一致
+export const stages = ['小学', '初中', '高中', '四级', '六级'];
 
-// 词书路径前缀 -> 阶段名 / 单词 id 前缀(单词 id 沿用词根数据的 category__word 格式)
-const BOOK_TYPES = {
-    primary: { stage: '小学', category: 'primary' },
-    junior: { stage: '初中', category: 'middle' },
-    senior: { stage: '高中', category: 'high' },
-    cet4: { stage: 'CET4', category: 'cet4' },
-    cet6: { stage: 'CET6', category: 'cet6' }
-};
-
-// cet/4-x、cet/6-x -> cet4/cet6, 其余取路径首段
-const typeOf = id => {
-    const [prefix, name] = id.split('/');
-    return prefix === 'cet' ? `cet${name[0]}` : prefix;
-};
-
-// meta 条目 -> 词书对象(id 与 meta.json 路径一致, 不含 .json 后缀)
-const toBook = item => {
-    const id = item.path.replace(/\.json$/, '');
-    return { id, title: item.title, wordCount: item.count, path: item.path, ...BOOK_TYPES[typeOf(id)] };
-};
-
-// 词书目录
+// meta.json 是「阶段 -> 书」两层结构, 展平成书列表
+// id = 阶段id/书path, 例如 primary/3-1、cet4/1
 export const getVocabularyCatalog = async () => {
     const meta = await fetchDictData('books/meta.json');
-    return meta.map(toBook);
+    return meta.flatMap(({ id, title, children }) =>
+        children.map(book => ({
+            ...book,
+            id: `${id}/${book.path}`,
+            stageId: id,
+            stage: title
+        }))
+    );
 };
 
 export const getBookById = async bookId => {
@@ -42,10 +29,10 @@ export const loadBookWords = async bookId => {
     if (!book) {
         return [];
     }
-    const wordMap = await fetchDictData(`words/${book.path}`);
+    const wordMap = await fetchDictData(`words/${book.id}.json`);
     return Object.values(wordMap).map(item => ({
         ...item,
-        id: `${book.category}__${item.word}`,
+        id: `${book.stageId}__${item.word}`,
         bookId: book.id
     }));
 };

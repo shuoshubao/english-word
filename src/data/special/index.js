@@ -17,7 +17,7 @@ export default [
                         cn: '圣劳伦斯河对我来说有着特殊的诗意和美感，(我) 决定和我的女儿朱莉一起生活在那里。'
                     }
                 ],
-                id: 'middle__Julie',
+                id: 'junior__Julie',
                 category: 'middle'
             },
             {
@@ -35,7 +35,7 @@ export default [
                         cn: '当时约翰和贝基已经是二十八九，做这个决定并没有必要得到我们的批准，但我们还是鼓励他们去试试。'
                     }
                 ],
-                id: 'middle__Becky',
+                id: 'junior__Becky',
                 category: 'middle'
             },
             {
@@ -53,7 +53,7 @@ export default [
                         cn: '亲爱的安妮： 我希望您和您的读者可以给我提些建议，因为我实在是山穷水尽，毫无办法了。'
                     }
                 ],
-                id: 'middle__Annie',
+                id: 'junior__Annie',
                 category: 'middle'
             },
             {
@@ -69,7 +69,7 @@ export default [
                         cn: '自从我遇见克拉拉以来，那些年的一景一幕一股脑涌上了我的心头，我所过的生活，我的一切大多都与她没有任何关联。'
                     }
                 ],
-                id: 'middle__Clara',
+                id: 'junior__Clara',
                 category: 'middle'
             },
             {
@@ -78,7 +78,7 @@ export default [
                 phonetic: '',
                 partOfSpeech: '',
                 examples: [],
-                id: 'middle__Charles Dickens',
+                id: 'junior__Charles Dickens',
                 category: 'middle'
             },
             {
@@ -87,7 +87,7 @@ export default [
                 phonetic: "'kevin",
                 partOfSpeech: '',
                 examples: [],
-                id: 'middle__Kevin',
+                id: 'junior__Kevin',
                 category: 'middle'
             },
             {
@@ -105,7 +105,7 @@ export default [
                         cn: '大卫詹姆斯没有任何畏惧的说：“蒂姆霍华德是比赛的救星，而这证明了我们的强大。”'
                     }
                 ],
-                id: 'middle__Tim',
+                id: 'junior__Tim',
                 category: 'middle'
             },
             {
@@ -120,7 +120,7 @@ export default [
                         cn: '彼得说：“我们叫比萨饼外卖，然后一边吃一边开电视看高尔夫球！” 保拉不说话了。'
                     }
                 ],
-                id: 'middle__Paula',
+                id: 'junior__Paula',
                 category: 'middle'
             },
             {
@@ -139,7 +139,7 @@ export default [
                         cn: '阿尔弗雷德来自南罗得西亚，我俩谁也没有接受过任何正规的教学培训，至少，我连任何要教授的法语、数学和物理课程的书籍都没有。'
                     }
                 ],
-                id: 'middle__Alfred',
+                id: 'junior__Alfred',
                 category: 'middle'
             },
             {
@@ -151,7 +151,7 @@ export default [
                     { en: 'Billy：But what if my friends see me.', cn: '比利：但要是我朋友看到怎幺办。' },
                     { en: 'I tell you, Billy, she’s an angel.', cn: '我对你说，比利，她真是一个天使。' }
                 ],
-                id: 'middle__Billy',
+                id: 'junior__Billy',
                 category: 'middle'
             },
             {
@@ -160,7 +160,7 @@ export default [
                 phonetic: "'kændi:",
                 partOfSpeech: '',
                 examples: [],
-                id: 'middle__Candy',
+                id: 'junior__Candy',
                 category: 'middle'
             },
             {
@@ -169,7 +169,7 @@ export default [
                 phonetic: "'dʒeri",
                 partOfSpeech: '',
                 examples: [],
-                id: 'middle__Jerry',
+                id: 'junior__Jerry',
                 category: 'middle'
             },
             {
@@ -187,7 +187,7 @@ export default [
                         cn: '我和我的家人──即我的夫人蒙娜以及我们的孩子埃米莉、迪伦和梅德林──都很兴奋有这个机会为美国总统及美国人民效劳。'
                     }
                 ],
-                id: 'middle__Emily',
+                id: 'junior__Emily',
                 category: 'middle'
             },
             {
@@ -196,7 +196,7 @@ export default [
                 phonetic: 'pæm',
                 partOfSpeech: '',
                 examples: [],
-                id: 'middle__Pam',
+                id: 'junior__Pam',
                 category: 'middle'
             },
             {
@@ -208,7 +208,7 @@ export default [
                     { en: 'The painter modeled his style after that of Picasso.', cn: '这位画家模仿毕加索的绘画风格。' },
                     { en: 'She claimed to be the greatest living fan of Picasso.', cn: '这位姑娘声称自己是活着的头号毕加索迷。' }
                 ],
-                id: 'middle__Picasso',
+                id: 'junior__Picasso',
                 category: 'middle'
             },
             {
@@ -226,7 +226,7 @@ export default [
                         cn: '在该岛首府圣丹尼斯日留尼汪的法院周四表示这代表了“未经授权使用卡拉布鲁尼的图片，在道德名誉和经济上对她造成的损失 ”。'
                     }
                 ],
-                id: 'middle__Carla',
+                id: 'junior__Carla',
                 category: 'middle'
             },
             {
@@ -235,7 +235,7 @@ export default [
                 phonetic: '',
                 partOfSpeech: '',
                 examples: [],
-                id: 'middle__J. K. Rowling',
+                id: 'junior__J. K. Rowling',
                 category: 'middle'
             },
             {
@@ -244,7 +244,7 @@ export default [
                 phonetic: "'vɪktɚ",
                 partOfSpeech: '',
                 examples: [],
-                id: 'middle__Victor',
+                id: 'junior__Victor',
                 category: 'middle'
             },
             {
@@ -258,7 +258,7 @@ export default [
                         cn: '琼知道，在没有丈夫的爱的情况下也能得到满足的唯一方式就是寻求上帝表达对她的爱。'
                     }
                 ],
-                id: 'middle__Jean',
+                id: 'junior__Jean',
                 category: 'middle'
             },
             {
@@ -270,7 +270,7 @@ export default [
                     { en: 'I like Carmen very much.', cn: '我非常喜欢歌剧“卡门”。' },
                     { en: 'You seem like a ‘Carmen’ to me anyhow.', cn: '不管怎么说，你就像是我的‘卡门’。' }
                 ],
-                id: 'middle__Carmen',
+                id: 'junior__Carmen',
                 category: 'middle'
             },
             {
@@ -284,7 +284,7 @@ export default [
                         cn: '史蒂文： 是的， 但是玛丽亚有可能回不来， 你可能得帮帮我。'
                     }
                 ],
-                id: 'middle__Maria',
+                id: 'junior__Maria',
                 category: 'middle'
             },
             {
@@ -303,7 +303,7 @@ export default [
                         cn: '在我拿到大学文凭那一刻，再也不会有凯蒂为我鼓掌了，在我结婚那天，她也不能从旁给我任何意见。'
                     }
                 ],
-                id: 'middle__Katie',
+                id: 'junior__Katie',
                 category: 'middle'
             },
             {
@@ -321,7 +321,7 @@ export default [
                         cn: '一天晚上，当肖尔先生和佐藤女士约会的时候，他的老板如两人事先约好的计划打来电话，要求肖尔先生到办公室测试一下某种电话会议系统。'
                     }
                 ],
-                id: 'middle__Sato',
+                id: 'junior__Sato',
                 category: 'middle'
             },
             {
@@ -330,7 +330,7 @@ export default [
                 phonetic: "'mɑ:ri",
                 partOfSpeech: '',
                 examples: [],
-                id: 'middle__Marie',
+                id: 'junior__Marie',
                 category: 'middle'
             },
             {
@@ -339,7 +339,7 @@ export default [
                 phonetic: '',
                 partOfSpeech: '',
                 examples: [],
-                id: 'middle__Teresa Lopez Upez',
+                id: 'junior__Teresa Lopez Upez',
                 category: 'middle'
             },
             {
@@ -348,7 +348,7 @@ export default [
                 phonetic: '',
                 partOfSpeech: '',
                 examples: [],
-                id: 'middle__Marc LeBlanc',
+                id: 'junior__Marc LeBlanc',
                 category: 'middle'
             },
             {
@@ -360,7 +360,7 @@ export default [
                     { en: 'These two guys, in case you forgot, are called Bert and Ernie.', cn: '以防忘记，我告诉大家这两个人物叫伯特和尔尼。' },
                     { en: 'And I remembered Bert Jeffries’s letter telling me to stay away.', cn: '我记得伯特.杰弗里斯的来信告诫我远离战场。' }
                 ],
-                id: 'middle__Bert',
+                id: 'junior__Bert',
                 category: 'middle'
             },
             {
@@ -369,7 +369,7 @@ export default [
                 phonetic: "'hɑli",
                 partOfSpeech: '',
                 examples: [],
-                id: 'middle__Holly',
+                id: 'junior__Holly',
                 category: 'middle'
             },
             {
@@ -378,7 +378,7 @@ export default [
                 phonetic: 'kɑ:l',
                 partOfSpeech: '',
                 examples: [{ en: 'Call me Carl.', cn: '叫我卡尔吧。' }],
-                id: 'middle__Carl',
+                id: 'junior__Carl',
                 category: 'middle'
             },
             {
@@ -387,7 +387,7 @@ export default [
                 phonetic: 'mɑːk',
                 partOfSpeech: '',
                 examples: [],
-                id: 'middle__Mark',
+                id: 'junior__Mark',
                 category: 'middle'
             },
             {
@@ -399,7 +399,7 @@ export default [
                     { en: 'Jason: No, I just want to accumulate some useful experience there.', cn: '杰森:不想，我只想在那里积累一些有用的经验。' },
                     { en: 'Jason: So, can you help me to do this work?', cn: '杰森: 那么你能帮我做这个工作吗？' }
                 ],
-                id: 'middle__Jason',
+                id: 'junior__Jason',
                 category: 'middle'
             },
             {
@@ -413,7 +413,7 @@ export default [
                         cn: '他们陪伴玛丽和肯恩真的是出于诚挚的感情吗？ 亦或是这些悲惨的人能令他们感觉（或是看起来）更好?'
                     }
                 ],
-                id: 'middle__Ken',
+                id: 'junior__Ken',
                 category: 'middle'
             },
             {
@@ -422,7 +422,7 @@ export default [
                 phonetic: 'heiz',
                 partOfSpeech: '',
                 examples: [],
-                id: 'middle__Hayes',
+                id: 'junior__Hayes',
                 category: 'middle'
             },
             {
@@ -431,7 +431,7 @@ export default [
                 phonetic: "'dʒesikə",
                 partOfSpeech: '',
                 examples: [{ en: 'You can ask Jessica what it’s like to be his sister.', cn: '你可以问问杰西卡，做乔伊的姐姐是个什么感觉。' }],
-                id: 'middle__Jessica',
+                id: 'junior__Jessica',
                 category: 'middle'
             },
             {
@@ -440,7 +440,7 @@ export default [
                 phonetic: "'braɪən",
                 partOfSpeech: '',
                 examples: [{ en: 'Brian: So I could wear my swimmers to the office?', cn: '布莱恩：那么我可以穿我的游泳衣去办公室了？' }],
-                id: 'middle__Brian',
+                id: 'junior__Brian',
                 category: 'middle'
             },
             {
@@ -454,7 +454,7 @@ export default [
                         cn: '因此这次探险的第一个受害者是卢克自己，他决定离开。'
                     }
                 ],
-                id: 'middle__Luke',
+                id: 'junior__Luke',
                 category: 'middle'
             },
             {
@@ -463,7 +463,7 @@ export default [
                 phonetic: "'ɡrifin",
                 partOfSpeech: '',
                 examples: [],
-                id: 'middle__Griffin',
+                id: 'junior__Griffin',
                 category: 'middle'
             },
             {
@@ -478,7 +478,7 @@ export default [
                         cn: '特伦特希望该技术可以作为一种开源的解决方案在公司间共享。'
                     }
                 ],
-                id: 'middle__Trent',
+                id: 'junior__Trent',
                 category: 'middle'
             },
             {
@@ -491,7 +491,7 @@ export default [
                     { en: 'What do you like,Kitty?', cn: '你喜欢什么，基蒂？' },
                     { en: 'Kitty, what do you usually do with your aunt?', cn: '基蒂，你通常与你的姑母做什么？' }
                 ],
-                id: 'high__Kitty',
+                id: 'senior__Kitty',
                 category: 'high'
             },
             {
@@ -506,7 +506,7 @@ export default [
                         cn: '六年级结束的时候，我和科普卢斯夫人都流下了离别的眼泪，因为我被犹太公立中学录取了，而玛戈特也在那里读中学。'
                     }
                 ],
-                id: 'high__Margot',
+                id: 'senior__Margot',
                 category: 'high'
             },
             {
@@ -518,7 +518,7 @@ export default [
                     { en: 'Amy, do you like mouse?', cn: '艾米，你喜欢老鼠吗？' },
                     { en: '"Bye, Amy, " we said.', cn: '再见,艾米,“我们说。' }
                 ],
-                id: 'high__Amy',
+                id: 'senior__Amy',
                 category: 'high'
             },
             {
@@ -534,7 +534,7 @@ export default [
                         cn: '前几天我在图书馆遇见他时，他正在阅读莎士比亚的戏剧。'
                     }
                 ],
-                id: 'high__Shakespeare',
+                id: 'senior__Shakespeare',
                 category: 'high'
             },
             {
@@ -556,7 +556,7 @@ export default [
                         cn: '我认为在这引用塞缪尔·约翰逊的话是很合理的，他一生都在写关于弥尔顿的文章,他指出弥尔顿不熟练的寓言成为了这部诗的大败笔之一。'
                     }
                 ],
-                id: 'high__Samuel Johnson',
+                id: 'senior__Samuel Johnson',
                 category: 'high'
             },
             {
@@ -570,7 +570,7 @@ export default [
                         cn: '现在已有少数关于海豚的研究，但是总计并不多，亚特兰大埃默里大学的神经科学和行为生物学研究者--罗莉马里诺说道。'
                     }
                 ],
-                id: 'high__Lori',
+                id: 'senior__Lori',
                 category: 'high'
             },
             {
@@ -584,7 +584,7 @@ export default [
                         cn: '上午5点30分，双方在沼泽溪一带交火，面对巴福德的顽强抵御，海斯步步为营，谨慎前进，一直推进到葛底士堡大约2英里之处，随后他以两个旅的兵力列队进攻。'
                     }
                 ],
-                id: 'high__Buford',
+                id: 'senior__Buford',
                 category: 'high'
             },
             {
@@ -596,7 +596,7 @@ export default [
                     { en: 'Lester： I already have a job.', cn: '莱斯特：我已经有工作了。' },
                     { en: 'Lester: I’ve been writing for this magazine for fourteen years, Brad.', cn: '莱斯特：布莱德，我为这家杂志社写了十四年的文章。' }
                 ],
-                id: 'high__Lester',
+                id: 'senior__Lester',
                 category: 'high'
             },
             {
@@ -618,7 +618,7 @@ export default [
                         cn: '据说，这场交易发生在1997年，当 时她和泰勒都作为南非总统纳尔逊·曼德拉的客人访问南非。'
                     }
                 ],
-                id: 'high__Nelson Mandela',
+                id: 'senior__Nelson Mandela',
                 category: 'high'
             },
             {
@@ -634,7 +634,7 @@ export default [
                         cn: '在中东局势紧张的时刻，黎巴嫩总统埃利亚斯·赫拉维正在白宫。'
                     }
                 ],
-                id: 'high__Elias',
+                id: 'senior__Elias',
                 category: 'high'
             },
             {
@@ -653,7 +653,7 @@ export default [
                         cn: '伟大的选候腓得列威廉一世在鼓励法国的新教徒移居普鲁士的布兰登堡时采取类似的手法。'
                     }
                 ],
-                id: 'high__Frederick William I',
+                id: 'senior__Frederick William I',
                 category: 'high'
             },
             {
@@ -675,7 +675,7 @@ export default [
                         cn: '我现在临时能想到的最好的例子,就是沙皇彼得大帝,本来要等会再说的,彼得大帝是否判处了自己儿子死刑 还有争论,但至少他曾下令用酷刑折磨他的儿子'
                     }
                 ],
-                id: 'high__Peter the Great',
+                id: 'senior__Peter the Great',
                 category: 'high'
             },
             {
@@ -684,7 +684,7 @@ export default [
                 phonetic: '',
                 partOfSpeech: '',
                 examples: [],
-                id: 'high__Jan Hasek',
+                id: 'senior__Jan Hasek',
                 category: 'high'
             },
             {
@@ -693,7 +693,7 @@ export default [
                 phonetic: '',
                 partOfSpeech: '',
                 examples: [],
-                id: 'high__Hans Braun',
+                id: 'senior__Hans Braun',
                 category: 'high'
             },
             {
@@ -702,7 +702,7 @@ export default [
                 phonetic: '',
                 partOfSpeech: '',
                 examples: [],
-                id: 'high__Anna Petrov',
+                id: 'senior__Anna Petrov',
                 category: 'high'
             },
             {
@@ -711,7 +711,7 @@ export default [
                 phonetic: '',
                 partOfSpeech: '',
                 examples: [],
-                id: 'high__Johann Webber',
+                id: 'senior__Johann Webber',
                 category: 'high'
             },
             {
@@ -729,7 +729,7 @@ export default [
                         cn: '帕萨尼亚斯是一位2000年前的古希腊作家，经过一路不可思议的跋涉后，来询问有关现代奥运会情况。'
                     }
                 ],
-                id: 'high__Pausanias',
+                id: 'senior__Pausanias',
                 category: 'high'
             },
             {
@@ -744,7 +744,7 @@ export default [
                         cn: '然而，当他看到亚特兰大从她的房子出来跑步的时候，希波墨涅斯改变了他的心意。'
                     }
                 ],
-                id: 'high__Hippomenes',
+                id: 'senior__Hippomenes',
                 category: 'high'
             },
             {
@@ -753,7 +753,7 @@ export default [
                 phonetic: "'deɪzɪ",
                 partOfSpeech: 'n',
                 examples: [],
-                id: 'high__Daisy',
+                id: 'senior__Daisy',
                 category: 'high'
             },
             {
@@ -771,7 +771,7 @@ export default [
                         cn: '本周播放的这一集，弗雷迪•拉姆森重新出现在剧情里，他希望自己带来的旁氏冷霜的订单能帮他重回广告业。'
                     }
                 ],
-                id: 'high__Freddy',
+                id: 'senior__Freddy',
                 category: 'high'
             },
             {
@@ -786,7 +786,7 @@ export default [
                     },
                     { en: 'This may be the spot where Christopher Columbus rached America.', cn: '这里也许是克里斯托弗.哥伦布到达美洲的地点.' }
                 ],
-                id: 'high__Christopher Columbus',
+                id: 'senior__Christopher Columbus',
                 category: 'high'
             },
             {
@@ -795,7 +795,7 @@ export default [
                 phonetic: '',
                 partOfSpeech: 'n',
                 examples: [{ en: 'Johann Hari is a writer for the Independent newspaper.', cn: '约翰 • 哈里是《独立报》作家。' }],
-                id: 'high__Hari',
+                id: 'senior__Hari',
                 category: 'high'
             },
             {
@@ -817,7 +817,7 @@ export default [
                         cn: '“一次拜访中，我们碰巧谈到了马克·吐温，”伯德在给古尔特的信中写道。'
                     }
                 ],
-                id: 'high__Mark Twain',
+                id: 'senior__Mark Twain',
                 category: 'high'
             },
             {
@@ -826,7 +826,7 @@ export default [
                 phonetic: '',
                 partOfSpeech: 'n',
                 examples: [],
-                id: 'high__Tom Sawyer',
+                id: 'senior__Tom Sawyer',
                 category: 'high'
             },
             {
@@ -835,7 +835,7 @@ export default [
                 phonetic: '',
                 partOfSpeech: '',
                 examples: [],
-                id: 'high__Huckleberry Finn',
+                id: 'senior__Huckleberry Finn',
                 category: 'high'
             },
             {
@@ -850,7 +850,7 @@ export default [
                         cn: '萨缪尔·兰亨·克莱门是一位伟大的美国作家，他的笔名马克·吐温更为人熟知。'
                     }
                 ],
-                id: 'high__Samuel Langhorne Clemens',
+                id: 'senior__Samuel Langhorne Clemens',
                 category: 'high'
             },
             {
@@ -869,7 +869,7 @@ export default [
                         cn: '据报道，这位名为罗德里克 路易斯的23岁男子在西天堂接近警官斯科特布鲁姆、并大喊“我要一包粉！”'
                     }
                 ],
-                id: 'high__Roderick',
+                id: 'senior__Roderick',
                 category: 'high'
             },
             {
@@ -888,7 +888,7 @@ export default [
                         cn: '“我们相对来说还是挺乖的，”奥利弗笑着说，“但这些男孩子会交换身份上课——他们一个板球打得好，一个比较喜欢科学。'
                     }
                 ],
-                id: 'high__Oliver',
+                id: 'senior__Oliver',
                 category: 'high'
             },
             {
@@ -897,7 +897,7 @@ export default [
                 phonetic: "'hɔrəs",
                 partOfSpeech: 'n',
                 examples: [],
-                id: 'high__Horace',
+                id: 'senior__Horace',
                 category: 'high'
             },
             {
@@ -916,7 +916,7 @@ export default [
                         cn: '物理学最广为人知的一条定律——对任何一个动作而言，存在一个相同大小的反作用——由艾萨克·牛顿发现。'
                     }
                 ],
-                id: 'high__Isaac Newton',
+                id: 'senior__Isaac Newton',
                 category: 'high'
             },
             {
@@ -938,7 +938,7 @@ export default [
                         cn: '阿尔伯特·爱因斯坦能够演算出相对论，是因为他认为时间和空间不可能一成不变。'
                     }
                 ],
-                id: 'high__Albert Einstein',
+                id: 'senior__Albert Einstein',
                 category: 'high'
             },
             {
@@ -956,7 +956,7 @@ export default [
                         cn: '(路透社)-在周一的声明中，剑桥大学称，史蒂芬·霍金教授，世界上最顶尖的物理学家之一，因患重病而在剑桥住院。'
                     }
                 ],
-                id: 'high__Stephen Hawking',
+                id: 'senior__Stephen Hawking',
                 category: 'high'
             },
             {
@@ -965,7 +965,7 @@ export default [
                 phonetic: '',
                 partOfSpeech: '',
                 examples: [],
-                id: 'high__Joan of Arc',
+                id: 'senior__Joan of Arc',
                 category: 'high'
             },
             {
@@ -974,7 +974,7 @@ export default [
                 phonetic: '',
                 partOfSpeech: '',
                 examples: [],
-                id: 'high__Edward Lear',
+                id: 'senior__Edward Lear',
                 category: 'high'
             },
             {
@@ -992,7 +992,7 @@ export default [
                         cn: '住在一起的加西亚和扬达尔都对关于俄罗斯的研究抱有兴趣。'
                     }
                 ],
-                id: 'high__Garcia',
+                id: 'senior__Garcia',
                 category: 'high'
             },
             {
@@ -1001,7 +1001,7 @@ export default [
                 phonetic: "'keisi:",
                 partOfSpeech: '',
                 examples: [{ en: 'Jim and Casey are old friends from college.', cn: '吉姆和凯西是大学时代的老朋友。' }],
-                id: 'high__Casey',
+                id: 'senior__Casey',
                 category: 'high'
             },
             {
@@ -1010,7 +1010,7 @@ export default [
                 phonetic: '',
                 partOfSpeech: '',
                 examples: [{ en: 'Operator makes a call to Janson.', cn: '接线员给詹森打电话。' }],
-                id: 'high__Janson',
+                id: 'senior__Janson',
                 category: 'high'
             },
             {
@@ -1019,7 +1019,7 @@ export default [
                 phonetic: 'sleid',
                 partOfSpeech: '',
                 examples: [{ en: 'Slade: No, I’m just getting warmed up.', cn: '斯莱德：没有，我这才刚刚热身。' }],
-                id: 'high__Slade',
+                id: 'senior__Slade',
                 category: 'high'
             },
             {
@@ -1028,7 +1028,7 @@ export default [
                 phonetic: '',
                 partOfSpeech: '',
                 examples: [],
-                id: 'high__Southerton',
+                id: 'senior__Southerton',
                 category: 'high'
             },
             {
@@ -1037,7 +1037,7 @@ export default [
                 phonetic: '',
                 partOfSpeech: '',
                 examples: [],
-                id: 'high__Giotto di Bondone',
+                id: 'senior__Giotto di Bondone',
                 category: 'high'
             },
             {
@@ -1046,7 +1046,7 @@ export default [
                 phonetic: "mɑ:'sɑ:ttʃɔ:",
                 partOfSpeech: '',
                 examples: [],
-                id: 'high__Masaccio',
+                id: 'senior__Masaccio',
                 category: 'high'
             },
             {
@@ -1064,7 +1064,7 @@ export default [
                         cn: '她在使用计算机扫描之后发现，都灵裹尸布的遗像与列奥纳多·达·芬奇的自画像具有诸多相同的特点。'
                     }
                 ],
-                id: 'high__Leonardo da Vinci',
+                id: 'senior__Leonardo da Vinci',
                 category: 'high'
             },
             {
@@ -1078,7 +1078,7 @@ export default [
                         cn: '米开朗基罗在天花板上作画花了4年时间, 且是用仰卧的姿势进行的。'
                     }
                 ],
-                id: 'high__Michelangelo',
+                id: 'senior__Michelangelo',
                 category: 'high'
             },
             {
@@ -1087,7 +1087,7 @@ export default [
                 phonetic: "mə'ti:s",
                 partOfSpeech: '',
                 examples: [{ en: 'His paintings have outstanding style of Matisse.', cn: '他的绘画具有明显的马蒂斯的绘画风格。' }],
-                id: 'high__Matisse',
+                id: 'senior__Matisse',
                 category: 'high'
             },
             {
@@ -1109,7 +1109,7 @@ export default [
                         cn: '莫奈说过：“色彩的亮度，是源于对比的力度，而非其固有特质……原色在与其补色对比时，看起来最亮。”'
                     }
                 ],
-                id: 'high__Monet',
+                id: 'senior__Monet',
                 category: 'high'
             },
             {
@@ -1118,7 +1118,7 @@ export default [
                 phonetic: "'səufi",
                 partOfSpeech: '',
                 examples: [{ en: 'Sophie: Look! Who is that guy on the stage?', cn: '索菲：看那边，舞台上的那个人是谁啊？' }],
-                id: 'high__Sophie',
+                id: 'senior__Sophie',
                 category: 'high'
             },
             {
@@ -1133,7 +1133,7 @@ export default [
                         cn: '奥尔德林不久跟随阿姆斯特朗走下舷梯，成为在月球上登陆的第二个人。'
                     }
                 ],
-                id: 'high__Armstrong',
+                id: 'senior__Armstrong',
                 category: 'high'
             },
             {
@@ -1142,7 +1142,7 @@ export default [
                 phonetic: "'dʒænis",
                 partOfSpeech: '',
                 examples: [{ en: "Janice: It's been three years!", cn: '贾尼斯：三年了！' }],
-                id: 'high__Janice',
+                id: 'senior__Janice',
                 category: 'high'
             },
             {
@@ -1156,7 +1156,7 @@ export default [
                         cn: '罗莎琳，雅罗博士在研究人体化学组成的过程中，因为荷尔蒙的作用所进行的研究而获得了一项诺贝尔奖。'
                     }
                 ],
-                id: 'high__Rosalyn',
+                id: 'senior__Rosalyn',
                 category: 'high'
             },
             {
@@ -1171,7 +1171,7 @@ export default [
                     },
                     { en: 'But watch out for a duck I call Sally.', cn: '不过请注意一只被我叫做萨莉的鸭子。' }
                 ],
-                id: 'high__Sally',
+                id: 'senior__Sally',
                 category: 'high'
             },
             {
@@ -1190,7 +1190,7 @@ export default [
                         cn: '桑德斯也说她将要一直为那些有智力障碍的儿童或青少年的父母或看护人上课。'
                     }
                 ],
-                id: 'high__Sanders',
+                id: 'senior__Sanders',
                 category: 'high'
             },
             {
@@ -1209,7 +1209,7 @@ export default [
                         cn: '当时他知道她们很想要有个小孩，而克莱儿却通过另外一个捐精者的精子怀孕后不幸流产。'
                     }
                 ],
-                id: 'high__Claire',
+                id: 'senior__Claire',
                 category: 'high'
             },
             {
@@ -1218,7 +1218,7 @@ export default [
                 phonetic: "'mɛəriən",
                 partOfSpeech: 'n',
                 examples: [],
-                id: 'high__Marion',
+                id: 'senior__Marion',
                 category: 'high'
             },
             {
@@ -1240,7 +1240,7 @@ export default [
                         cn: '而且，间谍游戏在两个大国之间持续了很多年，在伊恩弗莱明，汤姆克兰西和约翰勒卡雷笔下被描绘的如此令人激动，已经远超越了意识形态的价值。'
                     }
                 ],
-                id: 'high__Clancy',
+                id: 'senior__Clancy',
                 category: 'high'
             },
             {
@@ -1262,7 +1262,7 @@ export default [
                         cn: '作为第一副总统夫人，阿比盖尔成为华盛顿夫人要好的朋友，依靠她在法院和国外的生活经验，对于官方娱乐活动提供了有益的帮助。'
                     }
                 ],
-                id: 'high__Abigail',
+                id: 'senior__Abigail',
                 category: 'high'
             },
             {
@@ -1284,7 +1284,7 @@ export default [
                         cn: '以前的获奖者有波诺和杰米·奥利弗，奖金将赠予获奖者选择的慈善机构。'
                     }
                 ],
-                id: 'high__Jamie',
+                id: 'senior__Jamie',
                 category: 'high'
             },
             {
@@ -1300,7 +1300,7 @@ export default [
                         cn: '过了几个小时，我的任务山姆解释说，我应该选择接受它。'
                     }
                 ],
-                id: 'high__Sam',
+                id: 'senior__Sam',
                 category: 'high'
             },
             {
@@ -1309,7 +1309,7 @@ export default [
                 phonetic: "æ'fi:ljə",
                 partOfSpeech: 'n',
                 examples: [],
-                id: 'high__Lia',
+                id: 'senior__Lia',
                 category: 'high'
             },
             {
@@ -1323,7 +1323,7 @@ export default [
                         cn: '普通大众感觉得到某种与政治的关联； 而其最为盛行的方面，乔治·萧伯纳描述得最好，他说：“问题是，他们总是与政治笑话一起当选。”'
                     }
                 ],
-                id: 'high__George Bernard Shaw',
+                id: 'senior__George Bernard Shaw',
                 category: 'high'
             },
             {
@@ -1339,7 +1339,7 @@ export default [
                         cn: '如同希金斯一样，他也是最为优秀，最为顽强的选手之一。'
                     }
                 ],
-                id: 'high__Higgins',
+                id: 'senior__Higgins',
                 category: 'high'
             },
             {
@@ -1357,7 +1357,7 @@ export default [
                         cn: '皮克林同意这篇论文“非常重要并且十分新颖”，他还补充说，“这项研究为奠定了交谈双方能够彼此理解的神经耦合提供了强有力的证据。”'
                     }
                 ],
-                id: 'high__Pickering',
+                id: 'senior__Pickering',
                 category: 'high'
             },
             {
@@ -1379,7 +1379,7 @@ export default [
                         cn: '很快，朱莉收到了一张神秘的纸条，纸条上指示她搭上从巴黎到威尼斯的火车，在火车上选择一名普通的游客，伺机使监视者相信这个人就是皮尔斯。'
                     }
                 ],
-                id: 'high__Pearce',
+                id: 'senior__Pearce',
                 category: 'high'
             },
             {
@@ -1388,7 +1388,7 @@ export default [
                 phonetic: '',
                 partOfSpeech: '',
                 examples: [],
-                id: 'high__Bahmad',
+                id: 'senior__Bahmad',
                 category: 'high'
             },
             {
@@ -1410,7 +1410,7 @@ export default [
                         cn: '在会议上，交通运输部部长诺尔·邓普西指出：“这是一个速度和车祸的严重程度之间有直接关系的事实证明。'
                     }
                 ],
-                id: 'high__Dempsey',
+                id: 'senior__Dempsey',
                 category: 'high'
             },
             {
@@ -1424,7 +1424,7 @@ export default [
                         cn: '林西克姆距巴尔的摩只有几分钟路程，它的邮政区域包括林西克姆社区、林西克姆高地和钢皮普利。'
                     }
                 ],
-                id: 'high__Shipley',
+                id: 'senior__Shipley',
                 category: 'high'
             },
             {
@@ -1442,7 +1442,7 @@ export default [
                         cn: '他们承认他们只是用纸剪出小精灵的形状然后用别针固定照了几张相，直到柯南·道尔也上当之后他们才意识到这玩笑开大了。'
                     }
                 ],
-                id: 'high__Arthur Conan Doyle',
+                id: 'senior__Arthur Conan Doyle',
                 category: 'high'
             },
             {
@@ -1451,7 +1451,7 @@ export default [
                 phonetic: '',
                 partOfSpeech: 'n',
                 examples: [{ en: 'By the way, do you like the Sherlock Holmes in movies?', cn: '顺便问一下，你喜欢电影中的夏洛克•福尔摩斯吗？' }],
-                id: 'high__Sherlock Holmes',
+                id: 'senior__Sherlock Holmes',
                 category: 'high'
             },
             {
@@ -1466,7 +1466,7 @@ export default [
                         cn: '不管怎样，对于那些通过他们自己的才干而非命运成为君主的人，我要说最杰出的就是摩西、居鲁士、罗穆卢斯、忒修斯，以及其他像他们这般的人物*。'
                     }
                 ],
-                id: 'high__Theseus',
+                id: 'senior__Theseus',
                 category: 'high'
             },
             {
@@ -1506,7 +1506,7 @@ export default [
                     { en: 'What do you want with us, Jesus of Nazareth?', cn: '拿撒勒的耶稣，我们与你有什么相干？' },
                     { en: 'According to the Christian religion,Jesus Christ resurrected from death.', cn: '根据基督教的说法，耶稣基督曾死而复生。' }
                 ],
-                id: 'high__Jesus',
+                id: 'senior__Jesus',
                 category: 'high'
             },
             {
@@ -1515,7 +1515,7 @@ export default [
                 phonetic: "'saɪklɑps",
                 partOfSpeech: '',
                 examples: [],
-                id: 'high__Cyclops',
+                id: 'senior__Cyclops',
                 category: 'high'
             },
             {
@@ -1533,7 +1533,7 @@ export default [
                         cn: '哈利学习的人物之一是瑟茜，瑟茜是法力高强的女巫，能把人变成猪。她出现在最伟大的故事之一----《奥德赛》中。'
                     }
                 ],
-                id: 'high__Circe',
+                id: 'senior__Circe',
                 category: 'high'
             },
             {
@@ -1542,7 +1542,7 @@ export default [
                 phonetic: '',
                 partOfSpeech: '',
                 examples: [{ en: 'Sinis caught sight of Theseus and hailed him.', cn: '辛尼斯看到忒修思，就和 他打招呼。' }],
-                id: 'high__Sinis',
+                id: 'senior__Sinis',
                 category: 'high'
             },
             {
@@ -1560,7 +1560,7 @@ export default [
                         cn: '普洛克洛斯忒斯总是请陌生人到山洞中过夜，如果客人很高，他就把他领到较短的床上。'
                     }
                 ],
-                id: 'high__Procrustes',
+                id: 'senior__Procrustes',
                 category: 'high'
             },
             {
@@ -1569,7 +1569,7 @@ export default [
                 phonetic: "piɡ'meiljən",
                 partOfSpeech: 'n',
                 examples: [],
-                id: 'high__Pygmalion',
+                id: 'senior__Pygmalion',
                 category: 'high'
             },
             {
@@ -1578,7 +1578,7 @@ export default [
                 phonetic: '',
                 partOfSpeech: '',
                 examples: [],
-                id: 'middle__Jacob Marley',
+                id: 'junior__Jacob Marley',
                 category: 'middle'
             },
             {
@@ -1587,7 +1587,7 @@ export default [
                 phonetic: '',
                 partOfSpeech: '',
                 examples: [],
-                id: 'middle__Jayce Coziar',
+                id: 'junior__Jayce Coziar',
                 category: 'middle'
             },
             {
@@ -1596,7 +1596,7 @@ export default [
                 phonetic: '',
                 partOfSpeech: '',
                 examples: [],
-                id: 'middle__Julie Thompson',
+                id: 'junior__Julie Thompson',
                 category: 'middle'
             },
             {
@@ -1605,7 +1605,7 @@ export default [
                 phonetic: '',
                 partOfSpeech: '',
                 examples: [],
-                id: 'middle__Whitcomb Judson',
+                id: 'junior__Whitcomb Judson',
                 category: 'middle'
             },
             {
@@ -1614,7 +1614,7 @@ export default [
                 phonetic: '',
                 partOfSpeech: '',
                 examples: [],
-                id: 'middle__Thomas Watson',
+                id: 'junior__Thomas Watson',
                 category: 'middle'
             },
             {
@@ -1623,7 +1623,7 @@ export default [
                 phonetic: '',
                 partOfSpeech: '',
                 examples: [],
-                id: 'middle__George Crum',
+                id: 'junior__George Crum',
                 category: 'middle'
             },
             {
@@ -1632,7 +1632,7 @@ export default [
                 phonetic: '',
                 partOfSpeech: '',
                 examples: [],
-                id: 'middle__James Naismith',
+                id: 'junior__James Naismith',
                 category: 'middle'
             },
             {
@@ -1647,7 +1647,7 @@ export default [
                         cn: '在1876年亚历山大·格雷厄姆·贝尔发明电话之时，他绝对不会料到电话在未来能做何用途。'
                     }
                 ],
-                id: 'middle__Alexander Graham Bell',
+                id: 'junior__Alexander Graham Bell',
                 category: 'middle'
             },
 
@@ -1656,7 +1656,7 @@ export default [
                 translation: '切尔西 • 兰曼',
                 phonetic: '',
                 partOfSpeech: '',
-                id: 'middle__Chelsea Lanmon',
+                id: 'junior__Chelsea Lanmon',
                 category: 'middle'
             },
 
@@ -1665,7 +1665,7 @@ export default [
                 translation: '杰米 • 埃尔斯沃恩',
                 phonetic: '',
                 partOfSpeech: '',
-                id: 'middle__Jamie Ellsworth',
+                id: 'junior__Jamie Ellsworth',
                 category: 'middle'
             },
 
@@ -1674,7 +1674,7 @@ export default [
                 translation: '保罗 • 斯托克',
                 phonetic: '',
                 partOfSpeech: '',
-                id: 'middle__Paul Stoker',
+                id: 'junior__Paul Stoker',
                 category: 'middle'
             },
 
@@ -1683,7 +1683,7 @@ export default [
                 translation: '丹 • 德维什',
                 phonetic: 'dæn',
                 partOfSpeech: '',
-                id: 'middle__Dan',
+                id: 'junior__Dan',
                 category: 'middle'
             },
 
@@ -1692,7 +1692,7 @@ export default [
                 translation: '奥森',
                 phonetic: "'ɔ:sən",
                 partOfSpeech: '',
-                id: 'middle__Orson',
+                id: 'junior__Orson',
                 category: 'middle'
             },
 
@@ -1711,7 +1711,7 @@ export default [
                         cn: '1783年初版后，这本由研究语言文字的美国男子诺亚·韦伯斯特(1758-1843)编写的参考书在整个19世界都一直占据美国畅销书榜。'
                     }
                 ],
-                id: 'high__Noah Webster',
+                id: 'senior__Noah Webster',
                 category: 'high'
             },
 
@@ -1720,7 +1720,7 @@ export default [
                 translation: '威廉•廷代尔（英国早期新教改革者）',
                 phonetic: '',
                 partOfSpeech: '',
-                id: 'high__William Tyndale',
+                id: 'senior__William Tyndale',
                 category: 'high'
             },
 
@@ -1730,7 +1730,7 @@ export default [
                 phonetic: '',
                 partOfSpeech: '',
                 examples: [{ en: 'Norman Bethune was a well-known international human itarian.', cn: '诺尔曼·白求恩是众所周知的国际友人。' }],
-                id: 'high__Norman Bethune',
+                id: 'senior__Norman Bethune',
                 category: 'high'
             },
 
@@ -1745,7 +1745,7 @@ export default [
                         cn: '在印度，一名印度教极端分子刺杀了精神及政治领袖莫汉达斯·甘地。'
                     }
                 ],
-                id: 'high__Mohandas Gandhi',
+                id: 'senior__Mohandas Gandhi',
                 category: 'high'
             },
 
@@ -1764,7 +1764,7 @@ export default [
                         cn: '你书中关于查尔斯·巴贝奇（Charles Babbage）的故事我很喜欢，他在十九世纪二十年代就发明了计算机概念，而真正的计算机却是在一个世纪之后出现的。'
                     }
                 ],
-                id: 'high__Charles Babbage',
+                id: 'senior__Charles Babbage',
                 category: 'high'
             },
 
@@ -1779,7 +1779,7 @@ export default [
                         cn: '除了居里夫人一家之外，爱因斯坦、牛顿和现代电脑科学的创始人阿兰·图灵都是左撇子。'
                     }
                 ],
-                id: 'high__Alan Turing',
+                id: 'senior__Alan Turing',
                 category: 'high'
             },
 
@@ -1788,7 +1788,7 @@ export default [
                 translation: '叶卡捷琳娜二世（俄国女皇）',
                 phonetic: "'kæθərin",
                 partOfSpeech: '',
-                id: 'high__CatherineⅡ',
+                id: 'senior__CatherineⅡ',
                 category: 'high'
             },
 
@@ -1797,7 +1797,7 @@ export default [
                 translation: '伊丽莎白•弗赖伊（英国慈善家）',
                 phonetic: '',
                 partOfSpeech: '',
-                id: 'high__Elizabeth Fry',
+                id: 'senior__Elizabeth Fry',
                 category: 'high'
             },
 
@@ -1806,7 +1806,7 @@ export default [
                 translation: '简•古道尔(英国动物学家)',
                 phonetic: '',
                 partOfSpeech: '',
-                id: 'high__Jane Goodall',
+                id: 'senior__Jane Goodall',
                 category: 'high'
             },
 
@@ -1815,7 +1815,7 @@ export default [
                 translation: '乔迪•威廉斯（美国诺贝尔和平奖得者）',
                 phonetic: '',
                 partOfSpeech: '',
-                id: 'high__Jody Williams',
+                id: 'senior__Jody Williams',
                 category: 'high'
             },
 
@@ -1824,7 +1824,7 @@ export default [
                 translation: '查理•卓别林（英国喜剧大师）',
                 phonetic: '',
                 partOfSpeech: '',
-                id: 'high__Charlie Chaplin',
+                id: 'senior__Charlie Chaplin',
                 category: 'high'
             },
 
@@ -1833,7 +1833,7 @@ export default [
                 translation: '维克多•雨果（法国文学家）',
                 phonetic: '',
                 partOfSpeech: '',
-                id: 'high__Victor Hugo',
+                id: 'senior__Victor Hugo',
                 category: 'high'
             },
 
@@ -1843,7 +1843,7 @@ export default [
                 phonetic: '',
                 partOfSpeech: '',
                 examples: [{ en: 'Ahmed Aziz is a businessman from Jordan .', cn: '艾哈迈德·阿齐兹是一位来自约旦的商人。' }],
-                id: 'high__Ahmed Aziz',
+                id: 'senior__Ahmed Aziz',
                 category: 'high'
             },
 
@@ -1858,7 +1858,7 @@ export default [
                         cn: '当来自法国的达琳•库隆匆忙走进门的时候，她认出了托尼•加西亚微笑的面孔。'
                     }
                 ],
-                id: 'high__Darlene Coulon',
+                id: 'senior__Darlene Coulon',
                 category: 'high'
             },
 
@@ -1873,7 +1873,7 @@ export default [
                         cn: '随后，来自日本的永田明微笑着走了进来，同时进来的还有加拿大的乔治•库克。'
                     }
                 ],
-                id: 'high__Akira Nagata',
+                id: 'senior__Akira Nagata',
                 category: 'high'
             },
 
@@ -1883,7 +1883,7 @@ export default [
                 phonetic: '',
                 partOfSpeech: '',
                 examples: [{ en: 'In one place, you can watch magic shows with Merlin the Wizard.', cn: '在有的地方，你还能和大魔术师梅林一起观看魔术表演。' }],
-                id: 'high__Merlin the Wizard',
+                id: 'senior__Merlin the Wizard',
                 category: 'high'
             },
 
@@ -1898,7 +1898,7 @@ export default [
                         cn: '波兰天文学家尼古劳斯． 哥白尼除了以其革新的「 地球环绕太阳旋转」 论著称， 据说在美食上也有成就。'
                     }
                 ],
-                id: 'high__Nicolaus Copernicus',
+                id: 'senior__Nicolaus Copernicus',
                 category: 'high'
             },
 
@@ -1921,7 +1921,7 @@ export default [
                         cn: '法拉兹-法曾，苏珊-里维拉和大卫-惠特尼在"心理科学"杂志上有一篇新论文，为灯笼的假设提供了到目前为止最好的证据。'
                     }
                 ],
-                id: 'high__Whitney',
+                id: 'senior__Whitney',
                 category: 'high'
             },
 
@@ -1930,7 +1930,7 @@ export default [
                 translation: '福斯特（姓或男名）',
                 phonetic: "'fɔstɚ",
                 partOfSpeech: '',
-                id: 'high__Foster',
+                id: 'senior__Foster',
                 category: 'high'
             },
 
@@ -1945,7 +1945,7 @@ export default [
                         cn: '是查尔斯。奎林把1957-1997年期间大气层中二氧化碳的含量作了精确的统计。'
                     }
                 ],
-                id: 'high__Charles Keeling',
+                id: 'senior__Charles Keeling',
                 category: 'high'
             },
 
@@ -1960,7 +1960,7 @@ export default [
                         cn: '另一方面，还有一些人，像科学家乔治治·汉布利，反对上面的观点，他们认为我们不必担心空气中会有高含量的二氧化碳。'
                     }
                 ],
-                id: 'high__George Hambley',
+                id: 'senior__George Hambley',
                 category: 'high'
             },
 
@@ -1969,7 +1969,7 @@ export default [
                 translation: '马蒂•菲尔丁',
                 phonetic: "'mɑ:ti",
                 partOfSpeech: '',
-                id: 'high__Marty',
+                id: 'senior__Marty',
                 category: 'high'
             },
 
@@ -1978,7 +1978,7 @@ export default [
                 translation: '巴里•明托',
                 phonetic: '',
                 partOfSpeech: '',
-                id: 'high__Barry Minto',
+                id: 'senior__Barry Minto',
                 category: 'high'
             },
 
@@ -2001,7 +2001,7 @@ export default [
                         cn: '艾萨克·阿西莫夫（Isaac Asimov）是美国唯一位在每一版杜威图书里都有出现他的书的作家。'
                     }
                 ],
-                id: 'high__Isaac Asimov',
+                id: 'senior__Isaac Asimov',
                 category: 'high'
             },
 
@@ -2011,7 +2011,7 @@ export default [
                 phonetic: '',
                 partOfSpeech: '',
                 examples: [{ en: 'Larry Belmont worked for a company that made robots.', cn: '拉里·贝尔蒙特的工作，这家公司制造的机器人。' }],
-                id: 'high__Larry Belmont',
+                id: 'senior__Larry Belmont',
                 category: 'high'
             },
 
@@ -2024,7 +2024,7 @@ export default [
                     { en: 'As she turned around, there stood Gladys Claffern.', cn: '她刚一转身，就看到格拉蒂斯·克拉芬站在那里。' },
                     { en: 'As she turned around , there stood Gladys Claffern.', cn: '当她转过身去时，格拉雷斯·克拉芬站在那里。' }
                 ],
-                id: 'high__Gladys Claffern',
+                id: 'senior__Gladys Claffern',
                 category: 'high'
             },
 
@@ -2039,7 +2039,7 @@ export default [
                         cn: '缆车系统建于1873年，是由安德鲁·海利迪发明的，他试图找到一种比马拉轨道车更好的交通方式。'
                     }
                 ],
-                id: 'high__Andrew Hallidie',
+                id: 'senior__Andrew Hallidie',
                 category: 'high'
             },
 
@@ -2062,7 +2062,7 @@ export default [
                         cn: '这是1848年之前，因为它是所提到乔治斯蒂芬森在这一年。'
                     }
                 ],
-                id: 'high__George Stephenson',
+                id: 'senior__George Stephenson',
                 category: 'high'
             },
 
@@ -2078,7 +2078,7 @@ export default [
                         cn: '亚历山大·格拉汉姆·贝尔和伊莱莎·格雷在1876年的某个时间几乎同时递交了专利申请。'
                     }
                 ],
-                id: 'high__Alexander Graham',
+                id: 'senior__Alexander Graham',
                 category: 'high'
             },
 
@@ -2097,7 +2097,7 @@ export default [
                         cn: '詹姆斯·戴森奖是一项鼓励新人的设计奖项。'
                     }
                 ],
-                id: 'high__James Dyson',
+                id: 'senior__James Dyson',
                 category: 'high'
             },
 
@@ -2106,7 +2106,7 @@ export default [
                 translation: '阿什里塔.弗曼',
                 phonetic: '',
                 partOfSpeech: '',
-                id: 'high__Ashrita Furman',
+                id: 'senior__Ashrita Furman',
                 category: 'high'
             },
 
@@ -2115,7 +2115,7 @@ export default [
                 translation: '斯里琴摩',
                 phonetic: '',
                 partOfSpeech: '',
-                id: 'high__Sri chinmoy',
+                id: 'senior__Sri chinmoy',
                 category: 'high'
             },
 
@@ -2130,7 +2130,7 @@ export default [
                         cn: '这些旅行者中最出名的就是马可波罗，他的所见所闻后来被一位意大利传奇小说家记载下来，并加以润色。'
                     }
                 ],
-                id: 'high__Marco Polo',
+                id: 'senior__Marco Polo',
                 category: 'high'
             },
 
@@ -2140,7 +2140,7 @@ export default [
                 phonetic: 'ˈsæmjuəl',
                 partOfSpeech: '',
                 examples: [{ en: '“Look at you,” she says pointing at Samuel, age five.', cn: '“看看你，”她指着照片中的五岁塞缪尔说到。' }],
-                id: 'high__Samuel',
+                id: 'senior__Samuel',
                 category: 'high'
             },
 
@@ -2159,7 +2159,7 @@ export default [
                         cn: '英国政府将布赖任命为殖民地长官，使得他从一个优秀海员演变成一个极其无能的管理者。'
                     }
                 ],
-                id: 'high__Captain Bligh',
+                id: 'senior__Captain Bligh',
                 category: 'high'
             },
 
@@ -2173,7 +2173,7 @@ export default [
                     { en: 'Joseph is the right man for the job. You should recommend him.', cn: '约瑟夫是这份工作的合适人选，你该推荐他。' },
                     { en: 'Joseph pulled the nurse into a corner and muttered something to her.', cn: '约瑟夫把护士拉到一个角落里，和她嘀咕着什么。' }
                 ],
-                id: 'high__Joseph',
+                id: 'senior__Joseph',
                 category: 'high'
             },
 
@@ -2182,7 +2182,7 @@ export default [
                 translation: '纳撒尼尔.沃德',
                 phonetic: '',
                 partOfSpeech: '',
-                id: 'high__Nathaniel Ward',
+                id: 'senior__Nathaniel Ward',
                 category: 'high'
             },
 
@@ -2191,7 +2191,7 @@ export default [
                 translation: '法尔热神父（法）',
                 phonetic: '',
                 partOfSpeech: '',
-                id: 'high__Father Farges',
+                id: 'senior__Father Farges',
                 category: 'high'
             },
 
@@ -2200,7 +2200,7 @@ export default [
                 translation: '珀斯.布莱克鲍罗',
                 phonetic: '',
                 partOfSpeech: '',
-                id: 'high__Perce Blackborrow',
+                id: 'senior__Perce Blackborrow',
                 category: 'high'
             },
 
@@ -2219,7 +2219,7 @@ export default [
                         cn: '名单涵盖了各大洲的古迹，包括欧内斯特，沙克尔顿爵士1908年远征南极洲时住的小屋、始于公元前8000年前的澳大利亚丹皮尔地区的岩画群。'
                     }
                 ],
-                id: 'high__Sir Ernest Shackleton',
+                id: 'senior__Sir Ernest Shackleton',
                 category: 'high'
             },
 
@@ -2234,7 +2234,7 @@ export default [
                         cn: '汤姆·奥德·利兹是船员中自私而又脾气暴躁的人，他的态度会使别人不安。'
                     }
                 ],
-                id: 'high__Tom Orde-Lees',
+                id: 'senior__Tom Orde-Lees',
                 category: 'high'
             },
 
@@ -2249,7 +2249,7 @@ export default [
                         cn: '换句话说，赫西已经把生命中的15年奉献给了世贸中心的重建。'
                     }
                 ],
-                id: 'high__Hussey',
+                id: 'senior__Hussey',
                 category: 'high'
             },
 
@@ -2258,7 +2258,7 @@ export default [
                 translation: '弗兰克.沃斯利',
                 phonetic: '',
                 partOfSpeech: '',
-                id: 'high__Frank Worsley',
+                id: 'senior__Frank Worsley',
                 category: 'high'
             },
 
@@ -2267,7 +2267,7 @@ export default [
                 translation: '休伯特.哈德逊',
                 phonetic: '',
                 partOfSpeech: '',
-                id: 'high__Hubert Hudson',
+                id: 'senior__Hubert Hudson',
                 category: 'high'
             },
 
@@ -2276,7 +2276,7 @@ export default [
                 translation: '莱昂内尔.格林斯特里特',
                 phonetic: '',
                 partOfSpeech: '',
-                id: 'high__Lionel Greenstreet',
+                id: 'senior__Lionel Greenstreet',
                 category: 'high'
             },
 
@@ -2291,7 +2291,7 @@ export default [
                         cn: '她还表示，有一次，在电话交谈中，里根挂了她的电话。'
                     }
                 ],
-                id: 'high__Regan',
+                id: 'senior__Regan',
                 category: 'high'
             },
 
@@ -2301,7 +2301,7 @@ export default [
                 phonetic: "'ɡɔnəril",
                 partOfSpeech: '',
                 examples: [{ en: 'This part is equal in value to what I give to Goneril.', cn: '这部份和我给贡纳莉的那部份价值相等。' }],
-                id: 'high__Goneril',
+                id: 'senior__Goneril',
                 category: 'high'
             },
 
@@ -2316,7 +2316,7 @@ export default [
                         cn: '不要对安妮.科迪莉亚的想象力不满，戴安娜，我总是为没有在童话世界中度过一段岁月的孩子感到遗憾。'
                     }
                 ],
-                id: 'high__Cordelia',
+                id: 'senior__Cordelia',
                 category: 'high'
             },
 
@@ -2331,7 +2331,7 @@ export default [
                         cn: '我一个来自纽约奥尔巴尼的学生曾患有严重的抑郁症。'
                     }
                 ],
-                id: 'high__Albany',
+                id: 'senior__Albany',
                 category: 'high'
             },
 
@@ -2350,7 +2350,7 @@ export default [
                         cn: '但废除从伦敦到康沃尔的单身旅行者共用铺位的运动却表明，如同葛丽泰·嘉宝那样，现在的我们希望独处。'
                     }
                 ],
-                id: 'high__Cornwall',
+                id: 'senior__Cornwall',
                 category: 'high'
             },
 
@@ -2360,7 +2360,7 @@ export default [
                 phonetic: "'bɝɡəndi",
                 partOfSpeech: '',
                 examples: [{ en: '...a bottle of white burgundy.', cn: '...一瓶勃艮第白葡萄酒。' }],
-                id: 'high__Burgundy',
+                id: 'senior__Burgundy',
                 category: 'high'
             },
 
@@ -2379,7 +2379,7 @@ export default [
                         cn: '“我们发现意外的财产收入与之后一年内较高的满足感以及更好的精神状况有十分密切的联系，”奥斯瓦德说。'
                     }
                 ],
-                id: 'high__Oswald',
+                id: 'senior__Oswald',
                 category: 'high'
             },
 
@@ -2394,7 +2394,7 @@ export default [
                         cn: '1976年6月5日，李约瑟作为剑桥大学凯斯学院的院长进行了他最后一次说教或演讲，下边就是他的讲话的引用。'
                     }
                 ],
-                id: 'high__Caius',
+                id: 'senior__Caius',
                 category: 'high'
             },
 
@@ -2403,7 +2403,7 @@ export default [
                 translation: '玛丽安.琼斯',
                 phonetic: '',
                 partOfSpeech: '',
-                id: 'high__Maryann Jines',
+                id: 'senior__Maryann Jines',
                 category: 'high'
             },
 
@@ -2419,7 +2419,7 @@ export default [
                         cn: '在这一天，我们欢庆马丁·路德·金博士重返国家大草坪。'
                     }
                 ],
-                id: 'high__Martin Luther King Jr.',
+                id: 'senior__Martin Luther King Jr.',
                 category: 'high'
             },
 
@@ -2434,7 +2434,7 @@ export default [
                         cn: '朱莉接下来的计划包括《新埃及艳后》和《塞丽娜》两部电影，后一部讲述的是一个女人试图杀死继子的故事。'
                     }
                 ],
-                id: 'high__Serena',
+                id: 'senior__Serena',
                 category: 'high'
             },
 
@@ -2443,7 +2443,7 @@ export default [
                 translation: '斯考特',
                 phonetic: 'skaʊt',
                 partOfSpeech: '',
-                id: 'high__Scout',
+                id: 'senior__Scout',
                 category: 'high'
             },
 
@@ -2458,7 +2458,7 @@ export default [
                         cn: '希腊人仍在使用一些古代的场所，如普尼克斯和希罗德•阿提库剧场。'
                     }
                 ],
-                id: 'high__Atticus',
+                id: 'senior__Atticus',
                 category: 'high'
             },
 
@@ -2467,7 +2467,7 @@ export default [
                 translation: '杰姆',
                 phonetic: '',
                 partOfSpeech: '',
-                id: 'high__Jem',
+                id: 'senior__Jem',
                 category: 'high'
             },
 
@@ -2482,7 +2482,7 @@ export default [
                         cn: '亚瑟和卡尔都很讨厌对方，但是比尔却和他们两个都很好。'
                     }
                 ],
-                id: 'high__Arthur',
+                id: 'senior__Arthur',
                 category: 'high'
             },
 
@@ -2491,7 +2491,7 @@ export default [
                 translation: '沃尔特.坎宁安',
                 phonetic: '',
                 partOfSpeech: '',
-                id: 'high__Walter Cunningham',
+                id: 'senior__Walter Cunningham',
                 category: 'high'
             },
 
@@ -2504,7 +2504,7 @@ export default [
                     { en: 'Caroline, will you be there?', cn: '卡罗琳，你会出席吗？' },
                     { en: 'Caroline and Douglas will be there too.', cn: '卡罗琳和道格拉斯也将出席。' }
                 ],
-                id: 'high__Caroline',
+                id: 'senior__Caroline',
                 category: 'high'
             },
 
@@ -2513,7 +2513,7 @@ export default [
                 translation: '尤厄尔',
                 phonetic: '',
                 partOfSpeech: '',
-                id: 'high__Ewell',
+                id: 'senior__Ewell',
                 category: 'high'
             },
 
@@ -2522,7 +2522,7 @@ export default [
                 translation: '梅耶拉',
                 phonetic: '',
                 partOfSpeech: '',
-                id: 'high__Mayella',
+                id: 'senior__Mayella',
                 category: 'high'
             },
 
@@ -2542,7 +2542,7 @@ export default [
                     },
                     { en: 'This is the second book (that) I have read written by Jane Austin.', cn: '这是我读过的简·奥斯汀的第二本书。' }
                 ],
-                id: 'high__Jane Austin',
+                id: 'senior__Jane Austin',
                 category: 'high'
             },
 
@@ -2558,7 +2558,7 @@ export default [
                         cn: '一家电子书公司正在为夏洛蒂·勃朗特、柯南和莎士比亚的作品添加背景音乐，以期望吸引年轻读者。'
                     }
                 ],
-                id: 'high__Charlotte Bronte',
+                id: 'senior__Charlotte Bronte',
                 category: 'high'
             },
 
@@ -2573,7 +2573,7 @@ export default [
                         cn: '写了《飘》的美国作家玛格丽特米歇尔，1949被一辆飞驰而来的汽车撞倒身亡。'
                     }
                 ],
-                id: 'high__Margaret Mitchell',
+                id: 'senior__Margaret Mitchell',
                 category: 'high'
             },
 
@@ -2582,7 +2582,7 @@ export default [
                 translation: '拉迪亚德.吉普林',
                 phonetic: '',
                 partOfSpeech: '',
-                id: 'high__Rudyard Kipling',
+                id: 'senior__Rudyard Kipling',
                 category: 'high'
             },
 
@@ -2597,7 +2597,7 @@ export default [
                         cn: '正如伟大的英国作家乔治·艾略特一个世纪以前所预言，一旦建立，这个犹太国家将“在东方的专制暴政中间像一颗明星一样发光”。'
                     }
                 ],
-                id: 'high__George Eliot',
+                id: 'senior__George Eliot',
                 category: 'high'
             },
 
@@ -2606,7 +2606,7 @@ export default [
                 translation: '贝特西.特洛特伍德',
                 phonetic: '',
                 partOfSpeech: '',
-                id: 'high__Betsy Trotwood',
+                id: 'senior__Betsy Trotwood',
                 category: 'high'
             },
 
@@ -2615,7 +2615,7 @@ export default [
                 translation: '杰贝兹.威尔逊',
                 phonetic: '',
                 partOfSpeech: '',
-                id: 'high__Jaez Wilson',
+                id: 'senior__Jaez Wilson',
                 category: 'high'
             },
 
@@ -2631,7 +2631,7 @@ export default [
                     },
                     { en: 'There he helped Odysseus when the hero came to him for advice.', cn: '在那儿，当奥德修斯前去征求他的意见时，泰瑞西斯帮助了他。' }
                 ],
-                id: 'high__Odysseus',
+                id: 'senior__Odysseus',
                 category: 'high'
             },
 
@@ -2646,7 +2646,7 @@ export default [
                         cn: '荷马史诗里的忒勒马科斯在晚上把他的车竖直靠墙，而其他的车则被卸去了轮毂以防止变形（戈登，1978）。'
                     }
                 ],
-                id: 'high__Telemachus',
+                id: 'senior__Telemachus',
                 category: 'high'
             },
 
@@ -2655,7 +2655,7 @@ export default [
                 translation: '珀涅罗珀（Odysseus 的忠实妻子）',
                 phonetic: "pə'nɛləpi",
                 partOfSpeech: '',
-                id: 'high__Penelope',
+                id: 'senior__Penelope',
                 category: 'high'
             },
 
@@ -2670,7 +2670,7 @@ export default [
                         cn: '我们的主角是珀尔修斯，他是一个半人神，因为他的爸爸是一个神，宙斯，而他的妈妈是一个人。'
                     }
                 ],
-                id: 'high__Perseus',
+                id: 'senior__Perseus',
                 category: 'high'
             }
         ]
@@ -2693,7 +2693,7 @@ export default [
                 phonetic: 'tʃaɪniːz',
                 partOfSpeech: 'n',
                 examples: [{ en: 'Do you fancy going out for a Chinese?', cn: '你想不想出去吃顿中餐？' }],
-                id: 'middle__Chinese',
+                id: 'junior__Chinese',
                 category: 'middle'
             },
             {
@@ -2727,7 +2727,7 @@ export default [
                 phonetic: 'ði juˈnaɪtɪd stets',
                 partOfSpeech: 'n',
                 examples: [],
-                id: 'middle__the United States',
+                id: 'junior__the United States',
                 category: 'middle'
             },
             {
@@ -2738,7 +2738,7 @@ export default [
                 examples: [
                     { en: "It is not known if they will return to the UK for the child's birth .", cn: '现在还不知道他们是否会为了孩子的出生而回到英国。' }
                 ],
-                id: 'middle__the UK',
+                id: 'junior__the UK',
                 category: 'middle'
             },
             {
@@ -2747,7 +2747,7 @@ export default [
                 phonetic: "'iŋɡlənd",
                 partOfSpeech: 'n',
                 examples: [],
-                id: 'middle__England',
+                id: 'junior__England',
                 category: 'middle'
             },
             {
@@ -2761,7 +2761,7 @@ export default [
                     { en: 'the English countryside', cn: '英格兰乡村' },
                     { en: 'English grammar', cn: '英语语法' }
                 ],
-                id: 'middle__English',
+                id: 'junior__English',
                 category: 'middle'
             },
             {
@@ -2792,7 +2792,7 @@ export default [
                     { en: 'the British government', cn: '英国政府' },
                     { en: 'a British-born scientist', cn: '一名英国出生的科学家' }
                 ],
-                id: 'middle__British',
+                id: 'junior__British',
                 category: 'middle'
             },
             {
@@ -2806,7 +2806,7 @@ export default [
                         cn: '这些案件由外交部负责处理，而海牙公约缔约国的案件则由英格兰和威尔士司法部、以及苏格兰和北爱尔兰法庭进行处理。'
                     }
                 ],
-                id: 'high__Scottish',
+                id: 'senior__Scottish',
                 category: 'high'
             },
             {
@@ -2827,7 +2827,7 @@ export default [
                     { en: 'Her familiarity with Japanese surprised me.', cn: '她对日语的熟谙使我惊奇。' },
                     { en: 'a Japanese car', cn: '日本(汽)车' }
                 ],
-                id: 'middle__Japanese',
+                id: 'junior__Japanese',
                 category: 'middle'
             },
             {
@@ -2839,7 +2839,7 @@ export default [
                     { en: 'Germany borders on France.', cn: '德国与法国接壤。' },
                     { en: 'Red wine made in France is famous for its high quality.', cn: '法国出产的红葡萄酒以质优而闻名。' }
                 ],
-                id: 'middle__France',
+                id: 'junior__France',
                 category: 'middle'
             },
             {
@@ -2851,7 +2851,7 @@ export default [
                     { en: 'How do you ask for directions in French?', cn: '上等的法国葡萄酒' },
                     { en: 'an excellent French wine', cn: '用法语怎么问路？' }
                 ],
-                id: 'middle__French',
+                id: 'junior__French',
                 category: 'middle'
             },
             {
@@ -2876,7 +2876,7 @@ export default [
                     { en: 'Half of the books are in German.', cn: '这些书有一半是德语的。' },
                     { en: 'German history', cn: '德国历史' }
                 ],
-                id: 'middle__German',
+                id: 'junior__German',
                 category: 'middle'
             },
             {
@@ -2889,7 +2889,7 @@ export default [
                     { en: 'He went out to Australia about five years ago.', cn: '他大约在五年前移居澳大利亚。' },
                     { en: 'In the past, English criminals were transported to Australia.', cn: '过去，英国犯人被流放到澳大利亚。' }
                 ],
-                id: 'middle__Australia',
+                id: 'junior__Australia',
                 category: 'middle'
             },
             {
@@ -2904,7 +2904,7 @@ export default [
                         cn: '不管他们是谁，他们绝不会知道自己是一个澳大利亚人的血亲兄弟或姐妹。'
                     }
                 ],
-                id: 'middle__Australian',
+                id: 'junior__Australian',
                 category: 'middle'
             },
             {
@@ -2946,7 +2946,7 @@ export default [
                     { en: 'This book treats of the caste system in India.', cn: '这本书论述了印度的种姓制度。' },
                     { en: 'If you come to India for just one thing, this should be it.', cn: '如果你只为一件事来到印度，那就到这儿来吧。' }
                 ],
-                id: 'middle__India',
+                id: 'junior__India',
                 category: 'middle'
             },
             {
@@ -2955,7 +2955,7 @@ export default [
                 phonetic: "'ɪndɪən",
                 partOfSpeech: 'adj',
                 examples: [{ en: '...the Indian government.', cn: '...印度政府。' }],
-                id: 'middle__Indian',
+                id: 'junior__Indian',
                 category: 'middle'
             },
             {
@@ -2971,7 +2971,7 @@ export default [
                         cn: '在亚洲其他地区的广泛经历帮助他克服了文化障碍。'
                     }
                 ],
-                id: 'middle__Asia',
+                id: 'junior__Asia',
                 category: 'middle'
             },
             {
@@ -2980,7 +2980,7 @@ export default [
                 phonetic: 'ˈeʒən, ˈeʃən',
                 partOfSpeech: 'adj / n',
                 examples: [{ en: 'Many of the shops were run by Asians.', cn: '这些商店中有许多是由亚洲人经营的。' }],
-                id: 'middle__Asian',
+                id: 'junior__Asian',
                 category: 'middle'
             },
             {
@@ -2993,7 +2993,7 @@ export default [
                     { en: 'The practice still prevails in some parts of Africa.', cn: '这种做法在非洲某些地区仍然很盛行。' },
                     { en: 'He traversed alone the whole continent of Africa from east to west.', cn: '他独自一人从东到西横越整个非洲大陆。' }
                 ],
-                id: 'middle__Africa',
+                id: 'junior__Africa',
                 category: 'middle'
             },
             {
@@ -3002,7 +3002,7 @@ export default [
                 phonetic: "'æfrɪkən",
                 partOfSpeech: 'adj',
                 examples: [{ en: '...the African continent.', cn: '…非洲大陆。' }],
-                id: 'high__African',
+                id: 'senior__African',
                 category: 'high'
             },
             {
@@ -3011,7 +3011,7 @@ export default [
                 phonetic: "'jʊrəp",
                 partOfSpeech: 'n',
                 examples: [{ en: 'eastern Europe', cn: '东欧' }],
-                id: 'middle__Europe',
+                id: 'junior__Europe',
                 category: 'middle'
             },
             {
@@ -3023,7 +3023,7 @@ export default [
                     { en: 'European languages', cn: '欧洲的语言' },
                     { en: 'our European partners', cn: '我们的欧洲伙伴' }
                 ],
-                id: 'middle__European',
+                id: 'junior__European',
                 category: 'middle'
             },
             {
@@ -3045,7 +3045,7 @@ export default [
                         cn: '来自美洲、欧洲、亚洲、非洲、中东和大洋洲的大约100名临床医生、科学家以及公共卫生专业人员介绍了取得的结果和经验。'
                     }
                 ],
-                id: 'high__Oceania',
+                id: 'senior__Oceania',
                 category: 'high'
             },
             {
@@ -3086,7 +3086,7 @@ export default [
                     { en: 'In Thailand?', cn: '在泰国吗？' },
                     { en: 'I was born in Thailand.', cn: '我可是在泰国出生的。' }
                 ],
-                id: 'middle__Thailand',
+                id: 'junior__Thailand',
                 category: 'middle'
             },
             {
@@ -3104,7 +3104,7 @@ export default [
                         cn: '所以改天你和你的兄弟去吃泰国菜，你就可以让他像个胆小鬼眼巴巴地看着你（我讨厌我的兄弟）。'
                     }
                 ],
-                id: 'middle__Thai',
+                id: 'junior__Thai',
                 category: 'middle'
             },
             {
@@ -3113,7 +3113,7 @@ export default [
                 phonetic: "'rʌʃən",
                 partOfSpeech: 'adj',
                 examples: [{ en: '...the Russian parliament.', cn: '...俄罗斯国会。' }],
-                id: 'middle__Russian',
+                id: 'junior__Russian',
                 category: 'middle'
             },
             {
@@ -3128,7 +3128,7 @@ export default [
                         cn: '回到你的问题上：荷兰大地是否赋予了我艺术创作的灵感？'
                     }
                 ],
-                id: 'high__Netherlands',
+                id: 'senior__Netherlands',
                 category: 'high'
             },
             {
@@ -3150,7 +3150,7 @@ export default [
                         cn: '此项丹麦研究，明年将会公布。 届时，应当会让我们对这些物质在使我们的孩子提早进入成年中起到的作用，了解多一点。'
                     }
                 ],
-                id: 'high__Danish',
+                id: 'senior__Danish',
                 category: 'high'
             },
             {
@@ -3176,7 +3176,7 @@ export default [
                     { en: 'But in all of Malaysia?', cn: '但是在整个马来西亚呢？' },
                     { en: 'I come from Malaysia.', cn: '我来自马来西亚。' }
                 ],
-                id: 'middle__Malaysia',
+                id: 'junior__Malaysia',
                 category: 'middle'
             },
             {
@@ -3207,7 +3207,7 @@ export default [
                         cn: '老挝说，这座大坝不会造成严重问题，但是其他邻国认为，在环境和经济影响方面还需要更多信息。'
                     }
                 ],
-                id: 'high__Laos',
+                id: 'senior__Laos',
                 category: 'high'
             },
             {
@@ -3222,7 +3222,7 @@ export default [
                         cn: '他们对越南乡村和老挝人民造成的破坏也是一样的。'
                     }
                 ],
-                id: 'high__Laotian',
+                id: 'senior__Laotian',
                 category: 'high'
             },
             {
@@ -3240,7 +3240,7 @@ export default [
                         cn: '乌姆塔塔特兰斯凯首都，在“黑人家园”班图斯坦的中西部，做为一军事要塞建于1860年，人口30，000。'
                     }
                 ],
-                id: 'high__Transkei',
+                id: 'senior__Transkei',
                 category: 'high'
             },
             {
@@ -3262,7 +3262,7 @@ export default [
                         cn: '但在波兰和捷克共和国有人会认为，这是对多年来为满足美国的要求而面对国内反对派压力所做的努力的背叛。'
                     }
                 ],
-                id: 'high__Czech Republic',
+                id: 'senior__Czech Republic',
                 category: 'high'
             },
             {
@@ -3275,7 +3275,7 @@ export default [
                     { en: 'Spain and Greece have not.', cn: '西班牙和希腊还没有。' },
                     { en: 'But there are no special arrangements for Greece or for any other country.', cn: '但是对于希腊和任何别的国家，我们都不会特别对待。' }
                 ],
-                id: 'high__Greece',
+                id: 'senior__Greece',
                 category: 'high'
             },
             {
@@ -3284,7 +3284,7 @@ export default [
                 phonetic: 'grik',
                 partOfSpeech: 'adj / n',
                 examples: [{ en: 'Greek yoghurt', cn: '希腊式酸奶' }],
-                id: 'high__Greek',
+                id: 'senior__Greek',
                 category: 'high'
             },
             {
@@ -3296,7 +3296,7 @@ export default [
                     { en: 'But is it right for the people of Zimbabwe?', cn: '但是这对津巴布韦人民真的有好处吗？' },
                     { en: 'What does this all have to do with Zimbabwe?', cn: '这跟津巴布韦有什么关系呢？' }
                 ],
-                id: 'high__Zimbabwe',
+                id: 'senior__Zimbabwe',
                 category: 'high'
             },
             {
@@ -3311,7 +3311,7 @@ export default [
                         cn: '例如，在印度尼西亚的亚齐海岸，只有一所医院仍在运转。'
                     }
                 ],
-                id: 'high__Indonesia',
+                id: 'senior__Indonesia',
                 category: 'high'
             },
             {
@@ -3333,7 +3333,7 @@ export default [
                         cn: '在这些国家中，肯尼亚、马拉维、毛里求斯、南非和津巴布韦都曾经使用生物乙醇作为交通和家用燃料。'
                     }
                 ],
-                id: 'high__Mauritius',
+                id: 'senior__Mauritius',
                 category: 'high'
             },
             {
@@ -3346,7 +3346,7 @@ export default [
                     { en: 'The United States bounds on Mexico in the south.', cn: '美国的南面与墨西哥接壤。' },
                     { en: 'All but one of the deaths were in Mexico, the epicenter of the outbreak.', cn: '除一人外，其他死亡患者都在疾病爆发的中心地墨西哥。' }
                 ],
-                id: 'middle__Mexico',
+                id: 'junior__Mexico',
                 category: 'middle'
             },
             {
@@ -3360,7 +3360,7 @@ export default [
                         cn: '他鼓励我走出当前寻求安全庇护的路线，加入海军陆战队开赴越南，至少我在那里真的可以学到点东西。'
                     }
                 ],
-                id: 'high__Vietnam',
+                id: 'senior__Vietnam',
                 category: 'high'
             },
             {
@@ -3375,7 +3375,7 @@ export default [
                         cn: '问题在于瑞士是一个较小的国家，你不能把它与像德国、法国或英国这样的大国的国家队相比。'
                     }
                 ],
-                id: 'middle__Switzerland',
+                id: 'junior__Switzerland',
                 category: 'middle'
             },
             {
@@ -3387,7 +3387,7 @@ export default [
                     { en: 'I have had similar experiences all over Brazil and Colombia.', cn: '在巴西和哥伦比亚各地我都有类似的经历。' },
                     { en: 'That study should begin in Colombia next year.', cn: '这项研究将于明年在哥伦比亚开始。' }
                 ],
-                id: 'high__Colombia',
+                id: 'senior__Colombia',
                 category: 'high'
             },
             {
@@ -3396,7 +3396,7 @@ export default [
                 phonetic: '',
                 partOfSpeech: '',
                 examples: [],
-                id: 'middle__Colombia VmbI',
+                id: 'junior__Colombia VmbI',
                 category: 'middle'
             },
             {
@@ -3405,7 +3405,7 @@ export default [
                 phonetic: "'dʒɔrdn",
                 partOfSpeech: 'n',
                 examples: [],
-                id: 'high__Jordan',
+                id: 'senior__Jordan',
                 category: 'high'
             },
             {
@@ -3431,7 +3431,7 @@ export default [
                     { en: 'French troops negotiated the Alps and went on the road in Italy.', cn: '法军成功地越过了阿尔卑斯山脉，行军在意大利的国土上。' },
                     { en: 'All the newspapers reported on the football match of France versus Italy.', cn: '所有的报纸都报道了法国队对意大利队的足球比赛。' }
                 ],
-                id: 'middle__Italy',
+                id: 'junior__Italy',
                 category: 'middle'
             },
             {
@@ -3444,7 +3444,7 @@ export default [
                     { en: 'The established religion of Egypt is Islam.', cn: '埃及的国教是伊斯兰教。' },
                     { en: 'Glazes had been used from ancient times in Egypt.', cn: '埃及自古代起就使用釉料。' }
                 ],
-                id: 'high__Egypt',
+                id: 'senior__Egypt',
                 category: 'high'
             },
             {
@@ -3453,7 +3453,7 @@ export default [
                 phonetic: "ɪ'dʒɪpʃ(ə)n",
                 partOfSpeech: 'adj',
                 examples: [{ en: '...the Egyptian pharaoh.', cn: '...古埃及法老。' }],
-                id: 'high__Egyptian',
+                id: 'senior__Egyptian',
                 category: 'high'
             },
             {
@@ -3469,7 +3469,7 @@ export default [
                     { en: 'In Kenya, the government plans cooperation with Japan to produce biofuels.', cn: '在肯尼亚，政府打算与日本合作生产生物燃料。' },
                     { en: 'It wants to keep some taxes on goods from Kenya.', cn: '它希望能保持对来自肯尼亚的某些商品的关税。' }
                 ],
-                id: 'high__Kenya',
+                id: 'senior__Kenya',
                 category: 'high'
             },
             {
@@ -3485,7 +3485,7 @@ export default [
                         cn: '2002年，在发现塑料袋堵塞排水管道是导致1988至1998年的毁灭性的洪涝灾害的罪魁祸首后，孟加拉国第一个彻底禁止了塑料袋的使用。'
                     }
                 ],
-                id: 'high__Bangladesh',
+                id: 'senior__Bangladesh',
                 category: 'high'
             },
             {
@@ -3504,7 +3504,7 @@ export default [
                         cn: '从东非的卢旺达和坦桑尼亚，到北非的埃及和摩洛哥，再到非洲南部的南非，一些国家已经稳步增加了它们的科学开支。'
                     }
                 ],
-                id: 'high__Tanzania',
+                id: 'senior__Tanzania',
                 category: 'high'
             },
             {
@@ -3519,7 +3519,7 @@ export default [
                         cn: '胡珊说，"我们还计划在印度和尼泊尔分发这种过滤器。"'
                     }
                 ],
-                id: 'high__Nepal',
+                id: 'senior__Nepal',
                 category: 'high'
             },
             {
@@ -3541,7 +3541,7 @@ export default [
                         cn: '他说，另外许多人搬到吉塞尼的亲戚家里，或者越过边境进入乌干达。'
                     }
                 ],
-                id: 'high__Uganda',
+                id: 'senior__Uganda',
                 category: 'high'
             },
             {
@@ -3555,7 +3555,7 @@ export default [
                         cn: '他通过翻译说：“一种选择可能是重新部署南部苏丹其它地区的边境部队。'
                     }
                 ],
-                id: 'high__Sudan',
+                id: 'senior__Sudan',
                 category: 'high'
             },
             {
@@ -3577,7 +3577,7 @@ export default [
                         cn: '大峡谷的主体部分来自非洲，延伸自红海穿过埃塞俄比亚，横跨两岸的肯尼亚、坦桑尼亚、马拉维到莫桑比克的赞比西河流域下游.'
                     }
                 ],
-                id: 'high__Malawi',
+                id: 'senior__Malawi',
                 category: 'high'
             },
             {
@@ -3592,7 +3592,7 @@ export default [
                         cn: '在秘鲁你必须这样还价你才能在市场上拿到最新鲜的鱼。'
                     }
                 ],
-                id: 'high__Peru',
+                id: 'senior__Peru',
                 category: 'high'
             },
             {
@@ -3611,7 +3611,7 @@ export default [
                         cn: '我认为他们应该注意那一点，但是我赞赏他们为填补丹麦在这方面的空白所作出的贡献。'
                     }
                 ],
-                id: 'high__Denmark',
+                id: 'senior__Denmark',
                 category: 'high'
             },
             {
@@ -3620,7 +3620,7 @@ export default [
                 phonetic: "kə'rɪr",
                 partOfSpeech: '',
                 examples: [{ en: 'Korea lies (to the) west of Japan.', cn: '韩国在日本以西。' }],
-                id: 'middle__Korea',
+                id: 'junior__Korea',
                 category: 'middle'
             },
             {
@@ -3639,7 +3639,7 @@ export default [
                     },
                     { en: 'We both want stability on the Korean Peninsula and in Pakistan.', cn: '我们都希望朝鲜半岛和巴基斯坦的稳定。' }
                 ],
-                id: 'high__Korean',
+                id: 'senior__Korean',
                 category: 'high'
             },
             {
@@ -3658,7 +3658,7 @@ export default [
                         cn: '遗憾的是，我们知道，气候变化在新西兰的影响之一是会有更多像这样的极端天气。'
                     }
                 ],
-                id: 'middle__New Zealand',
+                id: 'junior__New Zealand',
                 category: 'middle'
             },
             {
@@ -3671,7 +3671,7 @@ export default [
                     { en: 'I must brush up on my Latin.', cn: '我必须把拉丁语重温一下。' },
                     { en: 'a Latin inscription', cn: '拉丁语碑文' }
                 ],
-                id: 'high__Latin',
+                id: 'senior__Latin',
                 category: 'high'
             },
             {
@@ -3709,7 +3709,7 @@ export default [
                 phonetic: '',
                 partOfSpeech: '',
                 examples: [],
-                id: 'middle__South Africa',
+                id: 'junior__South Africa',
                 category: 'middle'
             },
 
@@ -3733,7 +3733,7 @@ export default [
                 phonetic: "mə'kau",
                 partOfSpeech: '',
                 examples: [{ en: 'These are ferries that ply between Hong Kong and Macao.', cn: '这些是往返香港和澳门间的渡轮。' }],
-                id: 'middle__Macao',
+                id: 'junior__Macao',
                 category: 'middle'
             },
 
@@ -3747,7 +3747,7 @@ export default [
                     { en: "Today's football match is France versus Brazil.", cn: '今天的足球赛是法国队对巴西队。' },
                     { en: 'Brazil has thrown up many world-famous footballers.', cn: '巴西出了许多闻名世界的足球运动员。' }
                 ],
-                id: 'middle__Brazil',
+                id: 'junior__Brazil',
                 category: 'middle'
             },
 
@@ -3761,7 +3761,7 @@ export default [
                     { en: 'They tried to chart the sea area between Norway and Denmark.', cn: '他们企图绘制挪威与丹麦之间的海域图。' },
                     { en: 'Now we know that someone from Norway can do it.', cn: '现在我们知道挪威的某些人可以这么做。' }
                 ],
-                id: 'middle__Norway',
+                id: 'junior__Norway',
                 category: 'middle'
             },
 
@@ -3771,7 +3771,7 @@ export default [
                 phonetic: ",kæntə'ni:z",
                 partOfSpeech: 'n & adj',
                 examples: [{ en: 'Cantonese cooking', cn: '粤菜' }],
-                id: 'high__Cantonese',
+                id: 'senior__Cantonese',
                 category: 'high'
             },
 
@@ -3787,7 +3787,7 @@ export default [
                         cn: '他在伦敦呆得时间越长，越憎恶伦敦。 可是，他却不能回到威尔士，因为那里没有他的工作。'
                     }
                 ],
-                id: 'high__Wales',
+                id: 'senior__Wales',
                 category: 'high'
             },
 
@@ -3796,7 +3796,7 @@ export default [
                 translation: '北爱尔兰（英）',
                 phonetic: '',
                 partOfSpeech: '',
-                id: 'high__Northern Ireland',
+                id: 'senior__Northern Ireland',
                 category: 'high'
             },
 
@@ -3806,7 +3806,7 @@ export default [
                 phonetic: '',
                 partOfSpeech: '',
                 examples: [{ en: 'The plotters escaped from London for the Midlands.', cn: '密谋者迅速从伦敦撤往中部地区。' }],
-                id: 'high__Midlands',
+                id: 'senior__Midlands',
                 category: 'high'
             },
 
@@ -3825,7 +3825,7 @@ export default [
                         cn: '我们的观点是，美拉尼亚人的祖先在亚洲东南部与丹尼索万人相遇并通婚，然后美拉尼亚人的祖先来到巴布亚新几内亚。'
                     }
                 ],
-                id: 'high__Papua',
+                id: 'senior__Papua',
                 category: 'high'
             },
 
@@ -3839,7 +3839,7 @@ export default [
                     { en: 'She lived in California during the winter.', cn: '整个冬天她住在加利福尼亚州。' },
                     { en: 'Many people prospected for gold in California in the 1850s.', cn: '19世纪50年代许多人在加利福尼亚勘探金矿。' }
                 ],
-                id: 'high__California',
+                id: 'senior__California',
                 category: 'high'
             },
 
@@ -3848,7 +3848,7 @@ export default [
                 translation: '加利福尼亚（州）人',
                 phonetic: 'ˌkælɪˈfɔːnɪən',
                 partOfSpeech: '',
-                id: 'high__Californian',
+                id: 'senior__Californian',
                 category: 'high'
             },
 
@@ -3858,7 +3858,7 @@ export default [
                 phonetic: "sləu'vi:niə",
                 partOfSpeech: '',
                 examples: [{ en: 'Have you ever been to Slovenia?', cn: '你去过斯洛文尼亚吗？' }],
-                id: 'high__Slovenia',
+                id: 'senior__Slovenia',
                 category: 'high'
             },
 
@@ -3873,7 +3873,7 @@ export default [
                         cn: '最近的一个受害者是阿拉巴马州杰弗逊县的下水道系统。'
                     }
                 ],
-                id: 'high__Alabama',
+                id: 'senior__Alabama',
                 category: 'high'
             },
 
@@ -3896,7 +3896,7 @@ export default [
                         cn: '他认为印加王朝有着更渊源的根，要找出来，毛卡拉塔似乎是个合理的地方。'
                     }
                 ],
-                id: 'high__Inca',
+                id: 'senior__Inca',
                 category: 'high'
             },
 
@@ -3910,7 +3910,7 @@ export default [
                     { en: 'England, Scotland and Wales compose the island of Great Britain.', cn: '英格兰、苏格兰和威尔士组成大不列颠岛国。' },
                     { en: 'Why should they not go on to Scotland, if that had been the case?', cn: '要是真象你所想的那样，那他们干吗不到苏格兰去呢？' }
                 ],
-                id: 'high__Scotland',
+                id: 'senior__Scotland',
                 category: 'high'
             }
         ]
@@ -3933,7 +3933,7 @@ export default [
                         cn: '尽管曼谷和清迈都禁止大象上街，但是在城市的郊区，大象还是随处可见的。'
                     }
                 ],
-                id: 'middle__Chiang Mai',
+                id: 'junior__Chiang Mai',
                 category: 'middle'
             },
             {
@@ -3942,7 +3942,7 @@ export default [
                 phonetic: '',
                 partOfSpeech: '',
                 examples: [],
-                id: 'middle__San Francisco',
+                id: 'junior__San Francisco',
                 category: 'middle'
             },
             {
@@ -3961,7 +3961,7 @@ export default [
                         cn: '但我记得从一个德国朋友那里听来的这样一件轶事：统一后不久，一个东德人与一个西德人在柏林相遇。'
                     }
                 ],
-                id: 'middle__Berlin',
+                id: 'junior__Berlin',
                 category: 'middle'
             },
             {
@@ -3979,7 +3979,7 @@ export default [
                         cn: '该决策令援引了《国际紧急经济权力法》，我们曾成功运用该法令打击哥伦比亚的卡利派毒品垄断组织。'
                     }
                 ],
-                id: 'middle__Cali',
+                id: 'junior__Cali',
                 category: 'middle'
             },
             {
@@ -3993,7 +3993,7 @@ export default [
                         cn: '可一年之后他仍然在继续帮助她呢。 有人在洛桑亲眼看见他们住在一起。'
                     }
                 ],
-                id: 'middle__Lausanne',
+                id: 'junior__Lausanne',
                 category: 'middle'
             },
             {
@@ -4015,7 +4015,7 @@ export default [
                         cn: '不仅如此，在新赛季的第六场比赛，我就在休斯顿伤到了膝盖。'
                     }
                 ],
-                id: 'high__Houston',
+                id: 'senior__Houston',
                 category: 'high'
             },
             {
@@ -4037,7 +4037,7 @@ export default [
                         cn: '最近他在约翰内斯堡的国际儿科协会对我说，"巴西的每一位市长都会告诉你他们城镇的接种率。"'
                     }
                 ],
-                id: 'high__Johannesburg',
+                id: 'senior__Johannesburg',
                 category: 'high'
             },
             {
@@ -4055,7 +4055,7 @@ export default [
                         cn: '仅仅在三年前，俄罗斯的圣彼得堡还有过这样一个法官，他把诉讼状丢在地上说：“如果没有性骚扰，俄罗斯不就要绝种了吗。”'
                     }
                 ],
-                id: 'high__St Petersburg',
+                id: 'senior__St Petersburg',
                 category: 'high'
             },
             {
@@ -4071,7 +4071,7 @@ export default [
                         cn: '首先，教材表明当时城市中的一些学校是男女分开教学的，这种教学实践是苏联（USSR）在1943年引入到如莫斯科、列宁格勒和其他一些这类的大城市。'
                     }
                 ],
-                id: 'high__Leningrad',
+                id: 'senior__Leningrad',
                 category: 'high'
             },
             {
@@ -4087,7 +4087,7 @@ export default [
                         cn: '他们每周至少沟通一次，而此时在亚特兰大还是下午晚些时候。'
                     }
                 ],
-                id: 'high__Atlanta',
+                id: 'senior__Atlanta',
                 category: 'high'
             },
             {
@@ -4100,7 +4100,7 @@ export default [
                     { en: 'But we live in Seattle now.', cn: '但是我们现在住在西雅图。' },
                     { en: 'They still live in Seattle, where they have three children together.', cn: '他们依旧居住在西雅图，并且有了三个孩子。' }
                 ],
-                id: 'high__Seattle',
+                id: 'senior__Seattle',
                 category: 'high'
             },
             {
@@ -4114,7 +4114,7 @@ export default [
                         cn: '事实上这从画面的比例中就显示出来，整个画面中只有不到四分之一的画幅是描绘汉尼拔和他的军队的，而其余的空间都给了昏暗的天空、躁动的云以及闪烁不定的阳光。'
                     }
                 ],
-                id: 'high__Hannibal',
+                id: 'senior__Hannibal',
                 category: 'high'
             },
             {
@@ -4127,7 +4127,7 @@ export default [
                     { en: 'I was in Vancouver about a month ago.', cn: '大约一个月之前我就呆在温哥华。' },
                     { en: 'Well, what if I ask you what happens after Vancouver?', cn: '好吧 如果我是在问你去温哥华后的事呢？' }
                 ],
-                id: 'high__Vancouver',
+                id: 'senior__Vancouver',
                 category: 'high'
             },
             {
@@ -4146,7 +4146,7 @@ export default [
                         cn: '这就是为什么我们的顾客会经常光顾，”多伦多的店面经理说。'
                     }
                 ],
-                id: 'middle__Toronto',
+                id: 'junior__Toronto',
                 category: 'middle'
             },
             {
@@ -4168,7 +4168,7 @@ export default [
                         cn: '“它的大小只是家猫的一半，它只可能猎食力所能及的任何动物，”领导这项探险的卡尔加里大学古生物学家尼克·朗瑞奇说到。'
                     }
                 ],
-                id: 'high__Calgary',
+                id: 'senior__Calgary',
                 category: 'high'
             },
             {
@@ -4182,7 +4182,7 @@ export default [
                         cn: '1884年大会以后，格林威治正式成为每一天、每一年及每一世纪开始的地方。'
                     }
                 ],
-                id: 'high__Greenwich',
+                id: 'senior__Greenwich',
                 category: 'high'
             },
             {
@@ -4191,7 +4191,7 @@ export default [
                 phonetic: "'bɔstən",
                 partOfSpeech: '',
                 examples: [],
-                id: 'middle__Boston',
+                id: 'junior__Boston',
                 category: 'middle'
             },
             {
@@ -4210,7 +4210,7 @@ export default [
                         cn: '2011年6月22日，库斯科的塔亚卡尼镇附近举办的节庆活动中，安第斯山脉的舞者身着羽毛做成的帽子行走在山间。'
                     }
                 ],
-                id: 'high__Cuzco',
+                id: 'senior__Cuzco',
                 category: 'high'
             },
             {
@@ -4219,7 +4219,7 @@ export default [
                 phonetic: ",ba:si'ləunə",
                 partOfSpeech: '',
                 examples: [{ en: 'The aeroplane landed us at the airport in Barcelona.', cn: '飞机把我们降落在巴塞罗那机场。' }],
-                id: 'high__Barcelona',
+                id: 'senior__Barcelona',
                 category: 'high'
             },
             {
@@ -4230,7 +4230,7 @@ export default [
                 examples: [
                     { en: '"I see no basis in any of that speculation, " he told reporters in Perth.', cn: '他在珀斯告诉记者：“我看不到那种推测有任何根据。”' }
                 ],
-                id: 'high__Perth',
+                id: 'senior__Perth',
                 category: 'high'
             },
             {
@@ -4239,7 +4239,7 @@ export default [
                 phonetic: '',
                 partOfSpeech: '',
                 examples: [],
-                id: 'high__Montgommery',
+                id: 'senior__Montgommery',
                 category: 'high'
             },
             {
@@ -4258,7 +4258,7 @@ export default [
                         cn: '对我来说，最长的行程是新西兰奥克兰前往新加坡的海岸线航行。'
                     }
                 ],
-                id: 'high__Auckland',
+                id: 'senior__Auckland',
                 category: 'high'
             },
             {
@@ -4272,7 +4272,7 @@ export default [
                         cn: '克林顿说：“美国随时准备向新西兰政府和克赖斯特彻奇勇敢的人民提供援助。'
                     }
                 ],
-                id: 'high__Christchurch',
+                id: 'senior__Christchurch',
                 category: 'high'
             },
             {
@@ -4281,7 +4281,7 @@ export default [
                 phonetic: "'neipiə",
                 partOfSpeech: '',
                 examples: [],
-                id: 'high__Napier',
+                id: 'senior__Napier',
                 category: 'high'
             },
             {
@@ -4299,7 +4299,7 @@ export default [
                         cn: '这里正处于高耸的威灵顿山脚下，一个新的霍巴特镇开始在这里成长。'
                     }
                 ],
-                id: 'high__Hobart',
+                id: 'senior__Hobart',
                 category: 'high'
             },
             {
@@ -4411,7 +4411,7 @@ export default [
                 translation: '乔治城（圭亚那首都）',
                 phonetic: "'dʒɔdʒtaun",
                 partOfSpeech: '',
-                id: 'middle__Georgetown',
+                id: 'junior__Georgetown',
                 category: 'middle'
             },
 
@@ -4431,7 +4431,7 @@ export default [
                         cn: '但是他们的信心从未动摇，布拉特六个月前在开普敦小组抽签时重申：“你们准备好了，我准备好了。'
                     }
                 ],
-                id: 'high__Cape Town',
+                id: 'senior__Cape Town',
                 category: 'high'
             },
 
@@ -4450,7 +4450,7 @@ export default [
                         cn: '尼拉贡戈火山是世界上最危险的火山之一，科学家表示，山脚下的城镇重现庞培古城的悲剧只是时间的问题。'
                     }
                 ],
-                id: 'high__Pompeii',
+                id: 'senior__Pompeii',
                 category: 'high'
             },
 
@@ -4473,7 +4473,7 @@ export default [
                         cn: '我们早早上床睡觉，第二天早起后出发驶上大洋路，这条路从阿德雷德到墨尔本，沿着海岸线延伸160英里。'
                     }
                 ],
-                id: 'high__Melbourne',
+                id: 'senior__Melbourne',
                 category: 'high'
             },
 
@@ -4488,7 +4488,7 @@ export default [
                         cn: '“能找到这样的遗址我们真是太幸运了，”来自澳洲阿德莱德大学的主要研究员沃夫冈·哈克说到。'
                     }
                 ],
-                id: 'high__Adelaide',
+                id: 'senior__Adelaide',
                 category: 'high'
             }
         ]
@@ -4508,7 +4508,7 @@ export default [
                         cn: '尼亚加拉瀑布属于重量级——一股巨流全部从悬崖上冲泻下来。 从上往下看到的现实景像是瀑布自身的强烈运动在凿峡谷。'
                     }
                 ],
-                id: 'high__Niagara',
+                id: 'senior__Niagara',
                 category: 'high'
             },
             {
@@ -4522,7 +4522,7 @@ export default [
                         cn: '埃特纳火山在罗马神话中占有一席之地。 它是火与锻冶之神的熔炉。'
                     }
                 ],
-                id: 'high__Mount Etna',
+                id: 'senior__Mount Etna',
                 category: 'high'
             },
             {
@@ -4536,7 +4536,7 @@ export default [
                         cn: '这项工程包括一条路和横跨巴拿马运河的几座桥梁的建设。'
                     }
                 ],
-                id: 'high__the Parana River',
+                id: 'senior__the Parana River',
                 category: 'high'
             },
             {
@@ -4550,7 +4550,7 @@ export default [
                         cn: '罗马尼亚位于欧洲东南部，东北面和乌克兰及摩尔多瓦接壤，西面和匈牙利接壤，南面隔着多瑙河的是塞尔维亚和保加利亚。'
                     }
                 ],
-                id: 'high__the Danube River',
+                id: 'senior__the Danube River',
                 category: 'high'
             },
             {
@@ -4564,7 +4564,7 @@ export default [
                         cn: '不过 无论你相信的是那一个版本的圣诞老人 你只需要知道一件事-圣诞老人居住在格陵兰。'
                     }
                 ],
-                id: 'high__Greenland',
+                id: 'senior__Greenland',
                 category: 'high'
             },
             {
@@ -4578,7 +4578,7 @@ export default [
                         cn: '在这里，还可以看到自然生态环境中的小蓝企鹅和斯图尔特岛鹭鸶。'
                     }
                 ],
-                id: 'high__Stewart Island',
+                id: 'senior__Stewart Island',
                 category: 'high'
             },
             {
@@ -4592,7 +4592,7 @@ export default [
                         cn: '英国的牛津和剑桥感觉就像伊萨卡岛或者汉诺威：虽然也在发着类似的消息，但是比较微弱。'
                     }
                 ],
-                id: 'high__Ithaca',
+                id: 'senior__Ithaca',
                 category: 'high'
             },
             {
@@ -4610,7 +4610,7 @@ export default [
                         cn: '线形文字B大约始于公元前1450年，为当时征服了克里特岛部分地区的希腊人使用，是一种古老的书面希腊语。'
                     }
                 ],
-                id: 'high__Crete',
+                id: 'senior__Crete',
                 category: 'high'
             },
             {
@@ -4629,7 +4629,7 @@ export default [
                         cn: '陶波湖火山的巨大喷发在新西兰北岛的中部形成了承载陶波湖的火山喷口。'
                     }
                 ],
-                id: 'high__Lake Taupo',
+                id: 'senior__Lake Taupo',
                 category: 'high'
             },
             {
@@ -4660,7 +4660,7 @@ export default [
                         cn: '问：这么说你也不必去做一些特别与众不同的事，像攀登乞力马扎罗山之类？'
                     }
                 ],
-                id: 'high__Mount Kilimanjaro',
+                id: 'senior__Mount Kilimanjaro',
                 category: 'high'
             },
             {
@@ -4676,7 +4676,7 @@ export default [
                         cn: '奥地利西面的阿尔卑斯高山变得有些平坦，直接和国家的东面的低地和平原融为一体。'
                     }
                 ],
-                id: 'high__Alps',
+                id: 'senior__Alps',
                 category: 'high'
             },
             {
@@ -4685,7 +4685,7 @@ export default [
                 phonetic: '',
                 partOfSpeech: '',
                 examples: [],
-                id: 'high__Mount Kilauea',
+                id: 'senior__Mount Kilauea',
                 category: 'high'
             },
             {
@@ -4703,7 +4703,7 @@ export default [
                 translation: '马来西亚槟榔山（升旗山）',
                 phonetic: '',
                 partOfSpeech: '',
-                id: 'middle__Penang Hill',
+                id: 'junior__Penang Hill',
                 category: 'middle'
             },
 
@@ -4715,7 +4715,7 @@ export default [
                 examples: [
                     { en: 'Lake is the main port of Duluth United States and Canada Thunder Bay, and so on.', cn: '主要湖港有美国的德卢斯和加拿大的桑德贝等。' }
                 ],
-                id: 'high__Thunder Bay',
+                id: 'senior__Thunder Bay',
                 category: 'high'
             },
 
@@ -4738,7 +4738,7 @@ export default [
                         cn: '蓄水完成后，将形成一个长度达440英里（660公里），宽3600英尺（1100米）的狭长型大湖，其长度比苏必利尔湖长处60英里（97公里），宽度是长江自然河道的两倍。'
                     }
                 ],
-                id: 'high__Lake Superior',
+                id: 'senior__Lake Superior',
                 category: 'high'
             },
 
@@ -4757,7 +4757,7 @@ export default [
                         cn: '雪雕，冰宫，冰塔都是冬季嘉年华上必不可少的项目。 还会有著名的圣劳伦斯河独木舟比赛。'
                     }
                 ],
-                id: 'high__St Lawrence River',
+                id: 'senior__St Lawrence River',
                 category: 'high'
             },
 
@@ -4766,7 +4766,7 @@ export default [
                 translation: '埃文河',
                 phonetic: '',
                 partOfSpeech: '',
-                id: 'high__River Avon',
+                id: 'senior__River Avon',
                 category: 'high'
             },
 
@@ -4789,7 +4789,7 @@ export default [
                         cn: '在伦敦，他被认定海盗和谋杀罪成立的审判轰动一时，之后他的尸体被悬在泰晤士河长达两年。'
                     }
                 ],
-                id: 'high__River Thames',
+                id: 'senior__River Thames',
                 category: 'high'
             },
 
@@ -4804,7 +4804,7 @@ export default [
                         cn: '在塞文河的河水漫过堤岸后，什鲁斯伯里市也遭遇了洪水袭击。'
                     }
                 ],
-                id: 'high__River Severn',
+                id: 'senior__River Severn',
                 category: 'high'
             },
 
@@ -4816,7 +4816,7 @@ export default [
                 examples: [
                     { en: 'A group of wealthy friends are cruising the sea near Sicily on a yacht.', cn: '一群有钱人开着游艇在西西里岛附近的海上游弋。' }
                 ],
-                id: 'high__Sicily',
+                id: 'senior__Sicily',
                 category: 'high'
             },
 
@@ -4831,7 +4831,7 @@ export default [
                         cn: '反对者们抗议在维苏威火山的半坡上启用一处新的垃圾场。'
                     }
                 ],
-                id: 'high__Mount Vesuvius',
+                id: 'senior__Mount Vesuvius',
                 category: 'high'
             },
 
@@ -4854,7 +4854,7 @@ export default [
                         cn: '抗议者反对加拿大圣安娜银矿开采项目，声称该项目会污染德萨瓜德罗河和的的喀喀湖。'
                     }
                 ],
-                id: 'high__Lake Titicaca',
+                id: 'senior__Lake Titicaca',
                 category: 'high'
             },
 
@@ -4877,7 +4877,7 @@ export default [
                         cn: '作为考古学家了解这里发生的事情更多，新的问题继续出现，马丘比丘将在未来几年保持它神秘的面貌。'
                     }
                 ],
-                id: 'high__Machu Picchu',
+                id: 'senior__Machu Picchu',
                 category: 'high'
             },
 
@@ -4896,7 +4896,7 @@ export default [
                         cn: '迷人的天使岛郁郁葱葱，小径蜿蜒，是一日游的理想野餐场所。但在它却是军事基地。（名词短语分译）'
                     }
                 ],
-                id: 'high__Angel Island',
+                id: 'senior__Angel Island',
                 category: 'high'
             },
 
@@ -4919,7 +4919,7 @@ export default [
                         cn: '其现代分布表明，日本船员首先到达美洲，比西伯利亚人越过白令海峡早了一千年。'
                     }
                 ],
-                id: 'high__Bering',
+                id: 'senior__Bering',
                 category: 'high'
             },
 
@@ -4939,7 +4939,7 @@ export default [
                         cn: '从加州途径塔希提岛和墨西哥前往澳大利亚和新西兰往返55天的行程怎么样？'
                     }
                 ],
-                id: 'high__Tahiti',
+                id: 'senior__Tahiti',
                 category: 'high'
             },
 
@@ -4954,7 +4954,7 @@ export default [
                         cn: '东帝汶虽然是一个新国家，但是它已经是国际体育运动的一部分了。'
                     }
                 ],
-                id: 'high__Timor',
+                id: 'senior__Timor',
                 category: 'high'
             },
 
@@ -4963,7 +4963,7 @@ export default [
                 translation: '设得兰群岛（位于英国苏格兰北部）',
                 phonetic: '',
                 partOfSpeech: '',
-                id: 'high__Shetland Islands',
+                id: 'senior__Shetland Islands',
                 category: 'high'
             },
 
@@ -4978,7 +4978,7 @@ export default [
                         cn: '澳大利亚世界闻名的景点中有许多是其独有的，如大堡礁、艾尔斯巨石、卡卡杜国家公园和悉尼歌剧院等。'
                     }
                 ],
-                id: 'high__Kakadu',
+                id: 'senior__Kakadu',
                 category: 'high'
             },
 
@@ -4987,7 +4987,7 @@ export default [
                 translation: '乌卢鲁，埃尔斯岩（Ayres Rock）的土著名',
                 phonetic: "'u:ləru:",
                 partOfSpeech: '',
-                id: 'high__Uluru',
+                id: 'senior__Uluru',
                 category: 'high'
             },
 
@@ -4996,7 +4996,7 @@ export default [
                 translation: '大堡礁',
                 phonetic: '',
                 partOfSpeech: '',
-                id: 'high__Great Barrier Reef',
+                id: 'senior__Great Barrier Reef',
                 category: 'high'
             },
 
@@ -5005,7 +5005,7 @@ export default [
                 translation: '科西阿斯科山（位于澳大利亚东南部）',
                 phonetic: '',
                 partOfSpeech: '',
-                id: 'high__Kosciuszko',
+                id: 'senior__Kosciuszko',
                 category: 'high'
             },
 
@@ -5020,7 +5020,7 @@ export default [
                         cn: '我们需要这么做，因为我们最后一段路程是最艰难的，那就是绵延在澳大利亚南部的纳拉伯平原。'
                     }
                 ],
-                id: 'high__Nullarbor',
+                id: 'senior__Nullarbor',
                 category: 'high'
             }
         ]
@@ -5043,7 +5043,7 @@ export default [
                         cn: '迪安很喜欢她作为最后一名幸存者的名人地位，但回忆那次注定难逃一劫的航程时，她充满悲伤地说道：“直到1985年泰坦尼克号的残骸被发现，才有人对我感兴趣。'
                     }
                 ],
-                id: 'middle__Titanic',
+                id: 'junior__Titanic',
                 category: 'middle'
             },
             {
@@ -5052,7 +5052,7 @@ export default [
                 phonetic: '',
                 partOfSpeech: 'n',
                 examples: [],
-                id: 'high__Dollywood',
+                id: 'senior__Dollywood',
                 category: 'high'
             },
             {
@@ -5066,7 +5066,7 @@ export default [
                         cn: '“观测未来”主题公园不仅适合个人，也适合学生全班出游，因为它是娱乐与学习的完美结合。'
                     }
                 ],
-                id: 'high__Futuroscope',
+                id: 'senior__Futuroscope',
                 category: 'high'
             },
             {
@@ -5080,7 +5080,7 @@ export default [
                         cn: '“这就是我的‘侏罗纪公园’。” 马施在旧金山召开的美国地球物理学协会会议上发言说。'
                     }
                 ],
-                id: 'high__Jurassic Park',
+                id: 'senior__Jurassic Park',
                 category: 'high'
             },
             {
@@ -5094,7 +5094,7 @@ export default [
                         cn: '安妮的艾格妮斯·格雷，艾米丽的呼啸山庄，和夏洛特的简爱极大改变了19世纪的文学创作。'
                     }
                 ],
-                id: 'high__Agnes Grey',
+                id: 'senior__Agnes Grey',
                 category: 'high'
             },
             {
@@ -5103,7 +5103,7 @@ export default [
                 phonetic: '',
                 partOfSpeech: '',
                 examples: [],
-                id: 'high__Tess of d’Urbevilles',
+                id: 'senior__Tess of d’Urbevilles',
                 category: 'high'
             },
             {
@@ -5117,7 +5117,7 @@ export default [
                         cn: '在我们骑马去呼啸山庄的四英里路途中，他一直在问我有关他的新家和他那从未见过面的父亲的事。'
                     }
                 ],
-                id: 'high__Wuthering Heights',
+                id: 'senior__Wuthering Heights',
                 category: 'high'
             },
             {
@@ -5132,7 +5132,7 @@ export default [
                         cn: '但他们还是带着疲倦的身躯回到了中央公园的橡树那儿，并说，尽管最近有点儿冷，但在这棵树上睡一夜有助于恢复精神。'
                     }
                 ],
-                id: 'middle__Central Park',
+                id: 'junior__Central Park',
                 category: 'middle'
             },
             {
@@ -5154,7 +5154,7 @@ export default [
                         cn: '蒙娜丽莎的真实身份和她神秘的微笑令全世界的艺术爱好者为之着迷。'
                     }
                 ],
-                id: 'high__Mona Lisa',
+                id: 'senior__Mona Lisa',
                 category: 'high'
             },
 
@@ -5163,7 +5163,7 @@ export default [
                 translation: '《吉尼斯世界纪录大全》',
                 phonetic: '',
                 partOfSpeech: '',
-                id: 'high__Guiness Book of World Records',
+                id: 'senior__Guiness Book of World Records',
                 category: 'high'
             },
 
@@ -5182,7 +5182,7 @@ export default [
                         cn: '《李尔王》的原始结尾在长达150年的时间里没有上演过，因为人们认为它太悲伤了。'
                     }
                 ],
-                id: 'high__King Lear',
+                id: 'senior__King Lear',
                 category: 'high'
             }
         ]

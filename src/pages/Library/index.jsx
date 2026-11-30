@@ -1,8 +1,7 @@
 import { stages } from '@/data/catalog';
+import { getIndex } from '@/utils/state';
 import { useLearningState } from '@/utils/useStore';
 import { useVocabularyCatalog } from '@/utils/useVocabularyCatalog';
-import { getWordProgress } from '@/utils/state';
-import { ensureStages, getBookWords } from '@/utils/words';
 import { Card, Divider, Progress, Segmented, Typography } from 'antd';
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
@@ -15,47 +14,39 @@ export default function Library() {
     const state = useLearningState();
     const vocabularyCatalog = useVocabularyCatalog();
     const navigate = useNavigate();
-    const [stage, setStage] = useState(() => localStorage.getItem(STAGE_KEY) || '小学');
+    const [stage, setStage] = useState(() => {
+        const saved = localStorage.getItem(STAGE_KEY);
+        return stages.includes(saved) ? saved : stages[0];
+    });
     const [books, setBooks] = useState([]);
 
     useEffect(() => {
-        let alive = true;
-        const load = async () => {
-            await ensureStages([stage]);
-            if (!alive) {
-                return;
-            }
-            const list = vocabularyCatalog
-                .filter(book => book.stage === stage)
-                .map(book => {
-                    let known = 0;
-                    let unknown = 0;
-                    getBookWords(book.id).forEach(word => {
-                        const progress = getWordProgress(book.id, word.word);
-                        if (progress?.status === 'known') {
-                            known += 1;
-                        } else if (progress?.status === 'unknown') {
-                            unknown += 1;
-                        }
-                    });
-                    const total = book.wordCount;
-                    return {
-                        id: book.id,
-                        title: book.title,
-                        stage: book.stage,
-                        total,
-                        known,
-                        unknown,
-                        unread: total - known - unknown,
-                        percent: Math.round((known / total) * 100)
-                    };
+        const index = getIndex();
+        const list = vocabularyCatalog
+            .filter(book => book.stage === stage)
+            .map(book => {
+                let known = 0;
+                let unknown = 0;
+                Object.values(index[book.id] ?? {}).forEach(({ status }) => {
+                    if (status === 'known') {
+                        known += 1;
+                    } else if (status === 'unknown') {
+                        unknown += 1;
+                    }
                 });
-            setBooks(list);
-        };
-        load();
-        return () => {
-            alive = false;
-        };
+                const total = book.count;
+                return {
+                    id: book.id,
+                    title: book.title,
+                    stage: book.stage,
+                    total,
+                    known,
+                    unknown,
+                    unread: total - known - unknown,
+                    percent: Math.round((known / total) * 100)
+                };
+            });
+        setBooks(list);
     }, [stage, state, vocabularyCatalog]);
 
     const selectStage = s => {
