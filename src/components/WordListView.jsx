@@ -40,7 +40,7 @@ const toLines = text =>
         .map(item => item.trim().replace(/;+$/, '').trim())
         .filter(Boolean);
 
-// 新结构词条: { ph_en, ph_am, parts, exchange, examples: [{ src, dst }], synonyms, antonyms, confuse }
+// 新结构词条: { ph_en, ph_am, parts, exchange, examples: [{ src, dst }], synonyms, antonyms, confuse: [{ word, means }] }
 // 旧结构词条(主题/特殊单词等): { phonetic, partOfSpeech, translation, examples: [{ en, cn }] }
 const getMeaningLines = record => {
     if (record.parts) {
@@ -115,7 +115,7 @@ const renderDetail = record => {
                             <div key={item.word} className="text-[13px]">
                                 <span className="text-[12px] text-[#666]">易混 </span>
                                 <span className="font-semibold text-[#1f1a33]">{item.word}</span>
-                                <span className="text-[#333]"> {item.diff}</span>
+                                {item.means?.length ? <span className="text-[#333]"> {item.means.join('、')}</span> : null}
                             </div>
                         );
                     })}
