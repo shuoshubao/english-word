@@ -3,6 +3,7 @@
 export default [
     {
         title: '国家语言',
+        slug: 'countries',
         words: [
             {
                 word: 'China',
@@ -728,6 +729,7 @@ export default [
     },
     {
         title: '城市',
+        slug: 'cities',
         words: [
             {
                 word: 'Chiang Mai',
@@ -1029,6 +1031,7 @@ export default [
     },
     {
         title: '岛屿 / 山川河湖',
+        slug: 'geography',
         words: [
             {
                 word: 'Niagara',
@@ -1314,6 +1317,7 @@ export default [
     },
     {
         title: '书名 / 电影名 / 公园名',
+        slug: 'works',
         words: [
             {
                 word: 'Titanic',
@@ -1407,6 +1411,7 @@ export default [
     },
     {
         title: '人名',
+        slug: 'names',
         words: [
             {
                 word: 'Julie',

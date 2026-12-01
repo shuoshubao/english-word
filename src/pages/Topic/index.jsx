@@ -33,7 +33,7 @@ export default function Topic() {
     return (
         <div className="grid gap-4 grid-cols-[repeat(auto-fill,minmax(240px,1fr))]">
             {topics.map(item => (
-                <Card key={item.title} hoverable onClick={() => navigate(`/topic/${encodeURIComponent(item.title)}`)} className="cursor-pointer">
+                <Card key={item.title} hoverable onClick={() => navigate(`/topics/topic/${item.slug}`)} className="cursor-pointer">
                     <div className="text-base font-semibold text-[#1f1a33]">{item.title}</div>
                     <div className="text-xs text-[#333] mt-1">{item.count} 词</div>
                     <div className="flex gap-3 mt-2 text-[11px]">

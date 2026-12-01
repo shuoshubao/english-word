@@ -5,8 +5,8 @@ import { getWordProgress } from '@/utils/state';
 
 const SPECIAL_BOOK_ID = 'special';
 
-export const loadSpecialCategory = title => {
-    const category = specialList.find(item => item.title === title);
+export const loadSpecialCategory = slug => {
+    const category = specialList.find(item => item.slug === slug);
     return {
         category: category ?? null,
         words: (category?.words ?? []).map(word => ({ ...word, bookId: SPECIAL_BOOK_ID }))
@@ -27,6 +27,6 @@ export const listSpecialWithStats = async () => {
             }
         });
         const count = category.words.length;
-        return { title: category.title, count, known, unknown, unread: count - known - unknown };
+        return { title: category.title, slug: category.slug, count, known, unknown, unread: count - known - unknown };
     });
 };

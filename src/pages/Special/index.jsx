@@ -33,7 +33,7 @@ export default function Special() {
     return (
         <div className="grid gap-4 grid-cols-[repeat(auto-fill,minmax(240px,1fr))]">
             {categories.map(category => (
-                <Card key={category.title} hoverable onClick={() => navigate(`/special/${encodeURIComponent(category.title)}`)} className="cursor-pointer">
+                <Card key={category.title} hoverable onClick={() => navigate(`/topics/special/${category.slug}`)} className="cursor-pointer">
                     <div className="text-base font-semibold text-[#1f1a33]">{category.title}</div>
                     <div className="text-xs text-[#333] mt-1">{category.count} 词</div>
                     <div className="flex gap-3 mt-2 text-[11px]">

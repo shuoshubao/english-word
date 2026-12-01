@@ -37,10 +37,10 @@ export default function Book({ mode = 'book' }) {
                 return ensureBookWords(book.id);
             }
             if (mode === 'topic') {
-                return (await loadTopicCategory(decodeURIComponent(params.title))).words;
+                return (await loadTopicCategory(params.slug)).words;
             }
             if (mode === 'special') {
-                return loadSpecialCategory(decodeURIComponent(params.title)).words;
+                return loadSpecialCategory(params.slug).words;
             }
             if (mode === 'root') {
                 return (await loadRootCategory(decodeURIComponent(params.title))).words;

@@ -11,6 +11,8 @@ import Topic from '@/pages/Topic';
 import Topics from '@/pages/Topics';
 import { finishAuth } from '@/utils/baidu-pan';
 import { isMobile } from '@/utils/device';
+import topicList from '@/data/topic/index';
+import specialList from '@/data/special/index';
 import { useVocabularyCatalog } from '@/utils/useVocabularyCatalog';
 import { AppstoreOutlined, BookOutlined, FileTextOutlined, HeartOutlined, LeftOutlined, UserOutlined } from '@ant-design/icons';
 import { App as AntApp, Button, Divider, Layout, Segmented, Space, Tooltip, Typography } from 'antd';
@@ -22,8 +24,8 @@ const { Title } = Typography;
 
 const NAV = [
     { key: '/', label: '词库', icon: <BookOutlined /> },
-    { key: '/words', label: '生词', icon: <FileTextOutlined /> },
-    { key: '/favorites', label: '收藏', icon: <HeartOutlined /> },
+    { key: '/unknowns', label: '生词', icon: <FileTextOutlined /> },
+    { key: '/stars', label: '收藏', icon: <HeartOutlined /> },
     { key: '/topics', label: '专题', icon: <AppstoreOutlined /> },
     { key: '/profile', label: '我的', icon: <UserOutlined /> }
 ];
@@ -31,8 +33,6 @@ const NAV = [
 const NAV_OPTIONS = NAV.map(({ key, label, icon }) => ({ value: key, label, icon }));
 
 const TAB_PATHS = NAV.map(n => n.key);
-// 专题 tab 下的子页面, 高亮归属到 /topics
-const TOPIC_SUBROUTES = ['topic', 'special', 'roots', 'collocations', 'irregulars'];
 
 // 根据路由推导页面标题
 const titleOf = (pathname, vocabularyCatalog) => {
@@ -42,30 +42,32 @@ const titleOf = (pathname, vocabularyCatalog) => {
         return '词库';
     }
     switch (parts[0]) {
-        case 'words':
+        case 'unknowns':
             return '生词';
-        case 'favorites':
+        case 'stars':
             return '收藏';
-        case 'topics':
-            return '专题';
         case 'profile':
             return '我的';
         case 'book': {
             const book = vocabularyCatalog.find(b => b.id === parts.slice(1).join('/'));
             return book ? book.title : '词书';
         }
-        case 'topic':
-            return parts[1] ? `主题 · ${dec(parts[1])}` : '主题分类';
-        case 'special':
-            return parts[1] ? `特殊单词 · ${dec(parts[1])}` : '特殊单词';
-        case 'roots':
-            return parts[1] ? `词缀 · ${dec(parts[1])}` : '词缀';
-        case 'collocations':
-            return parts[1] ? `固定搭配 · ${dec(parts[1])}` : '固定搭配';
-        case 'irregulars':
-            return '不规则动词';
-        case 'collection':
-            return `${dec(parts[2])}${parts[1] === 'favorites' ? '收藏' : '生词'}`;
+        case 'topics': {
+            const titles = { topic: '主题分类', special: '特殊单词', roots: '词缀', collocations: '固定搭配', irregulars: '不规则动词' };
+            const section = parts[1];
+            const raw = dec(parts[2]);
+            if (!section) {
+                return '专题';
+            }
+            // 主题分类/特殊单词的路由参数是 slug, 标题显示中文
+            const name = section === 'topic' ? topicList.find(item => item.slug === raw)?.title ?? raw : section === 'special' ? specialList.find(item => item.slug === raw)?.title ?? raw : raw;
+            return name ? `${titles[section]} · ${name}` : titles[section];
+        }
+        case 'unknown':
+        case 'star': {
+            const book = vocabularyCatalog.find(b => b.id === `${dec(parts[1])}/${dec(parts[2])}`);
+            return `${book?.title ?? '词书'}${parts[0] === 'star' ? '收藏' : '生词'}`;
+        }
         default:
             return '词库';
     }
@@ -95,13 +97,13 @@ export default function App() {
 
     const isTab = TAB_PATHS.includes(location.pathname);
     // 顶层菜单高亮: tab 用自身路径; 子路由按归属推导
-    //   /collection/favorites/:stage -> /favorites, /collection/unknown/:stage -> /words
+    //   /unknown/:stageId/:path -> /unknowns, /star/:stageId/:path -> /stars
     const segs = location.pathname.split('/').filter(Boolean);
     let selectedKey = '/';
-    if (segs[0] === 'collection') {
-        selectedKey = segs[1] === 'favorites' ? '/favorites' : '/words';
-    } else if (TOPIC_SUBROUTES.includes(segs[0])) {
-        selectedKey = '/topics';
+    if (segs[0] === 'unknown') {
+        selectedKey = '/unknowns';
+    } else if (segs[0] === 'star') {
+        selectedKey = '/stars';
     } else {
         const firstSeg = `/${segs[0] || ''}`;
         selectedKey = TAB_PATHS.includes(firstSeg) ? firstSeg : '/';
@@ -126,21 +128,22 @@ export default function App() {
 
             <Routes>
                 <Route path="/" element={<Library />} />
-                <Route path="/words" element={<Collection collection="unknown" emptyText='在词库里把单词标记为"不认识", 就会集中出现在这里复习' />} />
-                <Route path="/favorites" element={<Collection collection="favorites" emptyText='点单词的"收藏", 随时回来复习你的词汇本' />} />
+                <Route path="/unknowns" element={<Collection collection="unknown" emptyText='在词库里把单词标记为"不认识", 就会集中出现在这里复习' />} />
+                <Route path="/stars" element={<Collection collection="favorites" emptyText='点单词的"收藏", 随时回来复习你的词汇本' />} />
                 <Route path="/topics" element={<Topics />} />
+                <Route path="/topics/topic" element={<Topic />} />
+                <Route path="/topics/topic/:slug" element={<Book mode="topic" />} />
+                <Route path="/topics/special" element={<Special />} />
+                <Route path="/topics/special/:slug" element={<Book mode="special" />} />
+                <Route path="/topics/roots" element={<Roots />} />
+                <Route path="/topics/roots/:title" element={<Book mode="root" />} />
+                <Route path="/topics/collocations" element={<Collocations />} />
+                <Route path="/topics/collocations/:level" element={<Book mode="collocation" />} />
+                <Route path="/topics/irregulars" element={<Irregulars />} />
                 <Route path="/profile" element={<Profile />} />
                 <Route path="/book/:stage/:name" element={<Book mode="book" />} />
-                <Route path="/topic" element={<Topic />} />
-                <Route path="/topic/:title" element={<Book mode="topic" />} />
-                <Route path="/special" element={<Special />} />
-                <Route path="/special/:title" element={<Book mode="special" />} />
-                <Route path="/roots" element={<Roots />} />
-                <Route path="/roots/:title" element={<Book mode="root" />} />
-                <Route path="/collocations" element={<Collocations />} />
-                <Route path="/collocations/:level" element={<Book mode="collocation" />} />
-                <Route path="/irregulars" element={<Irregulars />} />
-                <Route path="/collection/:collection/:stage" element={<CollectionDetail />} />
+                <Route path="/unknown/:stageId/:path" element={<CollectionDetail />} />
+                <Route path="/star/:stageId/:path" element={<CollectionDetail />} />
             </Routes>
         </>
     );

@@ -50,8 +50,8 @@ const buildIndex = async () => {
 };
 
 // 确保所有阶段词书已加载(主题分类需要跨书查词条)
-export const loadTopicCategory = async title => {
-    const category = topicList.find(item => item.title === title);
+export const loadTopicCategory = async slug => {
+    const category = topicList.find(item => item.slug === slug);
     if (!category) {
         return { category: null, words: [] };
     }
@@ -64,7 +64,7 @@ export const loadTopicCategory = async title => {
     // 按分类 words 列表取词条, 保持分类顺序; 查不到的词跳过.
     // 不覆盖 id: 保留词书里原有的 id(如 junior__January), 学习进度与词书互通.
     const words = category.words.map(item => builtIndex[item.toLowerCase()]).filter(Boolean);
-    console.log('[主题]', title, '匹配到', words.length, '/', category.words.length, '词');
+    console.log('[主题]', category.title, '匹配到', words.length, '/', category.words.length, '词');
     return { category, words };
 };
 
@@ -90,6 +90,6 @@ export const listTopicsWithStats = async () => {
                 unknown += 1;
             }
         });
-        return { title: category.title, count: words.length, known, unknown, unread: words.length - known - unknown };
+        return { title: category.title, slug: category.slug, count: words.length, known, unknown, unread: words.length - known - unknown };
     });
 };

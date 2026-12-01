@@ -3,6 +3,7 @@
 export default [
     {
         title: '数字',
+        slug: 'numbers',
         words: [
             'one',
             'two',
@@ -30,6 +31,7 @@ export default [
     },
     {
         title: '颜色',
+        slug: 'colors',
         words: [
             'red',
             'blue',
@@ -58,18 +60,22 @@ export default [
     },
     {
         title: '星期',
+        slug: 'weekdays',
         words: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday', 'weekday', 'weekend']
     },
     {
         title: '月份',
+        slug: 'months',
         words: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
     },
     {
         title: '季节',
+        slug: 'seasons',
         words: ['spring', 'summer', 'autumn', 'winter', 'season']
     },
     {
         title: '时间日常',
+        slug: 'time',
         words: [
             'today',
             'tomorrow',
@@ -91,6 +97,7 @@ export default [
     },
     {
         title: '人称代词',
+        slug: 'pronouns',
         words: [
             'I',
             'me',
@@ -130,10 +137,12 @@ export default [
     },
     {
         title: '冠词',
+        slug: 'articles',
         words: ['a', 'the']
     },
     {
         title: '家庭',
+        slug: 'family',
         words: [
             'father',
             'mother',
@@ -154,6 +163,7 @@ export default [
     },
     {
         title: '食物',
+        slug: 'food',
         words: [
             'rice',
             'bread',
@@ -214,6 +224,7 @@ export default [
     },
     {
         title: '蔬菜',
+        slug: 'vegetables',
         words: [
             'tomato',
             'potato',
@@ -234,10 +245,12 @@ export default [
     },
     {
         title: '水果',
+        slug: 'fruits',
         words: ['apple', 'banana', 'orange', 'pear', 'peach', 'grape', 'watermelon', 'strawberry', 'lemon', 'pineapple', 'cherry', 'melon', 'kiwi']
     },
     {
         title: '厨房烹饪',
+        slug: 'kitchen',
         words: [
             'kitchen',
             'stove',
@@ -293,6 +306,7 @@ export default [
     },
     {
         title: '服装',
+        slug: 'clothing',
         words: [
             'shirt',
             'T-shirt',
@@ -319,6 +333,7 @@ export default [
     },
     {
         title: '房间家具',
+        slug: 'furniture',
         words: [
             'bed',
             'table',
@@ -350,14 +365,17 @@ export default [
     },
     {
         title: '家电数码',
+        slug: 'electronics',
         words: ['television', 'fridge', 'microwave', 'vacuum', 'fan', 'speaker', 'camera', 'laptop', 'computer', 'phone', 'radio']
     },
     {
         title: '医院看病',
+        slug: 'hospital',
         words: ['patient', 'pill', 'X-ray', 'operation', 'symptom', 'prescription', 'recover', 'cure', 'disease', 'illness']
     },
     {
         title: '身体',
+        slug: 'body',
         words: [
             'head',
             'hair',
@@ -399,18 +417,22 @@ export default [
     },
     {
         title: '人体器官',
+        slug: 'organs',
         words: ['brain', 'lung', 'liver', 'stomach', 'kidney', 'bone', 'muscle', 'blood', 'nerve', 'skin']
     },
     {
         title: '健康疾病',
+        slug: 'health',
         words: ['headache', 'stomachache', 'fever', 'cold', 'cough', 'medicine', 'health', 'healthy', 'ill', 'sick', 'pain', 'rest', 'exercise']
     },
     {
         title: '心情',
+        slug: 'mood',
         words: ['happy', 'sad', 'angry', 'excited', 'tired', 'nervous', 'scared', 'surprised', 'worried', 'pleased', 'proud', 'shy']
     },
     {
         title: '学校用品',
+        slug: 'school-supplies',
         words: [
             'pencil',
             'eraser',
@@ -433,6 +455,7 @@ export default [
     },
     {
         title: '教室场景',
+        slug: 'classroom',
         words: [
             'classroom',
             'blackboard',
@@ -454,6 +477,7 @@ export default [
     },
     {
         title: '校园学习',
+        slug: 'campus',
         words: [
             'subject',
             'lesson',
@@ -478,14 +502,17 @@ export default [
     },
     {
         title: '学科科目',
+        slug: 'subjects',
         words: ['math', 'Chinese', 'English', 'physics', 'chemistry', 'biology', 'history', 'geography', 'science', 'music', 'art', 'geology']
     },
     {
         title: '学习',
+        slug: 'study',
         words: ['book', 'pen', 'school', 'class', 'teacher', 'student', 'homework', 'exam', 'lesson', 'textbook', 'library', 'grade']
     },
     {
         title: '交通',
+        slug: 'transport',
         words: [
             'bus',
             'car',
@@ -508,6 +535,7 @@ export default [
     },
     {
         title: '运动',
+        slug: 'sports',
         words: [
             'football',
             'basketball',
@@ -533,6 +561,7 @@ export default [
     },
     {
         title: '天气',
+        slug: 'weather',
         words: [
             'sunny',
             'rainy',
@@ -566,6 +595,7 @@ export default [
     },
     {
         title: '职业',
+        slug: 'jobs',
         words: [
             'doctor',
             'teacher',
@@ -623,10 +653,12 @@ export default [
     },
     {
         title: '节日',
+        slug: 'festivals',
         words: ['birthday', 'party', 'Christmas', 'Mid-Autumn Festival', 'Dragon Boat Festival', 'Thanksgiving', 'holiday', 'festival', 'celebrate']
     },
     {
         title: '购物金钱',
+        slug: 'shopping',
         words: [
             'buy',
             'sell',
@@ -658,6 +690,7 @@ export default [
     },
     {
         title: '餐厅点餐',
+        slug: 'restaurant',
         words: [
             'menu',
             'order',
@@ -680,14 +713,17 @@ export default [
     },
     {
         title: '酒店住宿',
+        slug: 'hotel',
         words: ['hotel', 'room', 'key', 'reception', 'towel', 'soap', 'reservation', 'lobby', 'check out']
     },
     {
         title: '银行',
+        slug: 'bank',
         words: ['account', 'deposit', 'withdraw', 'transfer', 'loan', 'interest', 'balance', 'passbook', 'card', 'cheque']
     },
     {
         title: '机场海关',
+        slug: 'airport',
         words: [
             'airport',
             'customs',
@@ -708,10 +744,12 @@ export default [
     },
     {
         title: '旅行度假',
+        slug: 'travel',
         words: ['trip', 'tour', 'sightseeing', 'souvenir', 'guide', 'ticket', 'luggage', 'passport', 'resort', 'cruise', 'scenery', 'journey', 'vacation']
     },
     {
         title: '网络社交',
+        slug: 'internet',
         words: [
             'internet',
             'email',
@@ -737,6 +775,7 @@ export default [
     },
     {
         title: '科技媒体',
+        slug: 'technology',
         words: [
             'computer',
             'phone',
@@ -760,6 +799,7 @@ export default [
     },
     {
         title: '乐器',
+        slug: 'instruments',
         words: [
             'guitar',
             'piano',
@@ -780,6 +820,7 @@ export default [
     },
     {
         title: '动物',
+        slug: 'animals',
         words: [
             'cat',
             'dog',
@@ -820,6 +861,7 @@ export default [
     },
     {
         title: '自然环境',
+        slug: 'nature',
         words: [
             'river',
             'lake',
@@ -853,14 +895,17 @@ export default [
     },
     {
         title: '天文宇宙',
+        slug: 'space',
         words: ['planet', 'moon', 'star', 'sun', 'galaxy', 'space', 'rocket', 'satellite', 'astronaut', 'universe', 'comet', 'gravity']
     },
     {
         title: '感叹词',
+        slug: 'interjections',
         words: ['oh', 'wow', 'hey', 'hi', 'hello', 'goodbye', 'bye', 'well', 'yes', 'no', 'please', 'thanks', 'sorry', 'welcome', 'come on']
     },
     {
         title: '介词',
+        slug: 'prepositions',
         words: [
             'about',
             'above',
@@ -903,6 +948,7 @@ export default [
     },
     {
         title: '连词',
+        slug: 'conjunctions',
         words: [
             'and',
             'but',
@@ -932,18 +978,22 @@ export default [
     },
     {
         title: '频率副词',
+        slug: 'adverbs',
         words: ['always', 'usually', 'often', 'sometimes', 'seldom', 'never', 'ever', 'rarely', 'hardly']
     },
     {
         title: '疑问词',
+        slug: 'question-words',
         words: ['what', 'who', 'whose', 'which', 'when', 'where', 'why', 'how', 'how much']
     },
     {
         title: '情态动词',
+        slug: 'modal-verbs',
         words: ['can', 'could', 'may', 'might', 'must', 'shall', 'should', 'will', 'would', 'need', 'dare', 'ought']
     },
     {
         title: '不定代词',
+        slug: 'indefinite-pronouns',
         words: [
             'some',
             'any',
@@ -977,6 +1027,7 @@ export default [
     },
     {
         title: '量词单位',
+        slug: 'units',
         words: [
             'piece',
             'cup',
@@ -1002,6 +1053,7 @@ export default [
     },
     {
         title: '方位方向',
+        slug: 'directions',
         words: [
             'under',
             'beside',
@@ -1029,6 +1081,7 @@ export default [
     },
     {
         title: '高频动词',
+        slug: 'verbs',
         words: [
             'go',
             'come',
@@ -1117,6 +1170,7 @@ export default [
     },
     {
         title: '常用形容词',
+        slug: 'adjectives',
         words: [
             'big',
             'small',
@@ -1143,6 +1197,7 @@ export default [
     },
     {
         title: '反义词对',
+        slug: 'antonyms',
         words: [
             'big',
             'small',
@@ -1208,10 +1263,12 @@ export default [
     },
     {
         title: '日常动作短语',
+        slug: 'phrases',
         words: ['get up', 'go to school', 'go to bed', 'do homework', 'watch TV', 'go shopping', 'take a walk', 'take a shower', 'get dressed']
     },
     {
         title: '性格品质',
+        slug: 'personality',
         words: [
             'honest',
             'kind',
@@ -1235,6 +1292,7 @@ export default [
     },
     {
         title: '兴趣爱好',
+        slug: 'hobbies',
         words: ['hobby', 'dancing', 'photography', 'painting', 'collection', 'travel', 'hiking', 'chess', 'stamp']
     }
 ];
