@@ -29,12 +29,21 @@ const commit = () => {
 
 const hasState = record => Boolean(record && (record.status || record.star));
 
-// 获取/创建今天的记录
+// 获取/创建今天的记录; 首次创建时继承最近一天的标记, 避免只改一个字段时把另一个字段丢掉
 const todayRecord = (bookId, word) => {
     const date = localDate();
     const book = state.books[bookId] ?? (state.books[bookId] = {});
     const day = book[date] ?? (book[date] = {});
     const record = day[word] ?? (day[word] = {});
+    const latest = index[bookId]?.[word];
+    if (latest?.date && latest.date !== date) {
+        if (!record.status && latest.status) {
+            record.status = latest.status;
+        }
+        if (!record.star && latest.star) {
+            record.star = true;
+        }
+    }
     return { date, record };
 };
 
@@ -139,14 +148,13 @@ export const toggleStar = (bookId, word) => {
     if (!bookId || !word) {
         return;
     }
-    const date = localDate();
-    const record = state.books[bookId]?.[date]?.[word];
-    if (record?.star) {
+    const { date, record } = todayRecord(bookId, word);
+    if (record.star) {
         delete record.star;
-        removeWordIfEmpty(bookId, date, word);
     } else {
-        todayRecord(bookId, word).record.star = true;
+        record.star = true;
     }
+    removeWordIfEmpty(bookId, date, word);
     reindexWord(bookId, word);
     commit();
 };
