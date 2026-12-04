@@ -1,3 +1,6 @@
+import { speak, speakSentence } from '@/utils/audio';
+import { getWordProgress, setKnowledge, toggleStar } from '@/utils/state';
+import { useLearningState } from '@/utils/useStore';
 import {
     CheckCircleFilled,
     CloseCircleFilled,
@@ -16,9 +19,6 @@ import {
 } from '@ant-design/icons';
 import { Button, Input, Listy, message, Progress, Segmented, Space, Table, Tag, Tooltip } from 'antd';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { speak, speakSentence } from '@/utils/audio';
-import { getWordProgress, setKnowledge, toggleStar } from '@/utils/state';
-import { useLearningState } from '@/utils/useStore';
 
 const PAGE_SIZE = 20;
 
@@ -59,9 +59,7 @@ const getExchangeItems = record => {
 };
 
 const hasDetail = record => {
-    return Boolean(
-        record.examples?.length || record.synonyms?.length || record.antonyms?.length || record.confuse?.length || getExchangeItems(record).length
-    );
+    return Boolean(record.examples?.length || record.synonyms?.length || record.antonyms?.length || record.confuse?.length || getExchangeItems(record).length);
 };
 
 // 音标即发音入口: 点英音发英音, 点美音发美音
@@ -127,7 +125,7 @@ const renderDetail = record => {
                         return (
                             <div key={item.word} className="flex items-baseline text-sm">
                                 <span className="w-[3em] shrink-0">易混</span>
-                                <span className="ml-2 font-semibold">{item.word}</span>
+                                <span className="mx-2 font-semibold">{item.word}</span>
                                 {item.means?.length ? <span> {item.means.join('、')}</span> : null}
                             </div>
                         );
@@ -159,6 +157,20 @@ const renderDetail = record => {
 
 // 单词当前进度(最近一天): { status?, star?, date }
 const progressOf = record => getWordProgress(record.bookId, record.word) ?? {};
+
+const FILTER_PREDICATES = {
+    unread: item => !progressOf(item).status,
+    unknown: item => progressOf(item).status === 'unknown',
+    known: item => progressOf(item).status === 'known',
+    favorite: item => Boolean(progressOf(item).star)
+};
+
+const matchFilter = (words, filter) => {
+    if (!filter || filter === 'all') {
+        return null;
+    }
+    return new Set(words.filter(FILTER_PREDICATES[filter]).map(item => item.id));
+};
 
 // 桌面版单词列表: 顶部工具栏 + antd Table(例句可展开)
 export default function WordListView({ words, filterable = true, showMeaningToggle = false, meaningKey, quizEnabled = false }) {
@@ -216,18 +228,15 @@ export default function WordListView({ words, filterable = true, showMeaningTogg
         setAnswers(prev => ({ ...prev, [id]: { ...prev[id], status: correct ? 'correct' : 'wrong' } }));
     };
 
+    // 筛选结果是进入筛选时的快照: 标记单词只改状态, 切换筛选或换词表时才按最新状态重算
+    const filterIds = useMemo(() => matchFilter(words, filterable ? filter : 'all'), [words, filter, filterable]);
+
     const list = useMemo(() => {
-        if (!filterable || filter === 'all') {
+        if (!filterIds) {
             return order;
         }
-        const preds = {
-            unread: item => !progressOf(item).status,
-            unknown: item => progressOf(item).status === 'unknown',
-            known: item => progressOf(item).status === 'known',
-            favorite: item => Boolean(progressOf(item).star)
-        };
-        return order.filter(item => preds[filter](item));
-    }, [order, filter, filterable, state]);
+        return order.filter(item => filterIds.has(item.id));
+    }, [order, filterIds]);
 
     const counts = useMemo(() => {
         let unread = 0;
