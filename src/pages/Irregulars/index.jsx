@@ -1,4 +1,4 @@
-import books from '@/data/irregular-verbs';
+import books from '@/data/irregular-verbs.json';
 import { speak } from '@/utils/audio';
 import { ShakeOutlined, SoundOutlined } from '@ant-design/icons';
 import { Button, Checkbox, Segmented, Table, Tooltip, Typography } from 'antd';

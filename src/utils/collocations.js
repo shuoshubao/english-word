@@ -1,5 +1,5 @@
 // 固定搭配: 自带释义, 不依赖词书; 进度归属到 collocation 伪书
-import collocationData from '@/data/collocations/index';
+import collocationData from '@/data/collocations/index.json';
 import { getWordProgress } from '@/utils/state';
 import * as stateStore from '@/utils/state';
 

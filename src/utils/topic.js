@@ -1,5 +1,5 @@
 // 主题分类词表加载: 按 word 跨词书查完整词条, 跨书合并去重
-import topicList from '@/data/topic/index';
+import topicList from '@/data/topic/index.json';
 import { getVocabularyCatalog } from '@/data/catalog';
 import { stages } from '@/data/catalog';
 import { getBookWords, ensureStages } from '@/utils/words';

@@ -1,5 +1,5 @@
 // 特殊单词: 词条自带释义, 不依赖词书索引; 进度归属到 special 伪书
-import specialList from '@/data/special';
+import specialList from '@/data/special/index.json';
 import * as stateStore from '@/utils/state';
 import { getWordProgress } from '@/utils/state';
 

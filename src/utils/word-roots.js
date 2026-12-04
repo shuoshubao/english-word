@@ -1,5 +1,5 @@
 // 词缀: 按 title 取分类的 id 列表, 运行时还原词条
-import rootList from '@/data/word-roots/index';
+import rootList from '@/data/word-roots/index.json';
 import { stages } from '@/data/catalog';
 import { getWordIndex, ensureStages } from '@/utils/words';
 
