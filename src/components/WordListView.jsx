@@ -81,8 +81,8 @@ const renderWordTags = (label, list) => {
         return null;
     }
     return (
-        <div className="flex flex-wrap items-center gap-1.5 pl-4">
-            <span className="text-[12px] text-[#666]">{label}</span>
+        <div className="flex flex-wrap items-center gap-2 pl-4">
+            <span className="w-[3em] shrink-0 text-sm">{label}</span>
             {list.map(item => {
                 return <Tag key={item}>{item}</Tag>;
             })}
@@ -93,14 +93,14 @@ const renderWordTags = (label, list) => {
 const renderDetail = record => {
     const exchangeItems = getExchangeItems(record);
     return (
-        <div className="ml-[100px] pr-4 py-2 bg-white flex flex-col gap-4">
+        <div className="ml-[100px] pr-4 py-2 bg-white flex flex-col gap-2">
             {exchangeItems.length ? (
-                <div className="text-[13px] text-[#1f1a33] pl-4">
+                <div className="text-sm pl-4">
                     {exchangeItems.map(([label, value]) => {
                         return (
-                            <span key={label} className="mr-4">
-                                <span className="text-[12px] text-[#666]">{label} </span>
-                                {value}
+                            <span key={label} className="mr-4 inline-flex items-baseline">
+                                <span className="w-[3em] shrink-0">{label}</span>
+                                <span className="ml-2">{value}</span>
                             </span>
                         );
                     })}
@@ -112,10 +112,10 @@ const renderDetail = record => {
                 <div className="flex flex-col gap-0.5 pl-4">
                     {record.confuse.map(item => {
                         return (
-                            <div key={item.word} className="text-[13px]">
-                                <span className="text-[12px] text-[#666]">易混 </span>
-                                <span className="font-semibold text-[#1f1a33]">{item.word}</span>
-                                {item.means?.length ? <span className="text-[#333]"> {item.means.join('、')}</span> : null}
+                            <div key={item.word} className="flex items-baseline text-sm">
+                                <span className="w-[3em] shrink-0">易混</span>
+                                <span className="ml-2 font-semibold">{item.word}</span>
+                                {item.means?.length ? <span> {item.means.join('、')}</span> : null}
                             </div>
                         );
                     })}

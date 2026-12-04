@@ -70,7 +70,7 @@ export default function Library() {
                         title={book.title}
                         extra={<span className="text-xs text-[#333]">共 {book.total} 词</span>}
                     >
-                        <Progress percent={book.percent} strokeColor="#6652d1" trailColor="#ece9f8" />
+                        <Progress percent={book.percent} strokeColor="#6652d1" railColor="#ece9f8" />
                         <div className="flex justify-between mt-2 text-center">
                             <div className="flex flex-col">
                                 <Text type="success" className="font-semibold">
