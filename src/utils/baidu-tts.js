@@ -72,7 +72,8 @@ const getAccessToken = async info => {
 };
 
 // 合成整句或 SSML 文本, 返回 mp3 Blob. 失败抛错(内容为 application/json 时读取 err_msg)
-export const synthesize = async (text, info, { ssml = false } = {}) => {
+// lang: zh 中文(默认) / en 英文, 读英文单词需传 en 才会用英文发音
+export const synthesize = async (text, info, { ssml = false, lang = 'zh' } = {}) => {
     const token = await getAccessToken(info);
     const voice = Number(info?.voice) || 0;
     const speed = info?.speed === undefined || info?.speed === null || info?.speed === '' ? 5 : Number(info.speed);
@@ -80,7 +81,7 @@ export const synthesize = async (text, info, { ssml = false } = {}) => {
     // (代理对 form body 会 decode 一次再 encode 一次, 到百度仍是 2 次)
     const body = new URLSearchParams({
         tex: encodeURIComponent(text),
-        lan: 'zh',
+        lan: lang,
         ctp: '1',
         cuid: getCuid(),
         tok: token,

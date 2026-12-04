@@ -1,12 +1,15 @@
 // 发音: 统一经 vercel 代理(fetch+blob 播放), 规避第三方域无 CORS 头与媒体 Range 请求问题.
 // 单词按设置走有道 dictvoice 或百度 gettts; 例句按设置走百度智能云或豆包 TTS
 import { Modal } from 'antd';
+import { DEFAULT_VOICE, DEFAULT_VOICE_UK } from '@/utils/doubao-tts';
 import { getSentenceTtsSource, hasSentenceTtsConfig, readSentenceTtsInfo, synthesizeSentence } from '@/utils/sentence-tts';
 import { getVoiceSource } from '@/utils/settings';
 
 const PROXY = 'https://truethy.vercel.app';
-const youdaoUrl = text => `${PROXY}/youdao/dictvoice?audio=${encodeURIComponent(text)}&type=2`;
-const baiduTtsUrl = text => `${PROXY}/fanyi/gettts?lan=uk&text=${encodeURIComponent(text)}&spd=3&source=web`;
+// 词典音源原生区分英美音: 有道 type=1 英 / type=2 美, 百度翻译 lan=uk / lan=en
+const youdaoUrl = (word, accent) => `${PROXY}/youdao/dictvoice?audio=${encodeURIComponent(word)}&type=${accent === 'uk' ? 1 : 2}`;
+const baiduTranslateUrl = (word, accent) =>
+    `${PROXY}/fanyi/gettts?lan=${accent === 'uk' ? 'uk' : 'en'}&text=${encodeURIComponent(word)}&spd=3&source=web`;
 
 let current = null; // 当前播放中的 Audio
 const blobCache = new Map(); // url -> objectURL(同一 URL 复用, 不重复请求; 会话内保留, 不 revoke)
@@ -115,8 +118,22 @@ const WORD_TTS_SOURCES = {
 const ttsCredentials = (source, info) =>
     source === 'doubao' ? `${info.apiKey}|${info.voice || ''}|${info.speed ?? 0}` : `${info.apiKey}|${info.secretKey}|${info.voice || 0}|${info.speed ?? 5}`;
 
-// 按发音来源设置选择有道或百度翻译
-const sourceUrl = text => (getVoiceSource() === 'baidu' ? baiduTtsUrl(text) : youdaoUrl(text));
+// 百度 TTS 音色不标注口音, 未单独配置时用两个默认英文音色区分英/美
+const BAIDU_WORD_VOICES = { uk: 3, us: 5 };
+
+// 单词发音音色: 优先取按口音单独配置的 voiceUk / voiceUs, 未配置时回退
+const wordVoiceOf = (source, info, accent) => {
+    const saved = accent === 'uk' ? info.voiceUk : info.voiceUs;
+    if (saved !== undefined && saved !== null && saved !== '') {
+        return saved;
+    }
+    if (source === 'doubao') {
+        return accent === 'uk' ? DEFAULT_VOICE_UK : info.voice || DEFAULT_VOICE;
+    }
+    return BAIDU_WORD_VOICES[accent] ?? BAIDU_WORD_VOICES.us;
+};
+
+const ttsWordKey = (source, accent, info, word) => `word-${source}-${accent}-${ttsCredentials(source, info)}-${word}`;
 
 // 英文句子(例句/调试句)朗读: 按当前音源走百度或豆包, 失败不回退
 // 缓存由 playByKey 统一处理, key 含音源+凭证+音色+语速+文本, 命中不再请求接口.
@@ -169,18 +186,36 @@ export const speakSsml = (ssml, onEnd, onError, sourceOverride) => {
     playByKey(key, () => synthesizeSentence(ssml, source, info, { ssml: true }), onEnd, onError);
 };
 
-// 英文单词发音: 普通音源走词典接口, TTS 来源走对应音源
-export const speak = (word, onEnd, onError) => {
+// 四种音源都区分英美音: 词典音源在 URL 上区分, TTS 音源按口音取对应音色
+const speakWordByTts = (word, accent, source, onEnd, onError) => {
+    const info = readSentenceTtsInfo(source);
+    if (!hasSentenceTtsConfig(source, info)) {
+        Modal.error({
+            title: '未配置TTS',
+            content: `请先到「我的 - 单词发音」配置${source === 'baidu' ? '百度TTS' : '豆包TTS'}的必填项`
+        });
+        if (onEnd) {
+            onEnd();
+        }
+        return;
+    }
+    const voiceInfo = { ...info, voice: wordVoiceOf(source, info, accent) };
+    playByKey(ttsWordKey(source, accent, voiceInfo, word), () => synthesizeSentence(word, source, voiceInfo, { lang: 'en' }), onEnd, onError);
+};
+
+// 英文单词发音: accent 为 uk 英音 / us 美音
+export const speak = (word, accent = 'us', onEnd, onError) => {
     if (!word) {
         if (onEnd) {
             onEnd();
         }
         return;
     }
-    const ttsSource = WORD_TTS_SOURCES[getVoiceSource()];
+    const source = getVoiceSource();
+    const ttsSource = WORD_TTS_SOURCES[source];
     if (ttsSource) {
-        speakSentence(word, onEnd, onError, ttsSource);
+        speakWordByTts(word, accent, ttsSource, onEnd, onError);
         return;
     }
-    play(sourceUrl(word), onEnd);
+    play(source === 'baidu' ? baiduTranslateUrl(word, accent) : youdaoUrl(word, accent), onEnd);
 };

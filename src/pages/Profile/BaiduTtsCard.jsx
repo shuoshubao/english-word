@@ -79,6 +79,12 @@ const TTS_LIBRARIES = [
     }
 ];
 const voicesOf = library => TTS_LIBRARIES.find(item => item.value === library)?.voices || TTS_LIBRARIES[0].voices;
+// 全部音色展平, 供英音/美音音色选择; 百度音色不标注口音, 由用户自行指定
+const ALL_VOICES = TTS_LIBRARIES.flatMap(({ label, voices }) => {
+    return voices.map(voice => {
+        return { value: voice.value, label: `${voice.label} · ${label}` };
+    });
+});
 const speedOf = speed => (speed === undefined || speed === null || speed === '' ? 5 : Number(speed));
 const TTS_SPEEDS = [
     { value: 0, label: '最慢 (0)' },
@@ -172,11 +178,39 @@ export default function BaiduTtsCard({ onSaved, active }) {
                     >
                         <Select options={TTS_LIBRARIES.map(({ value, label }) => ({ value, label }))} />
                     </Form.Item>
-                    <Form.Item name="voice" label="音色">
+                    <Form.Item name="voice" label="句子音色">
                         <Select options={voicesOf(watchedLibrary)} />
                     </Form.Item>
                     <Form.Item name="speed" label="语速">
                         <Select options={TTS_SPEEDS} />
+                    </Form.Item>
+                </div>
+                <div className="grid grid-cols-2 gap-3">
+                    <Form.Item
+                        name="voiceUk"
+                        label={
+                            <Space>
+                                英音音色
+                                <Tooltip title="点击单词的英音音标时使用; 不选则用句子音色">
+                                    <QuestionCircleOutlined className="text-[#98a2b3] text-xs cursor-help" />
+                                </Tooltip>
+                            </Space>
+                        }
+                    >
+                        <Select allowClear placeholder="同句子音色" options={ALL_VOICES} />
+                    </Form.Item>
+                    <Form.Item
+                        name="voiceUs"
+                        label={
+                            <Space>
+                                美音音色
+                                <Tooltip title="点击单词的美音音标时使用; 不选则用句子音色">
+                                    <QuestionCircleOutlined className="text-[#98a2b3] text-xs cursor-help" />
+                                </Tooltip>
+                            </Space>
+                        }
+                    >
+                        <Select allowClear placeholder="同句子音色" options={ALL_VOICES} />
                     </Form.Item>
                 </div>
             </Form>

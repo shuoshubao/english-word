@@ -64,16 +64,29 @@ const hasDetail = record => {
     );
 };
 
-const renderPhonetic = record => {
+// 音标即发音入口: 点英音发英音, 点美音发美音
+const renderPhonetic = (record, onSpeak) => {
     if (record.ph_en || record.ph_am) {
         return (
             <span className="inline-flex flex-wrap items-baseline gap-x-3 text-[#6652d1] text-sm">
-                {record.ph_en ? <span>英 {record.ph_en}</span> : null}
-                {record.ph_am ? <span>美 {record.ph_am}</span> : null}
+                {record.ph_en ? (
+                    <span className="cursor-pointer" onClick={() => onSpeak('uk')}>
+                        英 {record.ph_en}
+                    </span>
+                ) : null}
+                {record.ph_am ? (
+                    <span className="cursor-pointer" onClick={() => onSpeak('us')}>
+                        美 {record.ph_am}
+                    </span>
+                ) : null}
             </span>
         );
     }
-    return record.phonetic ? <span className="text-[#6652d1] text-sm">/{record.phonetic}/</span> : null;
+    return record.phonetic ? (
+        <span className="cursor-pointer text-[#6652d1] text-sm" onClick={() => onSpeak()}>
+            /{record.phonetic}/
+        </span>
+    ) : null;
 };
 
 const renderWordTags = (label, list) => {
@@ -261,9 +274,9 @@ export default function WordListView({ words, filterable = true, showMeaningTogg
         [list, pageSize]
     );
 
-    const speakWord = item => {
+    const handleSpeakWord = (item, accent) => {
         focusIdRef.current = item.id;
-        speak(item.word);
+        speak(item.word, accent);
     };
 
     const focusNextUnread = () => {
@@ -316,10 +329,9 @@ export default function WordListView({ words, filterable = true, showMeaningTogg
                     if (revealedWords.has(record.id)) {
                         return (
                             <div className="flex items-center gap-2">
-                                <span className="inline-flex flex-wrap items-baseline gap-x-2.5 cursor-pointer" onClick={() => speakWord(record)}>
-                                    <SoundOutlined style={{ color: '#6652d1' }} />
+                                <span className="inline-flex flex-wrap items-baseline gap-x-2.5">
                                     <span className="text-base font-semibold text-[#1f1a33]">{word}</span>
-                                    {renderPhonetic(record)}
+                                    {renderPhonetic(record, accent => handleSpeakWord(record, accent))}
                                 </span>
                                 <Tooltip title="收起单词">
                                     <Button type="text" icon={<EyeInvisibleOutlined />} onClick={() => toggleRevealWord(record.id)} />
@@ -334,10 +346,9 @@ export default function WordListView({ words, filterable = true, showMeaningTogg
                     );
                 }
                 return (
-                    <span className="inline-flex flex-wrap items-baseline gap-x-2.5 cursor-pointer" onClick={() => speakWord(record)}>
-                        <SoundOutlined style={{ color: '#6652d1' }} />
+                    <span className="inline-flex flex-wrap items-baseline gap-x-2.5">
                         <span className="text-base font-semibold text-[#1f1a33]">{word}</span>
-                        {renderPhonetic(record)}
+                        {renderPhonetic(record, accent => handleSpeakWord(record, accent))}
                     </span>
                 );
             }

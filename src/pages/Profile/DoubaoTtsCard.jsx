@@ -1,4 +1,4 @@
-import { DEFAULT_VOICE, DOUBAO_INFO_KEY, readDoubaoInfo } from '@/utils/doubao-tts';
+import { DEFAULT_VOICE, DEFAULT_VOICE_UK, DOUBAO_INFO_KEY, readDoubaoInfo } from '@/utils/doubao-tts';
 import { QuestionCircleOutlined } from '@ant-design/icons';
 import { Card, Form, Input, Select, Space, Tooltip } from 'antd';
 import { useState } from 'react';
@@ -14,6 +14,9 @@ const VOICES = [
     { value: 'en_female_dacey_uranus_bigtts', label: 'Dacey (美音女声)' },
     { value: 'en_male_tim_uranus_bigtts', label: 'Tim (美音男声)' }
 ];
+// 音色按口音分组, 单词发音的英音/美音分别从这里取
+const VOICES_UK = VOICES.filter(item => item.label.includes('英音'));
+const VOICES_US = VOICES.filter(item => item.label.includes('美音'));
 const SPEEDS = [
     { value: -20, label: '偏慢' },
     { value: 0, label: '正常' },
@@ -36,6 +39,8 @@ export default function DoubaoTtsCard({ onSaved, active }) {
         const next = {
             apiKey: typeof allValues.apiKey === 'string' ? allValues.apiKey.trim() : allValues.apiKey,
             voice: allValues.voice,
+            voiceUk: allValues.voiceUk,
+            voiceUs: allValues.voiceUs,
             speed: allValues.speed
         };
         saveInfo(next);
@@ -79,14 +84,56 @@ export default function DoubaoTtsCard({ onSaved, active }) {
                 form={form}
                 layout="vertical"
                 autoComplete="off"
-                initialValues={{ voice: DEFAULT_VOICE, speed: 0, ...info }}
+                initialValues={{
+                    voice: DEFAULT_VOICE,
+                    voiceUk: DEFAULT_VOICE_UK,
+                    voiceUs: DEFAULT_VOICE,
+                    speed: 0,
+                    ...info
+                }}
                 onValuesChange={handleValuesChange}
             >
                 <Form.Item name="apiKey" label="API Key" rules={[{ required: true, whitespace: true, message: '请输入 API Key' }]}>
                     <Input.Password placeholder="火山引擎 API Key" />
                 </Form.Item>
                 <div className="grid grid-cols-2 gap-3">
-                    <Form.Item name="voice" label="音色">
+                    <Form.Item
+                        name="voiceUk"
+                        label={
+                            <Space>
+                                英音音色
+                                <Tooltip title="点击单词的英音音标时使用">
+                                    <QuestionCircleOutlined className="text-[#98a2b3] text-xs cursor-help" />
+                                </Tooltip>
+                            </Space>
+                        }
+                    >
+                        <Select options={VOICES_UK} />
+                    </Form.Item>
+                    <Form.Item
+                        name="voiceUs"
+                        label={
+                            <Space>
+                                美音音色
+                                <Tooltip title="点击单词的美音音标时使用">
+                                    <QuestionCircleOutlined className="text-[#98a2b3] text-xs cursor-help" />
+                                </Tooltip>
+                            </Space>
+                        }
+                    >
+                        <Select options={VOICES_US} />
+                    </Form.Item>
+                    <Form.Item
+                        name="voice"
+                        label={
+                            <Space>
+                                句子音色
+                                <Tooltip title="朗读例句和使用未标口音音标时使用">
+                                    <QuestionCircleOutlined className="text-[#98a2b3] text-xs cursor-help" />
+                                </Tooltip>
+                            </Space>
+                        }
+                    >
                         <Select options={VOICES} />
                     </Form.Item>
                     <Form.Item name="speed" label="语速">
