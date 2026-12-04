@@ -11,7 +11,7 @@ const stageKeyOf = collection => `EnglishWord:collection-stage:${collection}`;
 const countInBook = (words, collection) => {
     let count = 0;
     Object.values(words).forEach(({ status, star }) => {
-        const matched = collection === 'favorites' ? star : status === collection;
+        const matched = collection === 'star' ? star : status === collection;
         if (matched) {
             count += 1;
         }
@@ -24,7 +24,7 @@ export default function Collection({ collection, emptyText }) {
     const state = useLearningState();
     const navigate = useNavigate();
     const vocabularyCatalog = useVocabularyCatalog();
-    const label = collection === 'favorites' ? '收藏' : '生词';
+    const label = collection === 'star' ? '收藏' : '生词';
     const [stage, setStage] = useState(() => localStorage.getItem(stageKeyOf(collection)) ?? '');
 
     const { stageList, currentStage, books } = useMemo(() => {
@@ -49,7 +49,7 @@ export default function Collection({ collection, emptyText }) {
     };
 
     const openBook = book => {
-        const root = collection === 'favorites' ? 'star' : 'unknown';
+        const root = collection === 'star' ? 'star' : 'unknown';
         navigate(`/${root}/${book.stageId}/${book.path}`);
     };
 

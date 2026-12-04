@@ -199,7 +199,7 @@ export const summarizeProgress = books => {
                 });
             });
     });
-    const summary = { known: 0, unknown: 0, favorites: 0 };
+    const summary = { known: 0, unknown: 0, star: 0 };
     Object.values(latest).forEach(words => {
         Object.values(words).forEach(record => {
             if (record.status === 'known') {
@@ -208,7 +208,7 @@ export const summarizeProgress = books => {
                 summary.unknown += 1;
             }
             if (record.star) {
-                summary.favorites += 1;
+                summary.star += 1;
             }
         });
     });

@@ -23,7 +23,7 @@ const formatDate = date => `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${
 
 const backupSummary = backup => {
     const summary = summarizeProgress(backup?.books);
-    return `生词 ${summary.unknown} · 收藏 ${summary.favorites} · 认识 ${summary.known}`;
+    return `生词 ${summary.unknown} · 收藏 ${summary.star} · 认识 ${summary.known}`;
 };
 
 // 读取用户选择的 JSON 文件; showOpenFilePicker 仅部分浏览器/安全上下文可用, 用 input 兜底
@@ -298,7 +298,7 @@ export default function Profile() {
                             <Statistic className="text-center" title="今日学习" value={todayCount} styles={{ content: { color: '#6652d1' } }} />
                             <Statistic className="text-center" title="已认识" value={summary.known} styles={{ content: { color: '#52c41a' } }} />
                             <Statistic className="text-center" title="不认识" value={summary.unknown} styles={{ content: { color: '#ff4d4f' } }} />
-                            <Statistic className="text-center" title="收藏" value={summary.favorites} styles={{ content: { color: '#faad14' } }} />
+                            <Statistic className="text-center" title="收藏" value={summary.star} styles={{ content: { color: '#faad14' } }} />
                         </div>
                         <Divider className="!my-0" />
                         <div className="grid grid-cols-3 gap-3">

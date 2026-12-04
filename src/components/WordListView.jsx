@@ -19,6 +19,7 @@ import {
 } from '@ant-design/icons';
 import { Button, Input, Listy, message, Progress, Segmented, Space, Table, Tag, Tooltip } from 'antd';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 
 const PAGE_SIZE = 20;
 
@@ -27,7 +28,7 @@ const FILTERS = [
     { value: 'unread', label: '未读' },
     { value: 'unknown', label: '不认识' },
     { value: 'known', label: '认识' },
-    { value: 'favorite', label: '收藏' }
+    { value: 'star', label: '收藏' }
 ];
 
 // 释义多词性拆行
@@ -162,7 +163,7 @@ const FILTER_PREDICATES = {
     unread: item => !progressOf(item).status,
     unknown: item => progressOf(item).status === 'unknown',
     known: item => progressOf(item).status === 'known',
-    favorite: item => Boolean(progressOf(item).star)
+    star: item => Boolean(progressOf(item).star)
 };
 
 const matchFilter = (words, filter) => {
@@ -172,11 +173,14 @@ const matchFilter = (words, filter) => {
     return new Set(words.filter(FILTER_PREDICATES[filter]).map(item => item.id));
 };
 
+const FILTER_VALUES = FILTERS.map(item => item.value);
+
 // 桌面版单词列表: 顶部工具栏 + antd Table(例句可展开)
 export default function WordListView({ words, filterable = true, showMeaningToggle = false, meaningKey, quizEnabled = false }) {
     const state = useLearningState();
+    const [searchParams, setSearchParams] = useSearchParams();
+    const filter = FILTER_VALUES.includes(searchParams.get('filter')) ? searchParams.get('filter') : 'all';
     const [order, setOrder] = useState(words);
-    const [filter, setFilter] = useState('all');
     const [page, setPage] = useState(1);
     const [pageSize, setPageSize] = useState(PAGE_SIZE);
     const [revealed, setRevealed] = useState(() => new Set());
@@ -242,11 +246,11 @@ export default function WordListView({ words, filterable = true, showMeaningTogg
         let unread = 0;
         let unknown = 0;
         let known = 0;
-        let favorite = 0;
+        let star = 0;
         order.forEach(item => {
             const progress = progressOf(item);
             if (progress.star) {
-                favorite += 1;
+                star += 1;
             }
             if (progress.status === 'known') {
                 known += 1;
@@ -256,7 +260,7 @@ export default function WordListView({ words, filterable = true, showMeaningTogg
                 unread += 1;
             }
         });
-        return { all: order.length, unread, unknown, known, favorite };
+        return { all: order.length, unread, unknown, known, star };
     }, [order, state]);
 
     const reveal = id => setRevealed(prev => new Set(prev).add(id));
@@ -433,7 +437,7 @@ export default function WordListView({ words, filterable = true, showMeaningTogg
                 const progress = progressOf(record);
                 const known = progress.status === 'known';
                 const unknown = progress.status === 'unknown';
-                const favorite = Boolean(progress.star);
+                const star = Boolean(progress.star);
                 return (
                     <Space>
                         <Tooltip title={known ? '取消认识' : '认识'}>
@@ -452,11 +456,11 @@ export default function WordListView({ words, filterable = true, showMeaningTogg
                                 onClick={() => setKnowledge(record.bookId, record.word, unknown ? null : 'unknown')}
                             />
                         </Tooltip>
-                        <Tooltip title={favorite ? '取消收藏' : '收藏'}>
+                        <Tooltip title={star ? '取消收藏' : '收藏'}>
                             <Button
                                 type="text"
-                                icon={favorite ? <HeartFilled /> : <HeartOutlined />}
-                                style={favorite ? { background: '#fff3e6', color: '#e07714' } : undefined}
+                                icon={star ? <HeartFilled /> : <HeartOutlined />}
+                                style={star ? { background: '#fff3e6', color: '#e07714' } : undefined}
                                 onClick={() => toggleStar(record.bookId, record.word)}
                             />
                         </Tooltip>
@@ -479,8 +483,19 @@ export default function WordListView({ words, filterable = true, showMeaningTogg
                     <Segmented
                         value={filter}
                         options={FILTERS.map(item => ({ value: item.value, label: `${item.label} ${counts[item.value]}` }))}
-                        onChange={v => {
-                            setFilter(v);
+                        onChange={value => {
+                            setSearchParams(
+                                prev => {
+                                    const next = new URLSearchParams(prev);
+                                    if (value === 'all') {
+                                        next.delete('filter');
+                                    } else {
+                                        next.set('filter', value);
+                                    }
+                                    return next;
+                                },
+                                { replace: true }
+                            );
                             setPage(1);
                             focusIdRef.current = null;
                         }}

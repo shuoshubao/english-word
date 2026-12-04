@@ -10,7 +10,7 @@ import { ensureBookWords, getBookWords } from '@/utils/words';
 export default function CollectionDetail() {
     const { stageId, path } = useParams();
     const { pathname } = useLocation();
-    const collection = pathname.startsWith('/star') ? 'favorites' : 'unknown';
+    const collection = pathname.startsWith('/star') ? 'star' : 'unknown';
     const bookId = `${stageId}/${path}`;
     const [words, setWords] = useState(null);
 
@@ -24,7 +24,7 @@ export default function CollectionDetail() {
             }
             const items = getBookWords(bookId).filter(word => {
                 const progress = getWordProgress(bookId, word.word);
-                return collection === 'favorites' ? Boolean(progress?.star) : progress?.status === collection;
+                return collection === 'star' ? Boolean(progress?.star) : progress?.status === collection;
             });
             setWords(items);
         };
@@ -42,7 +42,7 @@ export default function CollectionDetail() {
         );
     }
     if (!words.length) {
-        return <Empty className="py-20" description={`这本书还没有${collection === 'favorites' ? '收藏' : '生词'}`} />;
+        return <Empty className="py-20" description={`这本书还没有${collection === 'star' ? '收藏' : '生词'}`} />;
     }
     return <WordListView words={words} filterable={false} />;
 }

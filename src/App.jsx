@@ -134,7 +134,7 @@ export default function App() {
             <Routes>
                 <Route path="/" element={<Library />} />
                 <Route path="/unknowns" element={<Collection collection="unknown" emptyText='在词库里把单词标记为"不认识", 就会集中出现在这里复习' />} />
-                <Route path="/stars" element={<Collection collection="favorites" emptyText='点单词的"收藏", 随时回来复习你的词汇本' />} />
+                <Route path="/stars" element={<Collection collection="star" emptyText='点单词的"收藏", 随时回来复习你的词汇本' />} />
                 <Route path="/topics" element={<Topics />} />
                 <Route path="/topics/topic" element={<Topic />} />
                 <Route path="/topics/topic/:slug" element={<Book mode="topic" />} />
