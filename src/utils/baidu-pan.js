@@ -252,9 +252,7 @@ export const checkAuthStatus = () => {
             const accessToken = await validToken();
             const params = new URLSearchParams({ method: 'uinfo', access_token: accessToken });
             const data = await getJson(`${NETDISK}/nas?${params}`);
-            return data?.uk
-                ? { authorized: true, name: data.baidu_name || '', avatar: toHttps(data.avatar_url) }
-                : { authorized: false, name: '', avatar: '' };
+            return data?.uk ? { authorized: true, name: data.baidu_name || '', avatar: toHttps(data.avatar_url) } : { authorized: false, name: '', avatar: '' };
         } catch {
             return { authorized: false, name: '', avatar: '' };
         } finally {
@@ -286,11 +284,14 @@ export const listBackups = async () => {
         }
         start += list.length;
     }
-    return items.filter(item => {
-        return !item.isdir && /^\d+\.json$/.test(item.server_filename);
-    }).map(item => {
-        return { fsId: item.fs_id, name: item.server_filename, timestamp: Number(item.server_filename.slice(0, -5)) };
-    }).sort((first, second) => second.timestamp - first.timestamp);
+    return items
+        .filter(item => {
+            return !item.isdir && /^\d+\.json$/.test(item.server_filename);
+        })
+        .map(item => {
+            return { fsId: item.fs_id, name: item.server_filename, timestamp: Number(item.server_filename.slice(0, -5)) };
+        })
+        .sort((first, second) => second.timestamp - first.timestamp);
 };
 
 // 拉取指定目录下的直接子项(不递归), 默认从网盘根目录开始。目录节点带空 children 占位, 供 react-arborist 识别为可展开

@@ -60,7 +60,12 @@ const titleOf = (pathname, vocabularyCatalog) => {
                 return '专题';
             }
             // 主题分类/特殊单词的路由参数是 slug, 标题显示中文
-            const name = section === 'topic' ? topicList.find(item => item.slug === raw)?.title ?? raw : section === 'special' ? specialList.find(item => item.slug === raw)?.title ?? raw : raw;
+            const name =
+                section === 'topic'
+                    ? (topicList.find(item => item.slug === raw)?.title ?? raw)
+                    : section === 'special'
+                      ? (specialList.find(item => item.slug === raw)?.title ?? raw)
+                      : raw;
             return name ? `${titles[section]} · ${name}` : titles[section];
         }
         case 'unknown':

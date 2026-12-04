@@ -34,7 +34,7 @@ export default function Collection({ collection, emptyText }) {
             counts[bookId] = countInBook(words, collection);
         });
         const stageList = stages.filter(item => vocabularyCatalog.some(book => book.stage === item && counts[book.id] > 0));
-        const currentStage = stageList.includes(stage) ? stage : stageList[0] ?? '';
+        const currentStage = stageList.includes(stage) ? stage : (stageList[0] ?? '');
         const books = vocabularyCatalog
             .filter(book => book.stage === currentStage && counts[book.id] > 0)
             .map(book => {

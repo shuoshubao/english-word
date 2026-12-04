@@ -8,8 +8,7 @@ import { getVoiceSource } from '@/utils/settings';
 const PROXY = 'https://truethy.vercel.app';
 // 词典音源原生区分英美音: 有道 type=1 英 / type=2 美, 百度翻译 lan=uk / lan=en
 const youdaoUrl = (word, accent) => `${PROXY}/youdao/dictvoice?audio=${encodeURIComponent(word)}&type=${accent === 'uk' ? 1 : 2}`;
-const baiduTranslateUrl = (word, accent) =>
-    `${PROXY}/fanyi/gettts?lan=${accent === 'uk' ? 'uk' : 'en'}&text=${encodeURIComponent(word)}&spd=3&source=web`;
+const baiduTranslateUrl = (word, accent) => `${PROXY}/fanyi/gettts?lan=${accent === 'uk' ? 'uk' : 'en'}&text=${encodeURIComponent(word)}&spd=3&source=web`;
 
 let current = null; // 当前播放中的 Audio
 const blobCache = new Map(); // url -> objectURL(同一 URL 复用, 不重复请求; 会话内保留, 不 revoke)

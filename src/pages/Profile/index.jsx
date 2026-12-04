@@ -229,18 +229,20 @@ export default function Profile() {
                     return;
                 }
                 setRestoreTotal(files.length);
-                const enriched = await Promise.all(files.map(item => {
-                    return SummaryLimit(async () => {
-                        try {
-                            const backup = await getBackup(item.fsId);
-                            return { ...item, summary: backupSummary(backup) };
-                        } catch {
-                            return { ...item, summary: '摘要读取失败' };
-                        } finally {
-                            setRestoreLoaded(count => count + 1);
-                        }
-                    });
-                }));
+                const enriched = await Promise.all(
+                    files.map(item => {
+                        return SummaryLimit(async () => {
+                            try {
+                                const backup = await getBackup(item.fsId);
+                                return { ...item, summary: backupSummary(backup) };
+                            } catch {
+                                return { ...item, summary: '摘要读取失败' };
+                            } finally {
+                                setRestoreLoaded(count => count + 1);
+                            }
+                        });
+                    })
+                );
                 setRestoreFiles(enriched);
                 setRestoreFsId(String(enriched[0].fsId));
             } catch (error) {
@@ -384,7 +386,11 @@ export default function Profile() {
                         {auth.status === 'ok' ? (
                             <Space size={6} align="center">
                                 {auth.avatar ? <Avatar src={auth.avatar} size={24} /> : null}
-                                {auth.name ? <Text type="secondary" className="text-sm font-normal">{auth.name}</Text> : null}
+                                {auth.name ? (
+                                    <Text type="secondary" className="text-sm font-normal">
+                                        {auth.name}
+                                    </Text>
+                                ) : null}
                             </Space>
                         ) : null}
                     </Space>
@@ -470,11 +476,16 @@ export default function Profile() {
                 {restoreLoading ? (
                     <div className="flex flex-col gap-4 py-1">
                         <div className="flex items-center justify-between">
-                            <Text type="secondary" className="text-xs">正在读取备份摘要...</Text>
-                            <Text type="secondary" className="text-xs">{restoreLoaded}{restoreTotal ? ` / ${restoreTotal}` : ''}</Text>
+                            <Text type="secondary" className="text-xs">
+                                正在读取备份摘要...
+                            </Text>
+                            <Text type="secondary" className="text-xs">
+                                {restoreLoaded}
+                                {restoreTotal ? ` / ${restoreTotal}` : ''}
+                            </Text>
                         </div>
                         <Progress
-                            percent={restoreTotal ? Math.round(restoreLoaded / restoreTotal * 100) : undefined}
+                            percent={restoreTotal ? Math.round((restoreLoaded / restoreTotal) * 100) : undefined}
                             status={restoreTotal ? 'active' : undefined}
                             showInfo={false}
                             size="small"

@@ -4,7 +4,10 @@ const cache = new Map();
 
 const fetchJson = url => {
     if (!cache.has(url)) {
-        cache.set(url, fetch(url).then(res => res.json()));
+        cache.set(
+            url,
+            fetch(url).then(res => res.json())
+        );
     }
     return cache.get(url);
 };

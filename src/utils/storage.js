@@ -35,7 +35,7 @@ const cleanBooks = books => {
                 if (!sanitized) {
                     return;
                 }
-                const target = (cleaned[bookId] ??= {})[date] ??= {};
+                const target = ((cleaned[bookId] ??= {})[date] ??= {});
                 target[word] = { ...target[word], ...sanitized };
             });
         });
