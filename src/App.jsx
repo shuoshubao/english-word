@@ -4,6 +4,7 @@ import CollectionDetail from '@/pages/CollectionDetail';
 import Collocations from '@/pages/Collocations';
 import Irregulars from '@/pages/Irregulars';
 import Library from '@/pages/Library';
+import PhrasesSentence from '@/pages/PhrasesSentence';
 import Profile from '@/pages/Profile';
 import Roots from '@/pages/Roots';
 import Special from '@/pages/Special';
@@ -53,7 +54,7 @@ const titleOf = (pathname, vocabularyCatalog) => {
             return book ? book.title : '词书';
         }
         case 'topics': {
-            const titles = { topic: '主题分类', special: '特殊单词', roots: '词缀', collocations: '固定搭配', irregulars: '不规则动词' };
+            const titles = { topic: '主题分类', special: '特殊单词', roots: '词缀', collocations: '固定搭配', irregulars: '不规则动词', 'phrases-sentence': '高中英语短语与句型' };
             const section = parts[1];
             const raw = dec(parts[2]);
             if (!section) {
@@ -144,6 +145,7 @@ export default function App() {
                 <Route path="/topics/roots/:title" element={<Book mode="root" />} />
                 <Route path="/topics/collocations" element={<Collocations />} />
                 <Route path="/topics/collocations/:level" element={<Book mode="collocation" />} />
+                <Route path="/topics/phrases-sentence" element={<PhrasesSentence />} />
                 <Route path="/topics/irregulars" element={<Irregulars />} />
                 <Route path="/profile" element={<Profile />} />
                 <Route path="/book/:stage/:name" element={<Book mode="book" />} />

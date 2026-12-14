@@ -1,0 +1,121 @@
+import { speak } from '@/utils/audio';
+import { SoundOutlined } from '@ant-design/icons';
+import { Button, Empty, Input, Pagination, Select, Table } from 'antd';
+import { useMemo, useState } from 'react';
+import CardDetail from './CardDetail';
+import { PageSize } from './config.js';
+
+const formatUnit = unit => `UNIT ${String(unit).padStart(2, '0')}`;
+
+export default function PhraseList({ phrases }) {
+    const [keyword, setKeyword] = useState('');
+    const [unit, setUnit] = useState('all');
+    const [page, setPage] = useState(1);
+
+    const unitOptions = useMemo(() => {
+        const units = [...new Set(phrases.map(item => item.unit))].sort((item1, item2) => item1 - item2);
+        return [{ label: '全部单元', value: 'all' }, ...units.map(item => ({ label: formatUnit(item), value: item }))];
+    }, [phrases]);
+
+    const filtered = useMemo(() => {
+        const text = keyword.trim().toLowerCase();
+        return phrases.filter(item => {
+            if (unit !== 'all' && item.unit !== unit) {
+                return false;
+            }
+            if (!text) {
+                return true;
+            }
+            return item.term?.toLowerCase().includes(text) || item.meaning?.toLowerCase().includes(text);
+        });
+    }, [phrases, keyword, unit]);
+
+    const paged = useMemo(() => {
+        const start = (page - 1) * PageSize;
+        return filtered.slice(start, start + PageSize);
+    }, [filtered, page]);
+
+    const handleChangeKeyword = event => {
+        setKeyword(event.target.value);
+        setPage(1);
+    };
+
+    const handleChangeUnit = value => {
+        setUnit(value);
+        setPage(1);
+    };
+
+    const columns = [
+        {
+            title: '短语',
+            dataIndex: 'term',
+            width: 280,
+            render: (text, item) => {
+                const handleSpeak = () => {
+                    speak(item.term);
+                };
+                return (
+                    <div className="flex items-center gap-1">
+                        <Button type="text" size="small" icon={<SoundOutlined />} onClick={handleSpeak} />
+                        <span className="font-semibold text-[#1f1a33]">{text}</span>
+                    </div>
+                );
+            }
+        },
+        { title: '释义', dataIndex: 'meaning' },
+        {
+            title: '单元',
+            dataIndex: 'unit',
+            width: 96,
+            render: value => <span className="text-xs text-[#333]">{formatUnit(value)}</span>
+        }
+    ];
+
+    return (
+        <div className="flex flex-col gap-3">
+            <div className="flex flex-wrap items-center gap-3">
+                <Input.Search
+                    className="max-w-sm"
+                    placeholder="搜索短语或释义"
+                    allowClear
+                    value={keyword}
+                    onChange={handleChangeKeyword}
+                />
+                <Select className="w-36" options={unitOptions} value={unit} onChange={handleChangeUnit} />
+                <span className="text-xs text-[#333]">共 {filtered.length} 条</span>
+            </div>
+
+            {filtered.length ? (
+                <>
+                    <Table
+                        size="small"
+                        rowKey={(item, index) => `${item.unit}-${index}`}
+                        columns={columns}
+                        dataSource={paged}
+                        pagination={false}
+                        expandable={{
+                            expandedRowRender: item => (
+                                <div className="pl-4">
+                                    <CardDetail record={item} />
+                                </div>
+                            ),
+                            rowExpandable: item => Boolean(item.usage || item.examples?.length || item.extension?.length || item.distinction || item.exam)
+                        }}
+                    />
+                    <div className="flex justify-end">
+                        <Pagination
+                            size="small"
+                            current={page}
+                            pageSize={PageSize}
+                            total={filtered.length}
+                            showSizeChanger={false}
+                            onChange={setPage}
+                        />
+                    </div>
+                </>
+            ) : (
+                <Empty className="py-10" description="没有匹配的短语" />
+            )}
+        </div>
+    );
+}
