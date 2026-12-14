@@ -76,11 +76,11 @@
             },
             {
                 "word": "turn on",
-                "translation": "打开(电器)"
+                "translation": "打开（电器）"
             },
             {
                 "word": "turn off",
-                "translation": "关闭(电器)"
+                "translation": "关闭（电器）"
             },
             {
                 "word": "stand up",
@@ -168,15 +168,11 @@
             },
             {
                 "word": "come on",
-                "translation": "加油; 快点"
+                "translation": "加油；快点"
             },
             {
                 "word": "come in",
                 "translation": "进来"
-            },
-            {
-                "word": "sit down",
-                "translation": "坐下"
             },
             {
                 "word": "all right",
@@ -299,11 +295,7 @@
                 "translation": "堆雪人"
             },
             {
-                "word": "go swimming.",
-                "translation": "去游泳"
-            },
-            {
-                "word": "doing morning exercises",
+                "word": "do morning exercises",
                 "translation": "做早操"
             },
             {
@@ -331,12 +323,64 @@
                 "translation": "深呼吸"
             },
             {
-                "word": "had a cold",
-                "translation": "感冒"
-            },
-            {
                 "word": "go cycling",
                 "translation": "去骑自行车"
+            },
+            {
+                "word": "be from",
+                "translation": "来自"
+            },
+            {
+                "word": "come from",
+                "translation": "来自"
+            },
+            {
+                "word": "talk about",
+                "translation": "谈论"
+            },
+            {
+                "word": "talk to",
+                "translation": "和...交谈"
+            },
+            {
+                "word": "play with",
+                "translation": "和...一起玩"
+            },
+            {
+                "word": "next to",
+                "translation": "紧挨着"
+            },
+            {
+                "word": "in front of",
+                "translation": "在...前面"
+            },
+            {
+                "word": "have to",
+                "translation": "必须"
+            },
+            {
+                "word": "would like to",
+                "translation": "想要"
+            },
+            {
+                "word": "ask for",
+                "translation": "请求"
+            },
+            {
+                "word": "get to",
+                "translation": "到达"
+            },
+            {
+                "word": "write to",
+                "translation": "给...写信"
+            },
+            {
+                "word": "go to work",
+                "translation": "去上班"
+            },
+            {
+                "word": "on foot",
+                "translation": "步行"
             }
         ]
     },
@@ -349,7 +393,7 @@
             },
             {
                 "word": "look up",
-                "translation": "查阅; 抬头看"
+                "translation": "查阅；抬头看"
             },
             {
                 "word": "look out",
@@ -361,7 +405,7 @@
             },
             {
                 "word": "get back",
-                "translation": "回来; 取回"
+                "translation": "回来；取回"
             },
             {
                 "word": "get on with",
@@ -373,7 +417,7 @@
             },
             {
                 "word": "put up",
-                "translation": "张贴; 搭建"
+                "translation": "张贴；搭建"
             },
             {
                 "word": "put off",
@@ -409,7 +453,7 @@
             },
             {
                 "word": "take after",
-                "translation": "长得像(长辈)"
+                "translation": "长得像（长辈）"
             },
             {
                 "word": "give back",
@@ -425,11 +469,11 @@
             },
             {
                 "word": "turn up",
-                "translation": "调大; 出现"
+                "translation": "调大；出现"
             },
             {
                 "word": "turn down",
-                "translation": "调小; 拒绝"
+                "translation": "调小；拒绝"
             },
             {
                 "word": "turn out",
@@ -441,7 +485,7 @@
             },
             {
                 "word": "make up",
-                "translation": "编造; 化妆; 组成"
+                "translation": "编造；化妆；组成"
             },
             {
                 "word": "make sure",
@@ -457,7 +501,7 @@
             },
             {
                 "word": "depend on",
-                "translation": "依靠; 取决于"
+                "translation": "依靠；取决于"
             },
             {
                 "word": "deal with",
@@ -497,7 +541,7 @@
             },
             {
                 "word": "pick up",
-                "translation": "捡起; 接人"
+                "translation": "捡起；接人"
             },
             {
                 "word": "point out",
@@ -509,7 +553,7 @@
             },
             {
                 "word": "work out",
-                "translation": "算出; 锻炼"
+                "translation": "算出；锻炼"
             },
             {
                 "word": "think about",
@@ -525,11 +569,11 @@
             },
             {
                 "word": "arrive at",
-                "translation": "到达(小地方)"
+                "translation": "到达（小地方）"
             },
             {
                 "word": "arrive in",
-                "translation": "到达(大地方)"
+                "translation": "到达（大地方）"
             },
             {
                 "word": "belong to",
@@ -541,7 +585,7 @@
             },
             {
                 "word": "come up with",
-                "translation": "想出(主意)"
+                "translation": "想出（主意）"
             },
             {
                 "word": "end up",
@@ -708,10 +752,6 @@
                 "translation": "即将"
             },
             {
-                "word": "be supposed to",
-                "translation": "应该"
-            },
-            {
                 "word": "instead of",
                 "translation": "代替"
             },
@@ -764,16 +804,12 @@
                 "translation": "最好不要"
             },
             {
-                "word": "Have a good day!",
-                "translation": "(表示祝愿)过得愉快！"
+                "word": "have a good day",
+                "translation": "过得愉快"
             },
             {
-                "word": "Have a good time!",
-                "translation": "(表示祝愿) 过得愉快！"
-            },
-            {
-                "word": "be good with…",
-                "translation": "善于应付……的；对……有办法"
+                "word": "be good with...",
+                "translation": "善于应付......的；对......有办法"
             },
             {
                 "word": "make friends",
@@ -784,7 +820,7 @@
                 "translation": "在某方面帮助（某人）"
             },
             {
-                "word": "do (one’s) homework",
+                "word": "do (one's) homework",
                 "translation": "做作业"
             },
             {
@@ -796,7 +832,7 @@
                 "translation": "外出（娱乐）"
             },
             {
-                "word": "make (one’s) bed",
+                "word": "make (one's) bed",
                 "translation": "铺床"
             },
             {
@@ -816,7 +852,7 @@
                 "translation": "做汤"
             },
             {
-                "word": "go to movies",
+                "word": "go to the movies",
                 "translation": "看电影"
             },
             {
@@ -852,35 +888,35 @@
                 "translation": "切碎"
             },
             {
-                "word": "bring good luck to…",
-                "translation": "给……带来好运"
+                "word": "bring good luck to...",
+                "translation": "给......带来好运"
             },
             {
                 "word": "get a surprise",
                 "translation": "吃惊"
             },
             {
-                "word": "feel like(doing sth.)",
-                "translation": "想要"
+                "word": "feel like (doing sth)",
+                "translation": "想要（做某事）"
             },
             {
                 "word": "have a good time",
-                "translation": "v. 等于enjoy oneself/have fun(doing sth)玩得痛快"
+                "translation": "玩得痛快，过得愉快"
             },
             {
                 "word": "bring out",
                 "translation": "拿出；推出"
             },
             {
-                "word": "have…in common",
+                "word": "have...in common",
                 "translation": "有相同特征"
             },
             {
                 "word": "be up to",
-                "translation": "是…….的职责；由…….决定"
+                "translation": "是.......的职责；由.......决定"
             },
             {
-                "word": "take sb.’s place",
+                "word": "take sb.'s place",
                 "translation": "代替；替换"
             },
             {
@@ -889,7 +925,7 @@
             },
             {
                 "word": "have to do with",
-                "translation": "关于;与……有关系"
+                "translation": "关于；与......有关系"
             },
             {
                 "word": "take up",
@@ -901,10 +937,10 @@
             },
             {
                 "word": "prepare for",
-                "translation": "为……准备"
+                "translation": "为......准备"
             },
             {
-                "word": "keep…to oneself",
+                "word": "keep...to oneself",
                 "translation": "保守秘密"
             },
             {
@@ -929,7 +965,7 @@
             },
             {
                 "word": "take breaks",
-                "translation": "休息(take a break）"
+                "translation": "休息，歇一会儿"
             },
             {
                 "word": "get into",
@@ -937,7 +973,7 @@
             },
             {
                 "word": "take risks",
-                "translation": "冒险(take a risk)"
+                "translation": "冒险"
             },
             {
                 "word": "run out (of)",
@@ -945,7 +981,7 @@
             },
             {
                 "word": "get out of",
-                "translation": "离开，从… 出来"
+                "translation": "离开，从... 出来"
             },
             {
                 "word": "be in control of",
@@ -969,7 +1005,7 @@
             },
             {
                 "word": "in one's opinion",
-                "translation": "依… 看"
+                "translation": "依... 看"
             },
             {
                 "word": "go off",
@@ -1012,7 +1048,7 @@
                 "translation": "避免接近；远离"
             },
             {
-                "word": "make one’s own decision",
+                "word": "make one's own decision",
                 "translation": "自己做决定"
             },
             {
@@ -1028,7 +1064,7 @@
                 "translation": "作出努力"
             },
             {
-                "word": "go out of one’s way",
+                "word": "go out of one's way",
                 "translation": "特地；格外努力"
             },
             {
@@ -1044,12 +1080,80 @@
                 "translation": "弄得一团糟，一塌糊涂"
             },
             {
-                "word": "keep one’s cool",
+                "word": "keep one's cool",
                 "translation": "沉住气；保持冷静"
             },
             {
                 "word": "be responsible for",
                 "translation": "对...有责任；负责任"
+            },
+            {
+                "word": "be worried about",
+                "translation": "担心"
+            },
+            {
+                "word": "be angry with",
+                "translation": "生...的气"
+            },
+            {
+                "word": "be used for",
+                "translation": "用于"
+            },
+            {
+                "word": "be made of",
+                "translation": "由...制成（看得出原材料）"
+            },
+            {
+                "word": "be made from",
+                "translation": "由...制成（看不出原材料）"
+            },
+            {
+                "word": "be made in",
+                "translation": "在...制造"
+            },
+            {
+                "word": "be known for",
+                "translation": "因...而闻名"
+            },
+            {
+                "word": "be filled with",
+                "translation": "充满"
+            },
+            {
+                "word": "spend time on",
+                "translation": "在...上花时间"
+            },
+            {
+                "word": "spend time doing",
+                "translation": "花时间做"
+            },
+            {
+                "word": "have fun",
+                "translation": "玩得开心"
+            },
+            {
+                "word": "take care",
+                "translation": "当心，保重"
+            },
+            {
+                "word": "get ready for",
+                "translation": "为...做好准备"
+            },
+            {
+                "word": "keep in touch",
+                "translation": "保持联系"
+            },
+            {
+                "word": "as usual",
+                "translation": "像往常一样"
+            },
+            {
+                "word": "at least",
+                "translation": "至少"
+            },
+            {
+                "word": "by the way",
+                "translation": "顺便说一句"
             }
         ]
     },
@@ -1058,7 +1162,7 @@
         "phrases": [
             {
                 "word": "account for",
-                "translation": "解释; 占比例"
+                "translation": "解释；占比例"
             },
             {
                 "word": "accuse of",
@@ -1071,6 +1175,10 @@
             {
                 "word": "add up to",
                 "translation": "总计达"
+            },
+            {
+                "word": "apart from",
+                "translation": "除...之外（还）"
             },
             {
                 "word": "apply for",
@@ -1089,12 +1197,44 @@
                 "translation": "结果"
             },
             {
+                "word": "as a result of",
+                "translation": "由于"
+            },
+            {
+                "word": "attach importance to",
+                "translation": "重视"
+            },
+            {
                 "word": "attach to",
                 "translation": "附属于"
             },
             {
                 "word": "back up",
-                "translation": "支持; 备份"
+                "translation": "支持；备份"
+            },
+            {
+                "word": "be addicted to",
+                "translation": "沉迷于"
+            },
+            {
+                "word": "be associated with",
+                "translation": "与...有关"
+            },
+            {
+                "word": "be capable of",
+                "translation": "有能力做"
+            },
+            {
+                "word": "be committed to",
+                "translation": "致力于"
+            },
+            {
+                "word": "be involved in",
+                "translation": "参与，卷入"
+            },
+            {
+                "word": "be subject to",
+                "translation": "易受...影响，受制于"
             },
             {
                 "word": "bear in mind",
@@ -1102,7 +1242,7 @@
             },
             {
                 "word": "break down",
-                "translation": "出故障; 崩溃"
+                "translation": "出故障；崩溃"
             },
             {
                 "word": "break out",
@@ -1110,7 +1250,7 @@
             },
             {
                 "word": "break up",
-                "translation": "分手; 解散"
+                "translation": "分手；解散"
             },
             {
                 "word": "bring about",
@@ -1134,15 +1274,15 @@
             },
             {
                 "word": "call for",
-                "translation": "需要; 要求"
+                "translation": "需要；要求"
             },
             {
                 "word": "call on",
-                "translation": "拜访; 号召"
+                "translation": "拜访；号召"
             },
             {
                 "word": "call up",
-                "translation": "打电话; 使回忆起"
+                "translation": "打电话；使回忆起"
             },
             {
                 "word": "calm down",
@@ -1154,7 +1294,7 @@
             },
             {
                 "word": "care for",
-                "translation": "照顾; 喜欢"
+                "translation": "照顾；喜欢"
             },
             {
                 "word": "carry on",
@@ -1182,7 +1322,7 @@
             },
             {
                 "word": "clear up",
-                "translation": "放晴; 整理"
+                "translation": "放晴；整理"
             },
             {
                 "word": "combine with",
@@ -1198,7 +1338,7 @@
             },
             {
                 "word": "come out",
-                "translation": "出版; 出现"
+                "translation": "出版；出现"
             },
             {
                 "word": "come true",
@@ -1230,7 +1370,7 @@
             },
             {
                 "word": "contribute to",
-                "translation": "促成; 贡献"
+                "translation": "促成；贡献"
             },
             {
                 "word": "cope with",
@@ -1242,7 +1382,7 @@
             },
             {
                 "word": "cut down",
-                "translation": "砍倒; 削减"
+                "translation": "砍倒；削减"
             },
             {
                 "word": "cut off",
@@ -1286,7 +1426,7 @@
             },
             {
                 "word": "drop out",
-                "translation": "退学; 退出"
+                "translation": "退学；退出"
             },
             {
                 "word": "due to",
@@ -1307,6 +1447,10 @@
             {
                 "word": "even though",
                 "translation": "尽管"
+            },
+            {
+                "word": "except for",
+                "translation": "除...之外"
             },
             {
                 "word": "fall in love",
@@ -1354,7 +1498,7 @@
             },
             {
                 "word": "get through",
-                "translation": "通过; 接通电话"
+                "translation": "通过；接通电话"
             },
             {
                 "word": "give off",
@@ -1362,11 +1506,11 @@
             },
             {
                 "word": "go ahead",
-                "translation": "继续; 请便"
+                "translation": "继续；请便"
             },
             {
                 "word": "go by",
-                "translation": "流逝; 依照"
+                "translation": "流逝；依照"
             },
             {
                 "word": "go over",
@@ -1374,7 +1518,7 @@
             },
             {
                 "word": "go through",
-                "translation": "经历; 浏览"
+                "translation": "经历；浏览"
             },
             {
                 "word": "graduate from",
@@ -1393,16 +1537,20 @@
                 "translation": "分发"
             },
             {
+                "word": "have access to",
+                "translation": "可以使用，接近"
+            },
+            {
                 "word": "hold back",
-                "translation": "犹豫; 阻止"
+                "translation": "犹豫；阻止"
             },
             {
                 "word": "hold on",
-                "translation": "稍等; 坚持"
+                "translation": "稍等；坚持"
             },
             {
                 "word": "hold up",
-                "translation": "举起; 延误"
+                "translation": "举起；延误"
             },
             {
                 "word": "hunt for",
@@ -1482,7 +1630,11 @@
             },
             {
                 "word": "in turn",
-                "translation": "轮流; 反过来"
+                "translation": "轮流；反过来"
+            },
+            {
+                "word": "in view of",
+                "translation": "鉴于"
             },
             {
                 "word": "insist on",
@@ -1521,8 +1673,16 @@
                 "translation": "调查"
             },
             {
+                "word": "make a contribution to",
+                "translation": "为...做贡献"
+            },
+            {
                 "word": "make a difference",
                 "translation": "有影响"
+            },
+            {
+                "word": "make full use of",
+                "translation": "充分利用"
             },
             {
                 "word": "make fun of",
@@ -1547,6 +1707,10 @@
             {
                 "word": "on average",
                 "translation": "平均"
+            },
+            {
+                "word": "on behalf of",
+                "translation": "代表"
             },
             {
                 "word": "on business",
@@ -1590,7 +1754,11 @@
             },
             {
                 "word": "pay off",
-                "translation": "还清; 取得成功"
+                "translation": "还清；取得成功"
+            },
+            {
+                "word": "play a role in",
+                "translation": "在...中发挥作用"
             },
             {
                 "word": "prevent from",
@@ -1618,7 +1786,7 @@
             },
             {
                 "word": "refer to",
-                "translation": "参考; 指的是"
+                "translation": "参考；指的是"
             },
             {
                 "word": "regard as",
@@ -1674,11 +1842,11 @@
             },
             {
                 "word": "set off",
-                "translation": "出发; 引爆"
+                "translation": "出发；引爆"
             },
             {
                 "word": "set out",
-                "translation": "出发; 着手"
+                "translation": "出发；着手"
             },
             {
                 "word": "settle down",
@@ -1714,7 +1882,7 @@
             },
             {
                 "word": "stand by",
-                "translation": "支持; 袖手旁观"
+                "translation": "支持；袖手旁观"
             },
             {
                 "word": "stand for",
@@ -1742,7 +1910,7 @@
             },
             {
                 "word": "take on",
-                "translation": "承担; 呈现"
+                "translation": "承担；呈现"
             },
             {
                 "word": "take over",
@@ -1755,6 +1923,10 @@
             {
                 "word": "take turns",
                 "translation": "轮流"
+            },
+            {
+                "word": "thanks to",
+                "translation": "多亏，由于"
             },
             {
                 "word": "think highly of",
@@ -1786,7 +1958,7 @@
             },
             {
                 "word": "up to",
-                "translation": "多达; 取决于"
+                "translation": "多达；取决于"
             },
             {
                 "word": "use up",
@@ -1798,11 +1970,15 @@
             },
             {
                 "word": "wear out",
-                "translation": "磨损; 筋疲力尽"
+                "translation": "磨损；筋疲力尽"
+            },
+            {
+                "word": "with regard to",
+                "translation": "关于"
             },
             {
                 "word": "work out",
-                "translation": "锻炼; 算出"
+                "translation": "锻炼；算出"
             },
             {
                 "word": "worry about",
@@ -1826,11 +2002,11 @@
             },
             {
                 "word": "get tired of",
-                "translation": "对……厌烦"
+                "translation": "对......厌烦"
             },
             {
                 "word": "be tired of",
-                "translation": "对……厌烦"
+                "translation": "对......厌烦"
             },
             {
                 "word": "pack (sth) up",
@@ -1838,7 +2014,7 @@
             },
             {
                 "word": "get along with",
-                "translation": "与……相处；进展"
+                "translation": "与......相处；进展"
             },
             {
                 "word": "come up",
@@ -1849,11 +2025,11 @@
                 "translation": "喜爱；喜欢"
             },
             {
-                "word": "change one’s mind",
+                "word": "change one's mind",
                 "translation": "改变主意"
             },
             {
-                "word": "make up one’s mind",
+                "word": "make up one's mind",
                 "translation": "下决心；决定"
             },
             {
@@ -1866,7 +2042,7 @@
             },
             {
                 "word": "be sentenced to",
-                "translation": "被判处……（徒刑）"
+                "translation": "被判处......（徒刑）"
             },
             {
                 "word": "take apart",
@@ -1878,22 +2054,22 @@
             },
             {
                 "word": "be familiar with",
-                "translation": "熟悉；与……熟悉起来"
+                "translation": "熟悉；与......熟悉起来"
             },
             {
                 "word": "get familiar with",
-                "translation": "熟悉；与……熟悉起来"
+                "translation": "熟悉；与......熟悉起来"
             },
             {
                 "word": "have fun with",
                 "translation": "玩得开心"
             },
             {
-                "word": "keep one’s word",
+                "word": "keep one's word",
                 "translation": "守信用；履行诺言"
             },
             {
-                "word": "hold one’s breath",
+                "word": "hold one's breath",
                 "translation": "屏息；屏气"
             },
             {
@@ -1901,7 +2077,7 @@
                 "translation": "被放过；（做坏事）不受惩罚"
             },
             {
-                "word": "earn one’s living",
+                "word": "earn one's living",
                 "translation": "谋生"
             },
             {
@@ -1921,7 +2097,7 @@
                 "translation": "产生；分娩"
             },
             {
-                "word": "in one’s turn",
+                "word": "in one's turn",
                 "translation": "轮到某人；接着"
             },
             {
@@ -1934,7 +2110,7 @@
             },
             {
                 "word": "have a gift for",
-                "translation": "对……有天赋"
+                "translation": "对......有天赋"
             },
             {
                 "word": "look down on",
@@ -1945,16 +2121,16 @@
                 "translation": "蔑视；瞧不起"
             },
             {
-                "word": "keep…free of",
-                "translation": "使……免受（影响；害等）；使……不含（有害物）"
+                "word": "keep...free of",
+                "translation": "使......免受（影响；害等）；使......不含（有害物）"
             },
             {
-                "word": "keep…free from",
-                "translation": "使……免受（影响；害等）；使……不含（有害物）"
+                "word": "keep...free from",
+                "translation": "使......免受（影响；害等）；使......不含（有害物）"
             },
             {
                 "word": "be content with",
-                "translation": "对……满足"
+                "translation": "对......满足"
             },
             {
                 "word": "pick out",
@@ -1962,19 +2138,19 @@
             },
             {
                 "word": "be likely to",
-                "translation": "很可能……；有希望……"
+                "translation": "很可能......；有希望......"
             },
             {
-                "word": "turn one’s back to",
+                "word": "turn one's back to",
                 "translation": "背对；背弃"
             },
             {
                 "word": "be famous for",
-                "translation": "以……而闻名"
+                "translation": "以......而闻名"
             },
             {
                 "word": "be modeled after",
-                "translation": "根据……模仿；仿造"
+                "translation": "根据......模仿；仿造"
             },
             {
                 "word": "get close to",
@@ -1989,27 +2165,27 @@
                 "translation": "挣脱（束缚）；脱离"
             },
             {
-                "word": "to one’s credit",
-                "translation": "为……带来荣誉；值得赞扬；在……名下"
+                "word": "to one's credit",
+                "translation": "为......带来荣誉；值得赞扬；在......名下"
             },
             {
                 "word": "take the place of",
                 "translation": "代替"
             },
             {
-                "word": "be back on one’s feet",
-                "translation": "(困境后)恢复；完全复原"
+                "word": "be back on one's feet",
+                "translation": "（困境后）恢复；完全复原"
             },
             {
                 "word": "so as to (do sth)",
-                "translation": "为了（做）……"
+                "translation": "为了（做）......"
             },
             {
                 "word": "fall ill",
                 "translation": "生病"
             },
             {
-                "word": "put one’s hands on",
+                "word": "put one's hands on",
                 "translation": "找到"
             },
             {
@@ -2041,11 +2217,11 @@
                 "translation": "立起身来"
             },
             {
-                "word": "against one’s will",
+                "word": "against one's will",
                 "translation": "违心地"
             },
             {
-                "word": "do everything in one’s power to",
+                "word": "do everything in one's power to",
                 "translation": "竭尽全力去做某事"
             },
             {
@@ -2073,8 +2249,8 @@
                 "translation": "对某人很有用"
             },
             {
-                "word": "for one’s own sake",
-                "translation": "为了……的缘故"
+                "word": "for one's own sake",
+                "translation": "为了......的缘故"
             },
             {
                 "word": "go on circuit",
@@ -2086,11 +2262,11 @@
             },
             {
                 "word": "be made up of",
-                "translation": "由……构成"
+                "translation": "由......构成"
             },
             {
                 "word": "feel like doing",
-                "translation": "想要（做）……"
+                "translation": "想要（做）......"
             },
             {
                 "word": "take a risk",
@@ -2102,15 +2278,15 @@
             },
             {
                 "word": "be opposed to",
-                "translation": "反对……"
+                "translation": "反对......"
             },
             {
                 "word": "put up with",
                 "translation": "忍受；容忍"
             },
             {
-                "word": "make one’s way",
-                "translation": "前往;行进"
+                "word": "make one's way",
+                "translation": "前往；行进"
             },
             {
                 "word": "sit around",
@@ -2118,15 +2294,15 @@
             },
             {
                 "word": "set aside",
-                "translation": "将……放在一边；为……节省或保留（钱或时间）"
+                "translation": "将......放在一边；为......节省或保留（钱或时间）"
             },
             {
                 "word": "be bound to",
-                "translation": "一定做……"
+                "translation": "一定做......"
             },
             {
                 "word": "be aware of",
-                "translation": "对……知道、明白；意识到……"
+                "translation": "对......知道、明白；意识到......"
             },
             {
                 "word": "keep it up",
@@ -2134,7 +2310,7 @@
             },
             {
                 "word": "be occupied with",
-                "translation": "忙着做……；忙于某事物"
+                "translation": "忙着做......；忙于某事物"
             },
             {
                 "word": "make a life",
@@ -2145,8 +2321,8 @@
                 "translation": "跟上"
             },
             {
-                "word": "strike…into one’s heart",
-                "translation": "使……刻骨铭心"
+                "word": "strike...into one's heart",
+                "translation": "使......刻骨铭心"
             },
             {
                 "word": "bring back to life",
@@ -2157,12 +2333,12 @@
                 "translation": "开始（做）"
             },
             {
-                "word": "pass…off as…",
-                "translation": "（把某人）改变或冒充成……"
+                "word": "pass...off as...",
+                "translation": "（把某人）改变或冒充成......"
             },
             {
-                "word": "make one’s acquaintance",
-                "translation": "结识；与……相见"
+                "word": "make one's acquaintance",
+                "translation": "结识；与......相见"
             },
             {
                 "word": "look ahead",
@@ -2170,11 +2346,11 @@
             },
             {
                 "word": "set loose",
-                "translation": "出发，开始"
+                "translation": "释放，使自由"
             },
             {
                 "word": "have no use for",
-                "translation": "不需要；讨厌，对……不耐烦，厌恶"
+                "translation": "不需要；讨厌，对......不耐烦，厌恶"
             }
         ]
     },
@@ -2222,6 +2398,14 @@
                 "translation": "适合"
             },
             {
+                "word": "ashamed of",
+                "translation": "为...感到羞愧"
+            },
+            {
+                "word": "at the expense of",
+                "translation": "以...为代价"
+            },
+            {
                 "word": "aware of",
                 "translation": "意识到"
             },
@@ -2232,6 +2416,10 @@
             {
                 "word": "bound for",
                 "translation": "前往"
+            },
+            {
+                "word": "by means of",
+                "translation": "借助，通过"
             },
             {
                 "word": "capable of",
@@ -2294,6 +2482,10 @@
                 "translation": "便于"
             },
             {
+                "word": "crazy about",
+                "translation": "对...着迷"
+            },
+            {
                 "word": "critical of",
                 "translation": "批评"
             },
@@ -2310,12 +2502,20 @@
                 "translation": "缺乏"
             },
             {
+                "word": "disappointed with",
+                "translation": "对...失望"
+            },
+            {
                 "word": "eager for",
                 "translation": "渴望"
             },
             {
                 "word": "eligible for",
                 "translation": "有资格"
+            },
+            {
+                "word": "enthusiastic about",
+                "translation": "对...热情"
             },
             {
                 "word": "envious of",
@@ -2336,6 +2536,10 @@
             {
                 "word": "exempt from",
                 "translation": "免除"
+            },
+            {
+                "word": "expert in",
+                "translation": "擅长"
             },
             {
                 "word": "exposed to",
@@ -2359,7 +2563,7 @@
             },
             {
                 "word": "favorable to",
-                "translation": "赞同; 有利于"
+                "translation": "赞同；有利于"
             },
             {
                 "word": "fearful of",
@@ -2372,6 +2576,22 @@
             {
                 "word": "fond of",
                 "translation": "喜欢"
+            },
+            {
+                "word": "for the sake of",
+                "translation": "为了...的缘故"
+            },
+            {
+                "word": "free from",
+                "translation": "没有...的"
+            },
+            {
+                "word": "generous with",
+                "translation": "对...慷慨"
+            },
+            {
+                "word": "grateful for",
+                "translation": "因...而感激"
             },
             {
                 "word": "grateful to",
@@ -2390,6 +2610,10 @@
                 "translation": "对...有益"
             },
             {
+                "word": "honest with",
+                "translation": "对...诚实"
+            },
+            {
                 "word": "hostile to",
                 "translation": "对...敌视"
             },
@@ -2403,7 +2627,31 @@
             },
             {
                 "word": "immune from",
-                "translation": "免除; 免疫"
+                "translation": "免除；免疫"
+            },
+            {
+                "word": "impressed with",
+                "translation": "对...印象深刻"
+            },
+            {
+                "word": "in accordance with",
+                "translation": "依照，与...一致"
+            },
+            {
+                "word": "in place of",
+                "translation": "代替"
+            },
+            {
+                "word": "in response to",
+                "translation": "作为对...的回应"
+            },
+            {
+                "word": "in the long run",
+                "translation": "从长远来看"
+            },
+            {
+                "word": "in the meantime",
+                "translation": "在此期间"
             },
             {
                 "word": "inadequate for",
@@ -2476,6 +2724,14 @@
             {
                 "word": "obvious to",
                 "translation": "对...显而易见"
+            },
+            {
+                "word": "on account of",
+                "translation": "因为"
+            },
+            {
+                "word": "on the verge of",
+                "translation": "濒临"
             },
             {
                 "word": "open to",
@@ -2606,6 +2862,10 @@
                 "translation": "缺少"
             },
             {
+                "word": "strict with",
+                "translation": "对...严格"
+            },
+            {
                 "word": "suitable for",
                 "translation": "适合"
             },
@@ -2670,10 +2930,6 @@
                 "translation": "为...所不知"
             },
             {
-                "word": "used to",
-                "translation": "习惯于"
-            },
-            {
                 "word": "useful to",
                 "translation": "对...有用"
             },
@@ -2704,6 +2960,10 @@
             {
                 "word": "willing to",
                 "translation": "愿意"
+            },
+            {
+                "word": "with the exception of",
+                "translation": "除...之外"
             },
             {
                 "word": "worried about",
@@ -2740,7 +3000,11 @@
             },
             {
                 "word": "adhere to",
-                "translation": "坚持; 粘附"
+                "translation": "坚持；粘附"
+            },
+            {
+                "word": "at the mercy of",
+                "translation": "任由...摆布"
             },
             {
                 "word": "attribute to",
@@ -2759,6 +3023,10 @@
                 "translation": "涉及"
             },
             {
+                "word": "bear witness to",
+                "translation": "见证"
+            },
+            {
                 "word": "break away from",
                 "translation": "脱离"
             },
@@ -2771,20 +3039,28 @@
                 "translation": "突然爆发"
             },
             {
+                "word": "by virtue of",
+                "translation": "凭借"
+            },
+            {
                 "word": "cater to",
                 "translation": "迎合"
             },
             {
                 "word": "coincide with",
-                "translation": "同时发生; 一致"
+                "translation": "同时发生；一致"
             },
             {
                 "word": "come to terms with",
-                "translation": "接受; 妥协"
+                "translation": "接受；妥协"
+            },
+            {
+                "word": "comply with",
+                "translation": "遵守"
             },
             {
                 "word": "conform to",
-                "translation": "遵守; 符合"
+                "translation": "遵守；符合"
             },
             {
                 "word": "conjure up",
@@ -2800,7 +3076,7 @@
             },
             {
                 "word": "contribute to",
-                "translation": "促成; 贡献"
+                "translation": "促成；贡献"
             },
             {
                 "word": "converse with",
@@ -2844,11 +3120,11 @@
             },
             {
                 "word": "draw on",
-                "translation": "利用; 临近"
+                "translation": "利用；临近"
             },
             {
                 "word": "dwell on",
-                "translation": "详述; 老是想着"
+                "translation": "详述；老是想着"
             },
             {
                 "word": "elaborate on",
@@ -2891,6 +3167,10 @@
                 "translation": "暴露于"
             },
             {
+                "word": "fall short of",
+                "translation": "未达到"
+            },
+            {
                 "word": "feast on",
                 "translation": "尽情享受"
             },
@@ -2909,6 +3189,10 @@
             {
                 "word": "gear to",
                 "translation": "使适应"
+            },
+            {
+                "word": "give rise to",
+                "translation": "引起"
             },
             {
                 "word": "grieve over",
@@ -2933,6 +3217,18 @@
             {
                 "word": "impress on",
                 "translation": "使铭记"
+            },
+            {
+                "word": "in conjunction with",
+                "translation": "与...共同"
+            },
+            {
+                "word": "in the face of",
+                "translation": "面对"
+            },
+            {
+                "word": "in the wake of",
+                "translation": "随着...而来"
             },
             {
                 "word": "incur a loss",
@@ -2976,11 +3272,15 @@
             },
             {
                 "word": "linger on",
-                "translation": "逗留; 存留"
+                "translation": "逗留；存留"
             },
             {
                 "word": "linger over",
                 "translation": "拖延"
+            },
+            {
+                "word": "live up to",
+                "translation": "不辜负"
             },
             {
                 "word": "magnify the problem",
@@ -3055,6 +3355,10 @@
                 "translation": "从...遗漏"
             },
             {
+                "word": "on the grounds of",
+                "translation": "以...为理由"
+            },
+            {
                 "word": "originate from",
                 "translation": "源自"
             },
@@ -3075,6 +3379,10 @@
                 "translation": "参加"
             },
             {
+                "word": "pave the way for",
+                "translation": "为...铺平道路"
+            },
+            {
                 "word": "perceive as",
                 "translation": "视为"
             },
@@ -3084,7 +3392,7 @@
             },
             {
                 "word": "pertain to",
-                "translation": "关于; 属于"
+                "translation": "关于；属于"
             },
             {
                 "word": "ponder on",
@@ -3159,6 +3467,10 @@
                 "translation": "纠正错误"
             },
             {
+                "word": "refrain from",
+                "translation": "克制不做"
+            },
+            {
                 "word": "regulate the market",
                 "translation": "规范市场"
             },
@@ -3184,7 +3496,7 @@
             },
             {
                 "word": "reside in",
-                "translation": "存在于; 居住于"
+                "translation": "存在于；居住于"
             },
             {
                 "word": "resign from",
@@ -3243,12 +3555,20 @@
                 "translation": "解决争端"
             },
             {
+                "word": "shed light on",
+                "translation": "阐明"
+            },
+            {
                 "word": "simulate a situation",
                 "translation": "模拟情景"
             },
             {
                 "word": "stabilize the economy",
                 "translation": "稳定经济"
+            },
+            {
+                "word": "stand up for",
+                "translation": "支持，维护"
             },
             {
                 "word": "stem from",
@@ -3289,6 +3609,10 @@
             {
                 "word": "sustain growth",
                 "translation": "维持增长"
+            },
+            {
+                "word": "take for granted",
+                "translation": "认为理所当然"
             },
             {
                 "word": "tamper with",
