@@ -1,9 +1,10 @@
 import { speak } from '@/utils/audio';
-import { SoundOutlined } from '@ant-design/icons';
-import { Button, Empty, Input, Pagination, Select, Table } from 'antd';
+import { DownOutlined, SoundOutlined, SwapOutlined } from '@ant-design/icons';
+import { Button, Dropdown, Empty, Input, Pagination, Select, Table } from 'antd';
 import { useMemo, useState } from 'react';
 import CardDetail from './CardDetail';
-import { PageSize } from './config.js';
+import { PageSize, ShuffleMenuItems } from './config.js';
+import { shuffleRows } from './shuffle.js';
 
 const formatUnit = unit => `UNIT ${String(unit).padStart(2, '0')}`;
 
@@ -11,6 +12,8 @@ export default function PhraseList({ phrases }) {
     const [keyword, setKeyword] = useState('');
     const [unit, setUnit] = useState('all');
     const [page, setPage] = useState(1);
+    const [shuffle, setShuffle] = useState(null);
+    const [shuffledAll, setShuffledAll] = useState(null);
 
     const unitOptions = useMemo(() => {
         const units = [...new Set(phrases.map(item => item.unit))].sort((item1, item2) => item1 - item2);
@@ -30,10 +33,20 @@ export default function PhraseList({ phrases }) {
         });
     }, [phrases, keyword, unit]);
 
+    // 乱序全部: 打乱筛选后的整个列表再分页, 翻页保持乱序; 改筛选条件后失效
+    const filterKey = `${unit}-${keyword}`;
+    const isAllShuffled = shuffledAll?.key === filterKey;
+    const base = isAllShuffled ? shuffledAll.list : filtered;
+
     const paged = useMemo(() => {
         const start = (page - 1) * PageSize;
-        return filtered.slice(start, start + PageSize);
-    }, [filtered, page]);
+        return base.slice(start, start + PageSize);
+    }, [base, page]);
+
+    // 乱序本页: 只打乱当前页, 换页或改筛选条件后失效
+    const shuffleKey = `${filterKey}-${page}`;
+    const isPageShuffled = shuffle?.key === shuffleKey;
+    const rows = isPageShuffled ? shuffle.rows : paged;
 
     const handleChangeKeyword = event => {
         setKeyword(event.target.value);
@@ -43,6 +56,24 @@ export default function PhraseList({ phrases }) {
     const handleChangeUnit = value => {
         setUnit(value);
         setPage(1);
+    };
+
+    const handleShufflePage = () => {
+        setShuffle({ key: shuffleKey, rows: shuffleRows(paged) });
+    };
+
+    const handleShuffleAll = () => {
+        setShuffledAll({ key: filterKey, list: shuffleRows(filtered) });
+        setShuffle(null);
+        setPage(1);
+    };
+
+    const handleShuffleMenu = ({ key }) => {
+        if (key === 'all') {
+            handleShuffleAll();
+            return;
+        }
+        handleShufflePage();
     };
 
     const columns = [
@@ -82,6 +113,11 @@ export default function PhraseList({ phrases }) {
                     onChange={handleChangeKeyword}
                 />
                 <Select className="w-36" options={unitOptions} value={unit} onChange={handleChangeUnit} />
+                <Dropdown menu={{ items: ShuffleMenuItems, onClick: handleShuffleMenu }} trigger={['click']}>
+                    <Button size="small" icon={<SwapOutlined />}>
+                        乱序 <DownOutlined />
+                    </Button>
+                </Dropdown>
                 <span className="text-xs text-[#333]">共 {filtered.length} 条</span>
             </div>
 
@@ -89,9 +125,9 @@ export default function PhraseList({ phrases }) {
                 <>
                     <Table
                         size="small"
-                        rowKey={(item, index) => `${item.unit}-${index}`}
+                        rowKey={item => item.term}
                         columns={columns}
-                        dataSource={paged}
+                        dataSource={rows}
                         pagination={false}
                         expandable={{
                             expandedRowRender: item => (

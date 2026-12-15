@@ -1,11 +1,12 @@
 import { speakSentence } from '@/utils/audio';
 import { SoundOutlined } from '@ant-design/icons';
 import { Tag } from 'antd';
+import QuestionCard from './QuestionCard';
 
 // 与电子书一致: 灰底白字小方块 (原书 span.juli { background: gray; color: white })
 const LabelText = ({ children }) => {
     return (
-        <span className="shrink-0 mt-[2px] inline-flex items-center justify-center w-[1.6em] h-[1.6em] rounded-[4px] bg-[#8c8c8c] text-white text-xs leading-none select-none">
+        <span className="shrink-0 inline-flex items-center justify-center w-[1.6em] h-[1.6em] rounded-[4px] bg-[#8c8c8c] text-white text-xs leading-none select-none">
             {children}
         </span>
     );
@@ -73,23 +74,7 @@ export default function CardDetail({ record }) {
                 <Section label="考">
                     <div className="flex flex-col gap-3">
                         {exam.questions.map((item, index) => {
-                            return (
-                                <div key={index} className="flex flex-col gap-1">
-                                    <div className="whitespace-pre-line">{item.question}</div>
-                                    {item.options?.length ? (
-                                        <div className="flex flex-col text-[#333]">
-                                            {item.options.map(option => {
-                                                return <span key={option}>{option}</span>;
-                                            })}
-                                        </div>
-                                    ) : null}
-                                    <div className="text-[#666]">
-                                        答案 {item.answer}
-                                        {item.source ? ` (${item.source})` : null}
-                                    </div>
-                                    {item.explanation ? <div className="text-[#666] whitespace-pre-line">{item.explanation}</div> : null}
-                                </div>
-                            );
+                            return <QuestionCard key={index} item={item} />;
                         })}
                     </div>
                 </Section>

@@ -1,15 +1,17 @@
+import { SwapOutlined } from '@ant-design/icons';
 import { Button, Empty, Progress, Segmented, Select } from 'antd';
 import { useMemo, useState } from 'react';
 import { ExerciseKindOptions } from './config.js';
+import OptionList from './OptionList';
+import { shuffleRows } from './shuffle.js';
 
 const formatUnit = unit => `UNIT ${String(unit).padStart(2, '0')}`;
-
-const optionValue = option => option.slice(0, 1);
 
 export default function ExerciseList({ phraseExercises, patternExercises }) {
     const [kind, setKind] = useState('phrase');
     const [unit, setUnit] = useState(1);
     const [answers, setAnswers] = useState({});
+    const [shuffled, setShuffled] = useState(null);
 
     const exercises = kind === 'phrase' ? phraseExercises : patternExercises;
 
@@ -20,6 +22,10 @@ export default function ExerciseList({ phraseExercises, patternExercises }) {
     const questions = useMemo(() => {
         return exercises.find(item => item.unit === unit)?.questions ?? [];
     }, [exercises, unit]);
+
+    // 每个单元题量不大, 不分页, 乱序直接作用于当前单元; 切换单元/类型后失效
+    const shuffleKey = `${kind}-${unit}`;
+    const rows = shuffled?.key === shuffleKey ? shuffled.rows : questions;
 
     const handleChangeKind = value => {
         setKind(value);
@@ -32,8 +38,20 @@ export default function ExerciseList({ phraseExercises, patternExercises }) {
         setAnswers({});
     };
 
+    const handleShuffle = () => {
+        setShuffled({ key: shuffleKey, rows: shuffleRows(questions) });
+    };
+
+    // 单选: 点新选项替换旧选择, 再点已选中的选项则取消选择
     const handlePickOption = (no, value) => {
-        setAnswers(prev => ({ ...prev, [no]: value }));
+        setAnswers(prev => {
+            if (prev[no] === value) {
+                const next = { ...prev };
+                delete next[no];
+                return next;
+            }
+            return { ...prev, [no]: value };
+        });
     };
 
     const handleReset = () => {
@@ -56,46 +74,25 @@ export default function ExerciseList({ phraseExercises, patternExercises }) {
                 <Button size="small" onClick={handleReset} disabled={!answered.length}>
                     重置
                 </Button>
+                <Button size="small" icon={<SwapOutlined />} onClick={handleShuffle} disabled={questions.length < 2}>
+                    乱序
+                </Button>
             </div>
 
-            {questions.length ? (
+            {rows.length ? (
                 <div className="flex flex-col gap-4">
-                    {questions.map(item => {
+                    {rows.map(item => {
                         const picked = answers[item.no];
+                        const handlePick = value => {
+                            handlePickOption(item.no, value);
+                        };
                         return (
                             <div key={item.no} className="border-b border-[#ededf3] pb-3 last:border-b-0">
                                 <div className="text-sm whitespace-pre-line">
                                     <span className="font-semibold text-[#1f1a33]">{item.no}. </span>
                                     {item.question}
                                 </div>
-                                <div className="flex flex-col gap-1.5 mt-2">
-                                    {item.options.map(option => {
-                                        const value = optionValue(option);
-                                        const isPicked = picked === value;
-                                        const isAnswer = item.answer === value;
-                                        let tone = 'border-[#ededf3] hover:border-[#6652d1]';
-                                        if (picked) {
-                                            if (isAnswer) {
-                                                tone = 'border-green-500 bg-green-50 text-green-700';
-                                            } else if (isPicked) {
-                                                tone = 'border-red-500 bg-red-50 text-red-700';
-                                            }
-                                        }
-                                        const handleClick = () => {
-                                            handlePickOption(item.no, value);
-                                        };
-                                        return (
-                                            <button
-                                                key={value}
-                                                type="button"
-                                                className={`text-left text-sm px-3 py-1.5 rounded-lg border cursor-pointer transition-colors ${tone}`}
-                                                onClick={handleClick}
-                                            >
-                                                {option}
-                                            </button>
-                                        );
-                                    })}
-                                </div>
+                                <OptionList options={item.options} picked={picked} answer={item.answer} onPick={handlePick} />
                                 {picked ? <div className="mt-1.5 text-xs text-[#666]">正确答案 {item.answer}</div> : null}
                             </div>
                         );
