@@ -105,9 +105,9 @@ export default function ExamList({ phrases, patterns }) {
                             };
                             return (
                                 <div key={item.id} className="border-b border-[#ededf3] pb-3 last:border-b-0">
-                                    <div className="text-sm whitespace-pre-line">
-                                        <span className="font-semibold text-[#1f1a33]">{base.indexOf(item) + 1}. </span>
-                                        {item.question}
+                                    <div className="flex gap-1 text-sm">
+                                        <span className="shrink-0 font-semibold text-[#1f1a33]">{base.indexOf(item) + 1}.</span>
+                                        <div className="min-w-0 flex-1 whitespace-pre-line">{item.question}</div>
                                     </div>
                                     {hasOptions ? (
                                         <OptionList options={item.options} picked={picked} answer={item.answer} onPick={handlePick} />
