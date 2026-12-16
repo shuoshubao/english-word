@@ -1,23 +1,8 @@
 import { speak, speakSentence } from '@/utils/audio';
 import { getWordProgress, setKnowledge, toggleStar } from '@/utils/state';
 import { useLearningState } from '@/utils/useStore';
-import {
-    CheckCircleFilled,
-    CloseCircleFilled,
-    DislikeFilled,
-    DislikeOutlined,
-    EditTwoTone,
-    EyeInvisibleOutlined,
-    EyeOutlined,
-    HeartFilled,
-    HeartOutlined,
-    LikeFilled,
-    LikeOutlined,
-    RightOutlined,
-    ShakeOutlined,
-    SoundOutlined
-} from '@ant-design/icons';
-import { Button, Input, Listy, message, Progress, Segmented, Space, Table, Tag, Tooltip } from 'antd';
+import { DislikeFilled, DislikeOutlined, HeartFilled, HeartOutlined, LikeFilled, LikeOutlined, RightOutlined, ShakeOutlined, SoundOutlined } from '@ant-design/icons';
+import { Button, Listy, message, Progress, Segmented, Space, Table, Tag, Tooltip } from 'antd';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 
@@ -176,7 +161,7 @@ const matchFilter = (words, filter) => {
 const FILTER_VALUES = FILTERS.map(item => item.value);
 
 // 桌面版单词列表: 顶部工具栏 + antd Table(例句可展开)
-export default function WordListView({ words, filterable = true, showMeaningToggle = false, meaningKey, quizEnabled = false }) {
+export default function WordListView({ words, filterable = true, showMeaningToggle = false, meaningKey }) {
     const state = useLearningState();
     const [searchParams, setSearchParams] = useSearchParams();
     const filter = FILTER_VALUES.includes(searchParams.get('filter')) ? searchParams.get('filter') : 'all';
@@ -186,9 +171,6 @@ export default function WordListView({ words, filterable = true, showMeaningTogg
     const [revealed, setRevealed] = useState(() => new Set());
     const [highlightId, setHighlightId] = useState(null);
     const [showAll, setShowAll] = useState(() => (meaningKey ? localStorage.getItem(meaningKey) === '1' : false));
-    const [quizMode, setQuizMode] = useState(() => quizEnabled && localStorage.getItem('EnglishWord:exam') === '1');
-    const [answers, setAnswers] = useState({}); // wordId -> { value, status: 'correct'|'wrong'|null }
-    const [revealedWords, setRevealedWords] = useState(() => new Set()); // 默写模式下被眼睛点开显示单词的行
     const focusIdRef = useRef(null);
     const blinkTimer = useRef(null);
 
@@ -197,40 +179,6 @@ export default function WordListView({ words, filterable = true, showMeaningTogg
         setPage(1);
         focusIdRef.current = null;
     }, [words]);
-
-    const toggleQuiz = () => {
-        setQuizMode(prev => {
-            localStorage.setItem('EnglishWord:exam', prev ? '0' : '1');
-            return !prev;
-        });
-        setAnswers({});
-        setRevealedWords(new Set());
-    };
-
-    const toggleRevealWord = id => {
-        setRevealedWords(prev => {
-            const next = new Set(prev);
-            if (next.has(id)) {
-                next.delete(id);
-            } else {
-                next.add(id);
-            }
-            return next;
-        });
-    };
-
-    const setAnswer = (id, value) => setAnswers(prev => ({ ...prev, [id]: { ...prev[id], value, status: null } }));
-    // 校验归一化: 忽略大小写、去掉问号、把智能撇号 ’(U+2019) 归一成直撇号 '(U+0027)
-    const normalizeWord = text =>
-        String(text || '')
-            .trim()
-            .toLowerCase()
-            .replace(/\u2019/g, "'")
-            .replace(/[?？]/g, '');
-    const checkAnswer = (id, word) => {
-        const correct = normalizeWord(answers[id]?.value) === normalizeWord(word);
-        setAnswers(prev => ({ ...prev, [id]: { ...prev[id], status: correct ? 'correct' : 'wrong' } }));
-    };
 
     // 筛选结果是进入筛选时的快照: 标记单词只改状态, 切换筛选或换词表时才按最新状态重算
     const filterIds = useMemo(() => matchFilter(words, filterable ? filter : 'all'), [words, filter, filterable]);
@@ -338,26 +286,6 @@ export default function WordListView({ words, filterable = true, showMeaningTogg
             dataIndex: 'word',
             width: 300,
             render: (word, record) => {
-                if (quizMode) {
-                    if (revealedWords.has(record.id)) {
-                        return (
-                            <div className="flex items-center gap-2">
-                                <span className="inline-flex flex-wrap items-baseline gap-x-2.5">
-                                    <span className="text-base font-semibold text-[#1f1a33]">{word}</span>
-                                    {renderPhonetic(record, accent => handleSpeakWord(record, accent))}
-                                </span>
-                                <Tooltip title="收起单词">
-                                    <Button type="text" icon={<EyeInvisibleOutlined />} onClick={() => toggleRevealWord(record.id)} />
-                                </Tooltip>
-                            </div>
-                        );
-                    }
-                    return (
-                        <Tooltip title="查看单词">
-                            <Button type="text" icon={<EyeOutlined />} onClick={() => toggleRevealWord(record.id)} />
-                        </Tooltip>
-                    );
-                }
                 return (
                     <span className="inline-flex flex-wrap items-baseline gap-x-2.5">
                         <span className="text-base font-semibold text-[#1f1a33]">{word}</span>
@@ -366,36 +294,6 @@ export default function WordListView({ words, filterable = true, showMeaningTogg
                 );
             }
         },
-        ...(quizMode
-            ? [
-                  {
-                      title: '默写',
-                      key: 'quiz',
-                      width: 240,
-                      render: (_, record) => {
-                          const a = answers[record.id];
-                          const status = a?.status;
-                          return (
-                              <div className="flex items-center gap-2">
-                                  <Input
-                                      placeholder="拼写英文单词"
-                                      style={{ width: 160 }}
-                                      value={a?.value || ''}
-                                      status={status === 'wrong' ? 'error' : undefined}
-                                      onChange={e => setAnswer(record.id, e.target.value)}
-                                      onPressEnter={() => checkAnswer(record.id, record.word)}
-                                      onBlur={() => checkAnswer(record.id, record.word)}
-                                  />
-                                  <span className="flex w-5 shrink-0 items-center justify-center">
-                                      {status === 'correct' ? <CheckCircleFilled style={{ color: '#52c41a' }} /> : null}
-                                      {status === 'wrong' ? <CloseCircleFilled style={{ color: '#ff4d4f' }} /> : null}
-                                  </span>
-                              </div>
-                          );
-                      }
-                  }
-              ]
-            : []),
         {
             title: '词性',
             key: 'pos',
@@ -417,7 +315,7 @@ export default function WordListView({ words, filterable = true, showMeaningTogg
             title: '中文释义',
             key: 'meaning',
             render: (_, record) => {
-                const show = quizMode || showAll || progressOf(record).status === 'known' || revealed.has(record.id);
+                const show = showAll || progressOf(record).status === 'known' || revealed.has(record.id);
                 if (!show) {
                     return (
                         <Button type="primary" onClick={() => reveal(record.id)}>
@@ -502,11 +400,6 @@ export default function WordListView({ words, filterable = true, showMeaningTogg
                     />
                 ) : null}
                 <div className="ml-auto flex items-center gap-2">
-                    {quizEnabled ? (
-                        <Tooltip title={quizMode ? '退出默写' : '默写单词'}>
-                            <Button icon={<EditTwoTone />} type={quizMode ? 'primary' : 'default'} onClick={toggleQuiz} />
-                        </Tooltip>
-                    ) : null}
                     {showMeaningToggle ? (
                         <Button type={showAll ? 'primary' : 'default'} onClick={toggleMeaning}>
                             {showAll ? '隐藏释义' : '显示释义'}
@@ -526,14 +419,10 @@ export default function WordListView({ words, filterable = true, showMeaningTogg
                 columns={columns}
                 dataSource={list}
                 size="middle"
-                expandable={
-                    quizMode
-                        ? undefined
-                        : {
-                              rowExpandable: hasDetail,
-                              expandedRowRender: renderDetail
-                          }
-                }
+                expandable={{
+                    rowExpandable: hasDetail,
+                    expandedRowRender: renderDetail
+                }}
                 pagination={{
                     current: page,
                     pageSize,
