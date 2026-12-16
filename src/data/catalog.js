@@ -2,7 +2,7 @@
 import { fetchDictData } from '@/utils/request';
 
 // 阶段展示顺序与 meta.json 一致
-export const stages = ['小学', '初中', '高中', '四级', '六级'];
+export const stages = ['小学', '初中', '高中', '四级', '六级', 'PTE'];
 
 // meta.json 是「阶段 -> 书」两层结构, 展平成书列表
 // id = 阶段id/书path, 例如 primary/3-1、cet4/1

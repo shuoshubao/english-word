@@ -7,7 +7,7 @@ import { useEffect, useRef, useState } from 'react';
 const { Text } = Typography;
 
 const PAGE_SIZE = 20;
-const STAGES = ['小学', '初中', '高中', '四级', '六级'];
+const STAGES = ['小学', '初中', '高中', '四级', '六级', 'PTE'];
 const MASTER_KEY = 'EnglishWord:irregular-mastered';
 
 const readMastered = () => {

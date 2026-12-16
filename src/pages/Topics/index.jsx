@@ -8,7 +8,8 @@ const ENTRIES = [
     { title: '不规则动词', sub: '原形/过去式/过去分词时态表', to: '/topics/irregulars', background: 'linear-gradient(135deg, #2f80ed, #6aa9f0)' },
     { title: '词缀', sub: '按前缀/后缀批量记忆', to: '/topics/roots', background: 'linear-gradient(135deg, #4caf8a, #7fd4b5)' },
     { title: '固定搭配', sub: 'be good at / look forward to 等短语', to: '/topics/collocations', background: 'linear-gradient(135deg, #f0a04b, #f5c089)' },
-    { title: '高中英语短语与句型', sub: '1169 条短语 / 58 个句型 / 346 道练习', to: '/topics/phrases-sentence', background: 'linear-gradient(135deg, #e85d75, #f59aa8)' }
+    { title: '高中英语短语与句型', sub: '1169 条短语 / 58 个句型 / 346 道练习', to: '/topics/phrases-sentence', background: 'linear-gradient(135deg, #e85d75, #f59aa8)' },
+    { title: '速记2000单词', sub: '初阶+高阶 · 359 组 / 3012 词', to: '/topics/camin', background: 'linear-gradient(135deg, #d4762b, #edab6b)' }
 ];
 
 export default function Topics() {

@@ -13,6 +13,9 @@ const fetchJson = url => {
 };
 
 const getUnpkgUrl = (version, path) => {
+    if (process.env.NODE_ENV === 'development') {
+        return `http://localhost:3000/${path}`;
+    }
     return `https://unpkg.com/${Name}@${version}/${path}`;
 };
 
