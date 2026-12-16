@@ -1,5 +1,5 @@
 // 百度网盘同步: 本地走 Vite 代理, 线上走 Vercel 转发
-// 应用根目录 /apps/EnglishWord, 备份存其下 progress/, 文件名: <毫秒时间戳>.json
+// 应用根目录 /apps/EnglishWord, 进度存其下 progress/, 默写记录存 memory/, 文件名: <毫秒时间戳>.json
 import { createBackup } from './backup-file';
 
 const VERCEL_PROXY = 'https://truethy.vercel.app';
@@ -16,7 +16,8 @@ const PAN_TOKEN_URL = `${VERCEL_PROXY}/pan-token`;
 // dlink 会 302 到 CDN 域名(无 CORS 头), 交给服务端代理跟随重定向后再返回
 const DL = isLocal ? '/baidu-dl' : `${VERCEL_PROXY}/dl`;
 const APP_DIR = '/apps/EnglishWord';
-const DIR = `${APP_DIR}/progress`;
+// 备份按用途分目录: progress 学习进度, memory 默写记录
+const dirOf = kind => `${APP_DIR}/${kind === 'memory' ? 'memory' : 'progress'}`;
 // 百度官方不允许本地地址做授权回调, 本地只能用 oob 手动复制授权码; 线上用标准回调
 const OOB_REDIRECT = 'oob';
 const STATE_KEY = 'BaiduPanOAuthState';
@@ -263,14 +264,14 @@ export const checkAuthStatus = () => {
 };
 
 // ---- files ----
-export const listBackups = async () => {
+export const listBackups = async (kind = 'progress') => {
     const token = await validToken();
     const items = [];
     let start = 0;
     while (true) {
         const params = new URLSearchParams({
             method: 'list',
-            dir: DIR,
+            dir: dirOf(kind),
             order: 'name',
             limit: '1000',
             start: String(start),
@@ -378,12 +379,13 @@ const ensureDir = async (token, dir) => {
     await postCreate(`${NETDISK}/file`, { method: 'create', access_token: token, path: dir, isdir: 1, rtype: 0 });
 };
 
-export const uploadBackup = async content => {
+export const uploadBackup = async (content, kind = 'progress') => {
     const token = await validToken();
     const { name, bytes } = createBackup(content);
     const hash = md5(bytes);
-    await ensureDir(token, DIR);
-    const path = `${DIR}/${name}`;
+    const dir = dirOf(kind);
+    await ensureDir(token, dir);
+    const path = `${dir}/${name}`;
     const pre = await postQuery(`${NETDISK}/file`, {
         method: 'precreate',
         access_token: token,

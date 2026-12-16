@@ -5,6 +5,7 @@ import CollectionDetail from '@/pages/CollectionDetail';
 import Collocations from '@/pages/Collocations';
 import Irregulars from '@/pages/Irregulars';
 import Library from '@/pages/Library';
+import Memory from '@/pages/Memory';
 import PhrasesSentence from '@/pages/PhrasesSentence';
 import Profile from '@/pages/Profile';
 import Roots from '@/pages/Roots';
@@ -50,6 +51,8 @@ const titleOf = (pathname, vocabularyCatalog) => {
             return '收藏';
         case 'profile':
             return '我的';
+        case 'memory':
+            return '默写';
         case 'book': {
             const book = vocabularyCatalog.find(b => b.id === parts.slice(1).join('/'));
             return book ? book.title : '词书';
@@ -150,6 +153,7 @@ export default function App() {
                 <Route path="/topics/camin" element={<Camin />} />
                 <Route path="/topics/irregulars" element={<Irregulars />} />
                 <Route path="/profile" element={<Profile />} />
+                <Route path="/memory" element={<Memory />} />
                 <Route path="/book/:stage/:name" element={<Book mode="book" />} />
                 <Route path="/unknown/:stageId/:path" element={<CollectionDetail />} />
                 <Route path="/star/:stageId/:path" element={<CollectionDetail />} />

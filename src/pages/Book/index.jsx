@@ -1,6 +1,6 @@
-import { Empty, Spin } from 'antd';
+import { Button, Empty, Spin } from 'antd';
 import { useEffect, useState } from 'react';
-import { useParams } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
 import WordListView from '@/components/WordListView';
 import { loadCollocationLevel } from '@/utils/collocations';
 import { whenReady } from '@/utils/state';
@@ -9,10 +9,12 @@ import { loadRootCategory } from '@/utils/word-roots';
 import { loadSpecialCategory } from '@/utils/special';
 import { useVocabularyCatalog } from '@/utils/useVocabularyCatalog';
 import { ensureBookWords } from '@/utils/words';
+import { EditOutlined } from '@ant-design/icons';
 
 // 词书详情 / 主题 / 特殊单词 / 词缀 / 固定搭配 共用: 根据 mode 加载词表, 交给 WordListView 渲染
 export default function Book({ mode = 'book' }) {
     const params = useParams();
+    const navigate = useNavigate();
     const [words, setWords] = useState(null);
     const [notFound, setNotFound] = useState(false);
     const vocabularyCatalog = useVocabularyCatalog();
@@ -81,11 +83,20 @@ export default function Book({ mode = 'book' }) {
 
     const special = mode !== 'book';
     return (
-        <WordListView
-            words={words}
-            filterable={!special}
-            showMeaningToggle={special}
-            meaningKey={special ? `EnglishWord:show-meaning:${mode}:${key}` : undefined}
-        />
+        <>
+            {special ? null : (
+                <div className="mb-3 flex justify-end">
+                    <Button icon={<EditOutlined />} onClick={() => navigate(`/memory?book=${encodeURIComponent(bookId)}`)}>
+                        默写
+                    </Button>
+                </div>
+            )}
+            <WordListView
+                words={words}
+                filterable={!special}
+                showMeaningToggle={special}
+                meaningKey={special ? `EnglishWord:show-meaning:${mode}:${key}` : undefined}
+            />
+        </>
     );
 }
