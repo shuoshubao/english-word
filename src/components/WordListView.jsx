@@ -1,5 +1,5 @@
 import { speak, speakSentence } from '@/utils/audio';
-import { getWordProgress, setKnowledge, toggleStar } from '@/utils/state';
+import { filterWordsByProgress, getWordProgress, setKnowledge, toggleStar } from '@/utils/state';
 import { useLearningState } from '@/utils/useStore';
 import { DislikeFilled, DislikeOutlined, HeartFilled, HeartOutlined, LikeFilled, LikeOutlined, RightOutlined, ShakeOutlined, SoundOutlined } from '@ant-design/icons';
 import { Button, Listy, message, Progress, Segmented, Space, Table, Tag, Tooltip } from 'antd';
@@ -144,18 +144,11 @@ const renderDetail = record => {
 // 单词当前进度(最近一天): { status?, star?, date }
 const progressOf = record => getWordProgress(record.bookId, record.word) ?? {};
 
-const FILTER_PREDICATES = {
-    unread: item => !progressOf(item).status,
-    unknown: item => progressOf(item).status === 'unknown',
-    known: item => progressOf(item).status === 'known',
-    star: item => Boolean(progressOf(item).star)
-};
-
 const matchFilter = (words, filter) => {
     if (!filter || filter === 'all') {
         return null;
     }
-    return new Set(words.filter(FILTER_PREDICATES[filter]).map(item => item.id));
+    return new Set(filterWordsByProgress(words, filter).map(item => item.id));
 };
 
 const FILTER_VALUES = FILTERS.map(item => item.value);

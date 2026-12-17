@@ -36,7 +36,7 @@ const renderPlayButton = record => {
     );
 };
 
-export default function CardSession({ queue, mode, onFinish }) {
+export default function CardSession({ queue, mode, onBack, onFinish }) {
     const [index, setIndex] = useState(0);
     const [answer, setAnswer] = useState('');
     const [result, setResult] = useState(null);
@@ -100,6 +100,9 @@ export default function CardSession({ queue, mode, onFinish }) {
                     {index + 1} / {queue.length}
                 </span>
                 <Progress className="flex-1" percent={percent} showInfo={false} strokeColor="#6652d1" />
+                <Button type="link" size="small" disabled={judging} onClick={onBack}>
+                    返回设置
+                </Button>
             </div>
 
             <div className="rounded-lg border border-[#ededf3] p-6">

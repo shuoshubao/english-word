@@ -1,19 +1,12 @@
+import { stages } from '@/data/catalog';
 import { priorityOf } from '@/utils/memory';
 import { useVocabularyCatalog } from '@/utils/useVocabularyCatalog';
-import { Button, Card, Empty, Segmented, Spin, Statistic, Tag } from 'antd';
-import { useEffect, useMemo, useState } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { Button, Card, Empty, Segmented, Select, Spin, Statistic, Tag } from 'antd';
+import { useEffect, useState } from 'react';
 import CardSession from './CardSession';
-import { CountOptions, ModeOptions, ScopeOptions } from './config';
+import { MemoryRecordCard } from './MemoryRecordCard';
+import { CountOptions, ModeHints, ModeLabels, ModeOptions, ScopeOptions } from './config';
 import { loadScopeWords } from './words';
-
-const ModeLabels = { en2cn: '英译中', cn2en: '中译英' };
-
-const ModeHints = {
-    en2cn: '看英文单词写中文释义, 释义由大模型判分',
-    cn2en: '看中文释义和发音默写英文单词, 严格比对拼写',
-    mix: '两种模式交替出现'
-};
 
 const formatDuration = ms => {
     const seconds = Math.round(ms / 1000);
@@ -21,35 +14,46 @@ const formatDuration = ms => {
 };
 
 export default function Memory() {
-    const [searchParams] = useSearchParams();
-    const bookId = searchParams.get('book');
     const vocabularyCatalog = useVocabularyCatalog();
-    const [scope, setScope] = useState(bookId ? 'book' : 'unknown');
+    const [stage, setStage] = useState('');
+    const [bookId, setBookId] = useState(null);
+    const [scope, setScope] = useState('');
+    const [wordsByScope, setWordsByScope] = useState(null);
     const [mode, setMode] = useState('en2cn');
     const [count, setCount] = useState(20);
-    const [words, setWords] = useState(null);
     const [session, setSession] = useState(null);
     const [sessionKey, setSessionKey] = useState(0);
     const [summary, setSummary] = useState(null);
 
-    const effectiveScope = scope === 'book' && !bookId ? 'unknown' : scope;
-    const scopeOptions = useMemo(() => ScopeOptions.filter(item => item.value !== 'book' || bookId), [bookId]);
-    const book = vocabularyCatalog.find(item => item.id === bookId);
+    const words = wordsByScope?.[scope];
+
+    const handleChangeBook = value => {
+        setBookId(value);
+        setScope('');
+        setWordsByScope(null);
+    };
+
+    const handleChangeStage = value => {
+        setStage(value);
+        handleChangeBook(null);
+    };
 
     useEffect(() => {
+        if (!bookId) {
+            return;
+        }
         let alive = true;
-        setWords(null);
         const load = async () => {
-            const list = await loadScopeWords(effectiveScope, bookId);
+            const groups = await loadScopeWords(bookId);
             if (alive) {
-                setWords(list);
+                setWordsByScope(groups);
             }
         };
         load();
         return () => {
             alive = false;
         };
-    }, [effectiveScope, bookId]);
+    }, [bookId]);
 
     const startSession = (queue, sessionMode) => {
         setSummary(null);
@@ -58,6 +62,9 @@ export default function Memory() {
     };
 
     const handleStart = () => {
+        if (!words?.length) {
+            return;
+        }
         const sorted = [...words].sort((first, second) => priorityOf(second.word, mode) - priorityOf(first.word, mode));
         startSession(sorted.slice(0, count), mode);
     };
@@ -102,62 +109,107 @@ export default function Memory() {
                     </div>
 
                     <div className="mt-5 flex flex-wrap gap-2">
-                        {wrong.length ? (
+                        {wrong.length > 0 && (
                             <Button type="primary" onClick={handleRetryWrong}>
                                 错词再练一遍
                             </Button>
-                        ) : null}
+                        )}
                         <Button onClick={handleBackToConfig}>返回</Button>
                     </div>
                 </Card>
             );
         }
-        return <CardSession key={sessionKey} queue={session.queue} mode={session.mode} onFinish={setSummary} />;
+        return <CardSession key={sessionKey} queue={session.queue} mode={session.mode} onBack={handleBackToConfig} onFinish={setSummary} />;
     }
 
-    return (
-        <Card title="默写">
-            {words === null ? (
-                <div className="py-20 flex justify-center">
-                    <Spin />
+    const bookOptions = vocabularyCatalog
+        .filter(item => item.stage === stage)
+        .map(item => {
+            return { value: item.id, label: item.title };
+        });
+    const scopeOptions = ScopeOptions.map(({ label, value }) => {
+        return { value, label: wordsByScope ? `${label} (${wordsByScope[value].length})` : label };
+    });
+
+    const settings = (
+        <Card title="默写" classNames={{ body: 'max-sm:px-3!' }}>
+            <div className="flex flex-col gap-5">
+                <div>
+                    <div className="mb-2">阶段</div>
+                    <Segmented
+                        block
+                        aria-label="阶段"
+                        classNames={{ label: 'px-1!' }}
+                        options={stages}
+                        value={stage}
+                        onChange={handleChangeStage}
+                    />
                 </div>
-            ) : (
-                <div className="flex flex-col gap-5">
-                    <div>
-                        <div className="mb-2 text-sm text-[#333]">范围</div>
-                        <Segmented value={effectiveScope} options={scopeOptions} onChange={setScope} />
-                        {effectiveScope === 'book' && book ? (
-                            <div className="mt-2 text-sm text-[#666]">
-                                {book.stage} · {book.title}
-                            </div>
-                        ) : null}
-                    </div>
 
-                    <div>
-                        <div className="mb-2 text-sm text-[#333]">模式</div>
-                        <Segmented value={mode} options={ModeOptions} onChange={setMode} />
-                        <div className="mt-2 text-sm text-[#666]">{ModeHints[mode]}</div>
-                    </div>
+                <div>
+                    <label className="mb-2 block" htmlFor="memory-book">
+                        书籍
+                    </label>
+                    <Select
+                        id="memory-book"
+                        showSearch={{ optionFilterProp: 'label' }}
+                        className="w-full"
+                        placeholder={stage ? '请选择书籍' : '请先选择阶段'}
+                        disabled={!stage}
+                        loading={!vocabularyCatalog.length}
+                        value={bookId}
+                        options={bookOptions}
+                        onChange={handleChangeBook}
+                    />
+                </div>
 
-                    <div>
-                        <div className="mb-2 text-sm text-[#333]">数量</div>
-                        <Segmented value={count} options={CountOptions} onChange={setCount} />
+                <div>
+                    <div className="mb-2 flex items-center gap-2">
+                        范围
+                        {bookId && !wordsByScope && <Spin size="small" />}
                     </div>
+                    <Segmented
+                        block
+                        aria-label="范围"
+                        className="max-sm:text-xs!"
+                        classNames={{ item: 'max-sm:flex-auto!', label: 'max-sm:px-0.5!' }}
+                        disabled={!wordsByScope}
+                        value={scope}
+                        options={scopeOptions}
+                        onChange={setScope}
+                    />
+                </div>
 
-                    {words.length ? (
+                {words?.length === 0 && <Empty image={Empty.PRESENTED_IMAGE_SIMPLE} description="这个范围里没有单词, 请选择其他范围或书籍" />}
+                {words?.length > 0 && (
+                    <>
+                        <div>
+                            <div className="mb-2">模式</div>
+                            <Segmented block aria-label="模式" value={mode} options={ModeOptions} onChange={setMode} />
+                            <div className="mt-2 text-sm text-[#666]">{ModeHints[mode]}</div>
+                        </div>
+
+                        <div>
+                            <div className="mb-2">数量</div>
+                            <Segmented block aria-label="数量" value={count} options={CountOptions} onChange={setCount} />
+                        </div>
+
                         <div className="flex flex-wrap items-center gap-3">
                             <Button type="primary" size="large" onClick={handleStart}>
                                 开始默写
                             </Button>
-                            <span className="text-sm text-[#666]">
-                                可用 {words.length} 词, 按错误率和久未默写排序取前 {Math.min(count, words.length)} 个
-                            </span>
+                            <span className="text-sm text-[#666]">本次 {Math.min(count, words.length)} 词, 优先练习易错和久未默写的词</span>
                         </div>
-                    ) : (
-                        <Empty description="这个范围里还没有单词" />
-                    )}
-                </div>
-            )}
+                    </>
+                )}
+            </div>
         </Card>
+    );
+
+    return (
+        <div className="mx-auto flex w-full max-w-xl flex-col gap-3">
+            {settings}
+            <MemoryRecordCard />
+        </div>
     );
 }

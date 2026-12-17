@@ -20,6 +20,7 @@ const getBackup = fsId => {
 // 云端备份选择弹窗: 列出指定目录下的备份并读取摘要, 选中后把原始内容交给 onRestore
 export default function CloudRestoreModal({ open, kind, summarize, onCancel, onRestore }) {
     const [loading, setLoading] = useState(false);
+    const [loadError, setLoadError] = useState(null);
     const [restoring, setRestoring] = useState(false);
     const [loaded, setLoaded] = useState(0);
     const [total, setTotal] = useState(0);
@@ -32,6 +33,7 @@ export default function CloudRestoreModal({ open, kind, summarize, onCancel, onR
         }
         let alive = true;
         setLoading(true);
+        setLoadError(null);
         setLoaded(0);
         setTotal(0);
         setFiles([]);
@@ -54,7 +56,12 @@ export default function CloudRestoreModal({ open, kind, summarize, onCancel, onR
                 setLoading(false);
             }
         };
-        load();
+        load().catch(error => {
+            if (alive) {
+                setLoadError(error.message === 'AUTH_REQUIRED' ? '请先在"我的"完成百度网盘授权' : `读取备份失败: ${error.message}`);
+                setLoading(false);
+            }
+        });
         return () => {
             alive = false;
         };
@@ -78,7 +85,7 @@ export default function CloudRestoreModal({ open, kind, summarize, onCancel, onR
             okButtonProps={{ disabled: loading || !files.length, loading: restoring }}
             destroyOnHidden
         >
-            {loading ? (
+            {loading && (
                 <div className="flex flex-col gap-4 py-1">
                     <div className="flex items-center justify-between">
                         <Text type="secondary" className="text-xs">
@@ -91,7 +98,9 @@ export default function CloudRestoreModal({ open, kind, summarize, onCancel, onR
                     <Progress percent={total ? Math.round((loaded / total) * 100) : 0} status="active" showInfo={false} size="small" />
                     <Skeleton active title={false} paragraph={{ rows: 2 }} />
                 </div>
-            ) : (
+            )}
+            {!loading && !files.length && <Text type="secondary">{loadError ?? '云端还没有备份文件'}</Text>}
+            {!loading && files.length > 0 && (
                 <Select
                     className="w-full"
                     popupMatchSelectWidth={false}

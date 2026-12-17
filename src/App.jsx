@@ -17,7 +17,7 @@ import { isMobile } from '@/utils/device';
 import topicList from '@/data/topic/index.json';
 import specialList from '@/data/special/index.json';
 import { useVocabularyCatalog } from '@/utils/useVocabularyCatalog';
-import { AppstoreOutlined, BookOutlined, FileTextOutlined, HeartOutlined, LeftOutlined, UserOutlined } from '@ant-design/icons';
+import { AppstoreOutlined, BookOutlined, EditOutlined, FileTextOutlined, HeartOutlined, LeftOutlined, UserOutlined } from '@ant-design/icons';
 import { App as AntApp, Button, Divider, Layout, Segmented, Space, Tooltip, Typography } from 'antd';
 import { useEffect } from 'react';
 import { Route, Routes, useLocation, useNavigate } from 'react-router-dom';
@@ -29,6 +29,7 @@ const NAV = [
     { key: '/', label: '词库', icon: <BookOutlined /> },
     { key: '/unknowns', label: '生词', icon: <FileTextOutlined /> },
     { key: '/stars', label: '收藏', icon: <HeartOutlined /> },
+    { key: '/memory', label: '默写', icon: <EditOutlined /> },
     { key: '/topics', label: '专题', icon: <AppstoreOutlined /> },
     { key: '/profile', label: '我的', icon: <UserOutlined /> }
 ];
@@ -140,6 +141,7 @@ export default function App() {
                 <Route path="/" element={<Library />} />
                 <Route path="/unknowns" element={<Collection collection="unknown" emptyText='在词库里把单词标记为"不认识", 就会集中出现在这里复习' />} />
                 <Route path="/stars" element={<Collection collection="star" emptyText='点单词的"收藏", 随时回来复习你的词汇本' />} />
+                <Route path="/memory" element={<Memory />} />
                 <Route path="/topics" element={<Topics />} />
                 <Route path="/topics/topic" element={<Topic />} />
                 <Route path="/topics/topic/:slug" element={<Book mode="topic" />} />
@@ -153,7 +155,6 @@ export default function App() {
                 <Route path="/topics/camin" element={<Camin />} />
                 <Route path="/topics/irregulars" element={<Irregulars />} />
                 <Route path="/profile" element={<Profile />} />
-                <Route path="/memory" element={<Memory />} />
                 <Route path="/book/:stage/:name" element={<Book mode="book" />} />
                 <Route path="/unknown/:stageId/:path" element={<CollectionDetail />} />
                 <Route path="/star/:stageId/:path" element={<CollectionDetail />} />
@@ -167,9 +168,16 @@ export default function App() {
                 className={`sticky top-0 z-50 h-auto! flex items-center border-b border-[#ededf3] shadow-[0_1px_8px_rgba(102,82,209,0.04)] ${isMobile ? 'px-1! py-2!' : 'px-6! py-2!'}`}
                 style={{ background: '#fff' }}
             >
-                <Segmented block={isMobile} options={NAV_OPTIONS} value={selectedKey} onChange={navigate} />
+                <Segmented
+                    block
+                    className="w-full sm:w-fit"
+                    classNames={{ icon: 'max-sm:hidden!', label: 'max-sm:px-1!' }}
+                    options={NAV_OPTIONS}
+                    value={selectedKey}
+                    onChange={navigate}
+                />
             </Header>
-            <Content className={`w-full mx-auto ${isMobile ? 'p-1' : 'p-6'}`} style={{ background: '#fff' }}>
+            <Content className={`w-full mx-auto p-1 ${isMobile ? '' : 'sm:p-6'}`} style={{ background: '#fff' }}>
                 {content}
             </Content>
         </Layout>

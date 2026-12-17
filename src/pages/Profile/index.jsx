@@ -1,22 +1,19 @@
-import { createBackup } from '@/utils/backup-file';
+import CloudRestoreModal from '@/components/CloudRestoreModal';
 import BaiduTtsCard from '@/pages/Profile/BaiduTtsCard';
-import CloudRestoreModal from '@/pages/Profile/CloudRestoreModal';
 import DebugZone from '@/pages/Profile/DebugZone';
 import DoubaoTtsCard from '@/pages/Profile/DoubaoTtsCard';
 import TtsSamplePanel from '@/pages/Profile/TtsSamplePanel';
-import { checkAuthStatus, exchangeCode, isLocal, startOobAuth, startRedirectAuth, uploadBackup } from '@/utils/baidu-pan';
-import { buildMemoryBackup, mergeMemory, parseMemoryBackup, summarizeMemory } from '@/utils/memory';
+import { checkAuthStatus, exchangeCode, isLocal, startOobAuth, startRedirectAuth } from '@/utils/baidu-pan';
 import { getSentenceTtsSource, setSentenceTtsSource } from '@/utils/sentence-tts';
 import { VOICE_SOURCES, getVoiceSource, setVoiceSource } from '@/utils/settings';
 import { merge, reset, summarizeProgress } from '@/utils/state';
 import { buildBackupContent, parseBackup } from '@/utils/storage';
+import { useBackup } from '@/utils/useBackup';
 import { useLearningState } from '@/utils/useStore';
-import { useMemoryState } from '@/utils/useMemoryStore';
 import { CloudDownloadOutlined, CloudUploadOutlined, DeleteOutlined, ExportOutlined, ImportOutlined } from '@ant-design/icons';
 import { App, Avatar, Button, Calendar, Card, Divider, Input, Modal, Segmented, Select, Space, Statistic, Typography } from 'antd';
 import dayjs from 'dayjs';
 import { useEffect, useMemo, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
 
 const { Text } = Typography;
 
@@ -27,46 +24,6 @@ const formatDate = date => `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${
 const backupSummary = backup => {
     const summary = summarizeProgress(backup?.books);
     return `生词 ${summary.unknown} · 收藏 ${summary.star} · 认识 ${summary.known}`;
-};
-
-const memoryBackupSummary = backup => {
-    const summary = summarizeMemory(backup.words);
-    const percent = summary.total ? Math.round((summary.ok / summary.total) * 100) : 0;
-    return `单词 ${summary.words} · 默写 ${summary.total} 次 · 正确率 ${percent}%`;
-};
-
-// 读取用户选择的 JSON 文件; showOpenFilePicker 仅部分浏览器/安全上下文可用, 用 input 兜底
-const readJsonFile = () => {
-    if (typeof window.showOpenFilePicker === 'function') {
-        return window
-            .showOpenFilePicker({ types: [{ description: 'JSON', accept: { 'application/json': ['.json'] } }] })
-            .then(([handle]) => handle.getFile())
-            .then(file => file.text())
-            .then(text => JSON.parse(text));
-    }
-    return new Promise((resolve, reject) => {
-        const input = document.createElement('input');
-        input.type = 'file';
-        input.accept = 'application/json,.json';
-        input.onchange = () => {
-            const file = input.files?.[0];
-            if (!file) {
-                reject(new Error('cancel'));
-                return;
-            }
-            const reader = new FileReader();
-            reader.onload = () => {
-                try {
-                    resolve(JSON.parse(String(reader.result)));
-                } catch (error) {
-                    reject(error);
-                }
-            };
-            reader.onerror = () => reject(reader.error);
-            reader.readAsText(file);
-        };
-        input.click();
-    });
 };
 
 const buildActivity = state => {
@@ -84,19 +41,23 @@ const buildActivity = state => {
 
 export default function Profile() {
     const state = useLearningState();
-    const memory = useMemoryState();
-    const navigate = useNavigate();
+    const backup = useBackup({
+        kind: 'progress',
+        label: '学习进度',
+        build: () => buildBackupContent(state),
+        summarize: backupSummary,
+        restore(payload) {
+            merge(parseBackup(payload));
+        }
+    });
     const { message, modal } = App.useApp();
     const [monthDate, setMonthDate] = useState(() => new Date(new Date().getFullYear(), new Date().getMonth(), 1));
     const [mode, setMode] = useState('month');
     const [voice, setVoice] = useState(getVoiceSource);
-    const [baiduBusy, setBaiduBusy] = useState('');
     const [authModalOpen, setAuthModalOpen] = useState(false);
     const [authCode, setAuthCode] = useState('');
     const [authLoading, setAuthLoading] = useState(false);
     const [auth, setAuth] = useState({ status: '', name: '', avatar: '' });
-    const [restoreOpen, setRestoreOpen] = useState(false);
-    const [memoryRestoreOpen, setMemoryRestoreOpen] = useState(false);
     const [ttsSource, setTtsSource] = useState(getSentenceTtsSource);
     const [ttsVersion, setTtsVersion] = useState(0);
 
@@ -110,34 +71,7 @@ export default function Profile() {
 
     const activity = useMemo(() => buildActivity(state), [state]);
     const summary = useMemo(() => summarizeProgress(state.books), [state]);
-    const memorySummary = useMemo(() => summarizeMemory(memory.words), [memory]);
-    const memoryPercent = memorySummary.total ? Math.round((memorySummary.ok / memorySummary.total) * 100) : 0;
     const todayCount = activity[formatDate(new Date())] || 0;
-
-    const exportProgress = () => {
-        const { name, bytes } = createBackup(buildBackupContent(state));
-        const url = URL.createObjectURL(new Blob([bytes], { type: 'application/json' }));
-        const link = document.createElement('a');
-        link.href = url;
-        link.download = name;
-        link.click();
-        URL.revokeObjectURL(url);
-        message.success('已导出');
-    };
-
-    const importProgress = async () => {
-        try {
-            const value = await readJsonFile();
-            merge(parseBackup(value));
-            message.success('学习进度已合并');
-        } catch (error) {
-            // 用户主动取消选择不算错误
-            if (error?.name === 'AbortError' || error?.message === 'cancel') {
-                return;
-            }
-            message.error('请导入学习进度文件');
-        }
-    };
 
     const confirmReset = () => {
         modal.confirm({
@@ -187,70 +121,6 @@ export default function Profile() {
         }
     };
 
-    const runBaidu = async (action, key) => {
-        setBaiduBusy(key);
-        try {
-            await action();
-        } catch (error) {
-            if (error.message === 'AUTH_REQUIRED') {
-                message.warning('请先完成百度网盘授权');
-            } else {
-                message.error(`${key === 'sync' ? '同步' : '备份'}失败: ${error.message}`);
-            }
-        } finally {
-            setBaiduBusy('');
-        }
-    };
-
-    const backupToCloud = () =>
-        runBaidu(async () => {
-            const name = await uploadBackup(buildBackupContent(state));
-            message.success(`已备份为 ${name}`);
-        }, 'progress-backup');
-
-    const backupMemoryToCloud = () =>
-        runBaidu(async () => {
-            const name = await uploadBackup(buildMemoryBackup(), 'memory');
-            message.success(`已备份为 ${name}`);
-        }, 'memory-backup');
-
-    const exportMemory = () => {
-        const { name, bytes } = createBackup(buildMemoryBackup());
-        const url = URL.createObjectURL(new Blob([bytes], { type: 'application/json' }));
-        const link = document.createElement('a');
-        link.href = url;
-        link.download = name;
-        link.click();
-        URL.revokeObjectURL(url);
-        message.success('已导出');
-    };
-
-    const importMemory = async () => {
-        try {
-            const value = await readJsonFile();
-            mergeMemory(parseMemoryBackup(value));
-            message.success('默写记录已合并');
-        } catch (error) {
-            // 用户主动取消选择不算错误
-            if (error?.name === 'AbortError' || error?.message === 'cancel') {
-                return;
-            }
-            message.error('请导入默写记录文件');
-        }
-    };
-
-    const restoreProgress = async (payload, chosen) => {
-        merge(parseBackup(payload));
-        setRestoreOpen(false);
-        message.success(`已恢复 ${chosen.name}`);
-    };
-
-    const restoreMemory = async (payload, chosen) => {
-        mergeMemory(parseMemoryBackup(payload));
-        setMemoryRestoreOpen(false);
-        message.success(`已恢复 ${chosen.name}`);
-    };
-
     return (
         <div className="flex flex-col gap-3">
             <Card
@@ -280,10 +150,10 @@ export default function Profile() {
                         </div>
                         <Divider className="!my-0" />
                         <div className="grid grid-cols-3 gap-3">
-                            <Button icon={<ExportOutlined />} onClick={exportProgress}>
+                            <Button icon={<ExportOutlined />} onClick={backup.handleExport}>
                                 导出进度
                             </Button>
-                            <Button icon={<ImportOutlined />} onClick={importProgress}>
+                            <Button icon={<ImportOutlined />} onClick={backup.handleImport}>
                                 导入进度
                             </Button>
                             <Button danger icon={<DeleteOutlined />} onClick={confirmReset}>
@@ -334,40 +204,6 @@ export default function Profile() {
             </Card>
 
             <Card
-                title="默写记录"
-                extra={
-                    <Space>
-                        <Button icon={<CloudDownloadOutlined />} onClick={() => setMemoryRestoreOpen(true)}>
-                            从云端恢复
-                        </Button>
-                        <Button icon={<CloudUploadOutlined />} loading={baiduBusy === 'memory-backup'} onClick={backupMemoryToCloud}>
-                            备份到云端
-                        </Button>
-                    </Space>
-                }
-            >
-                <div className="flex flex-col gap-5">
-                    <div className="grid grid-cols-3 gap-3">
-                        <Statistic className="text-center" title="默写单词" value={memorySummary.words} styles={{ content: { color: '#6652d1' } }} />
-                        <Statistic className="text-center" title="总次数" value={memorySummary.total} />
-                        <Statistic className="text-center" title="正确率" value={memoryPercent} suffix="%" styles={{ content: { color: '#52c41a' } }} />
-                    </div>
-                    <Divider className="!my-0" />
-                    <div className="grid grid-cols-3 gap-3">
-                        <Button icon={<ExportOutlined />} onClick={exportMemory}>
-                            导出记录
-                        </Button>
-                        <Button icon={<ImportOutlined />} onClick={importMemory}>
-                            导入记录
-                        </Button>
-                        <Button type="primary" onClick={() => navigate('/memory')}>
-                            开始默写
-                        </Button>
-                    </div>
-                </div>
-            </Card>
-
-            <Card
                 title="句子发音"
                 extra={
                     <Segmented
@@ -409,10 +245,10 @@ export default function Profile() {
                 }
                 extra={
                     <Space>
-                        <Button icon={<CloudDownloadOutlined />} onClick={() => setRestoreOpen(true)}>
+                        <Button icon={<CloudDownloadOutlined />} onClick={backup.handleOpenRestore}>
                             同步到本地
                         </Button>
-                        <Button icon={<CloudUploadOutlined />} loading={baiduBusy === 'progress-backup'} onClick={backupToCloud}>
+                        <Button icon={<CloudUploadOutlined />} loading={backup.uploading} onClick={backup.handleUpload}>
                             备份到云端
                         </Button>
                     </Space>
@@ -475,21 +311,7 @@ export default function Profile() {
                 <Input value={authCode} onChange={e => setAuthCode(e.target.value)} placeholder="粘贴百度授权码" />
             </Modal>
 
-            <CloudRestoreModal
-                open={restoreOpen}
-                kind="progress"
-                summarize={backupSummary}
-                onCancel={() => setRestoreOpen(false)}
-                onRestore={restoreProgress}
-            />
-
-            <CloudRestoreModal
-                open={memoryRestoreOpen}
-                kind="memory"
-                summarize={memoryBackupSummary}
-                onCancel={() => setMemoryRestoreOpen(false)}
-                onRestore={restoreMemory}
-            />
+            <CloudRestoreModal {...backup.restoreProps} />
         </div>
     );
 }

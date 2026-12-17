@@ -103,6 +103,22 @@ export const isReady = () => ready;
 // 单词当前状态(取最近一天): { status?, star?, date } | null
 export const getWordProgress = (bookId, word) => index[bookId]?.[word] ?? null;
 
+export const filterWordsByProgress = (words, filter) => {
+    if (filter === 'all') {
+        return words;
+    }
+    return words.filter(({ bookId, word }) => {
+        const progress = getWordProgress(bookId, word);
+        if (filter === 'star') {
+            return Boolean(progress?.star);
+        }
+        if (filter === 'unread') {
+            return !progress?.status;
+        }
+        return progress?.status === filter;
+    });
+};
+
 export const whenReady = () => {
     if (!readyPromise) {
         readyPromise = (async () => {
