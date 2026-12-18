@@ -3,8 +3,9 @@ import { QuestionCircleOutlined } from '@ant-design/icons';
 import { Card, Form, Input, Select, Space, Tooltip } from 'antd';
 import { useState } from 'react';
 
-// TTS 大模型 2.0 英语音色
+// TTS 大模型 2.0 音色, 温柔桃子排第一作默认
 const VOICES = [
+    { value: 'zh_female_tianmeitaozi_uranus_bigtts', label: '温柔桃子' },
     { value: 'en_female_mel_uranus_bigtts', label: 'Mel (美音女声, 教学)' },
     { value: 'en_male_kevin_uranus_bigtts', label: 'Kevin (美音男声, 教学)' },
     { value: 'en_female_myra_uranus_bigtts', label: 'Myra (美音女声, 教学)' },
@@ -14,9 +15,11 @@ const VOICES = [
     { value: 'en_female_dacey_uranus_bigtts', label: 'Dacey (美音女声)' },
     { value: 'en_male_tim_uranus_bigtts', label: 'Tim (美音男声)' }
 ];
+// 不区分口音的中文音色, 英音/美音列表都要带上
+const ACCENTLESS_VOICES = ['zh_female_tianmeitaozi_uranus_bigtts'];
 // 音色按口音分组, 单词发音的英音/美音分别从这里取
-const VOICES_UK = VOICES.filter(item => item.label.includes('英音'));
-const VOICES_US = VOICES.filter(item => item.label.includes('美音'));
+const VOICES_UK = VOICES.filter(item => item.label.includes('英音') || ACCENTLESS_VOICES.includes(item.value));
+const VOICES_US = VOICES.filter(item => item.label.includes('美音') || ACCENTLESS_VOICES.includes(item.value));
 const SPEEDS = [
     { value: -20, label: '偏慢' },
     { value: 0, label: '正常' },
