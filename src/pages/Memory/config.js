@@ -1,6 +1,6 @@
 export const ModeOptions = [
-    { label: '英译中', value: 'en2cn' },
     { label: '中译英', value: 'cn2en' },
+    { label: '英译中', value: 'en2cn' },
     { label: '混合', value: 'mix' }
 ];
 

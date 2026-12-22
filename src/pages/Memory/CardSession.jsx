@@ -3,7 +3,7 @@ import { recordAttempt } from '@/utils/memory';
 import { judgeAnswer, referenceOf } from '@/utils/memory-score';
 import { CheckCircleFilled, CloseCircleFilled, EyeOutlined, SoundOutlined } from '@ant-design/icons';
 import { Button, Input, Progress, Tag, Tooltip } from 'antd';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 
 const SourceLabels = { exact: '精确匹配', rule: '规则判分', llm: '大模型判分' };
 
@@ -50,6 +50,13 @@ export default function CardSession({ queue, mode, onBack, onFinish }) {
     const cardMode = mode === 'mix' ? (index % 2 === 0 ? 'en2cn' : 'cn2en') : mode;
     const phonetic = phoneticText(record);
     const percent = Math.round(((index + (result ? 1 : 0)) / queue.length) * 100);
+
+    // 中译英靠发音提示拼写, 换卡时自动播一次
+    useEffect(() => {
+        if (cardMode === 'cn2en') {
+            speak(record.word, 'us');
+        }
+    }, [cardMode, record]);
 
     const submit = async value => {
         if (judging || result) {

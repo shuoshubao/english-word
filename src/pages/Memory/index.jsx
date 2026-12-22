@@ -21,7 +21,7 @@ export default function Memory() {
     const [bookId, setBookId] = useState(null);
     const [scope, setScope] = useState('');
     const [wordsByScope, setWordsByScope] = useState(null);
-    const [mode, setMode] = useState('en2cn');
+    const [mode, setMode] = useState('cn2en');
     const [count, setCount] = useState(20);
     const [session, setSession] = useState(null);
     const [sessionKey, setSessionKey] = useState(0);
