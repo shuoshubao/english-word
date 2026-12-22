@@ -153,11 +153,20 @@ const matchFilter = (words, filter) => {
 
 const FILTER_VALUES = FILTERS.map(item => item.value);
 
+// 筛选记忆: 切换后写入 localStorage, 换词书或刷新后保持上次的选择
+const FILTER_KEY = 'EnglishWord:word-filter';
+
+const readSavedFilter = () => {
+    const saved = localStorage.getItem(FILTER_KEY);
+    return FILTER_VALUES.includes(saved) ? saved : 'all';
+};
+
 // 桌面版单词列表: 顶部工具栏 + antd Table(例句可展开)
 export default function WordListView({ words, filterable = true, showMeaningToggle = false, meaningKey }) {
     const state = useLearningState();
     const [searchParams, setSearchParams] = useSearchParams();
-    const filter = FILTER_VALUES.includes(searchParams.get('filter')) ? searchParams.get('filter') : 'all';
+    const [savedFilter, setSavedFilter] = useState(() => (filterable ? readSavedFilter() : 'all'));
+    const filter = FILTER_VALUES.includes(searchParams.get('filter')) ? searchParams.get('filter') : savedFilter;
     const [order, setOrder] = useState(words);
     const [page, setPage] = useState(1);
     const [pageSize, setPageSize] = useState(PAGE_SIZE);
@@ -375,6 +384,8 @@ export default function WordListView({ words, filterable = true, showMeaningTogg
                         value={filter}
                         options={FILTERS.map(item => ({ value: item.value, label: `${item.label} ${counts[item.value]}` }))}
                         onChange={value => {
+                            localStorage.setItem(FILTER_KEY, value);
+                            setSavedFilter(value);
                             setSearchParams(
                                 prev => {
                                     const next = new URLSearchParams(prev);
