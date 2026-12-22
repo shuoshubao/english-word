@@ -1,8 +1,9 @@
 import { stages } from '@/data/catalog';
-import { priorityOf } from '@/utils/memory';
+import { normalizeKey, priorityOf } from '@/utils/memory';
+import { useMemoryState } from '@/utils/useMemoryStore';
 import { useVocabularyCatalog } from '@/utils/useVocabularyCatalog';
 import { Button, Card, Empty, Segmented, Select, Spin, Statistic, Tag } from 'antd';
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import CardSession from './CardSession';
 import { MemoryRecordCard } from './MemoryRecordCard';
 import { CountOptions, ModeHints, ModeLabels, ModeOptions, ScopeOptions } from './config';
@@ -15,6 +16,7 @@ const formatDuration = ms => {
 
 export default function Memory() {
     const vocabularyCatalog = useVocabularyCatalog();
+    const memory = useMemoryState();
     const [stage, setStage] = useState('');
     const [bookId, setBookId] = useState(null);
     const [scope, setScope] = useState('');
@@ -26,6 +28,12 @@ export default function Memory() {
     const [summary, setSummary] = useState(null);
 
     const words = wordsByScope?.[scope];
+
+    // 这本书里已有默写记录的词数(记录按单词归一化, 跨词书共享)
+    const practiced = useMemo(() => {
+        const all = wordsByScope?.all ?? [];
+        return all.filter(item => memory.words?.[normalizeKey(item.word)]).length;
+    }, [wordsByScope, memory]);
 
     const handleChangeBook = value => {
         setBookId(value);
@@ -161,6 +169,11 @@ export default function Memory() {
                         options={bookOptions}
                         onChange={handleChangeBook}
                     />
+                    {wordsByScope ? (
+                        <div className="mt-2 text-sm text-[#666]">
+                            本书已默写 {practiced} / {wordsByScope.all.length} 词
+                        </div>
+                    ) : null}
                 </div>
 
                 <div>
