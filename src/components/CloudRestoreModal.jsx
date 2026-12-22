@@ -5,7 +5,7 @@ import { useEffect, useState } from 'react';
 
 const { Text } = Typography;
 const SummaryLimit = pLimit(5);
-const MaxFiles = 20;
+const MaxFiles = 10;
 
 // 备份文件按时间戳命名、写完不改, 同一 fsId 的内容固定, 下载结果可复用
 const BackupCache = new Map();
