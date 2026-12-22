@@ -19,8 +19,10 @@ export const ModeHints = {
     mix: '两种模式交替出现'
 };
 
+// value 为 0 表示当前范围的全部词
 export const CountOptions = [
     { label: '10 词', value: 10 },
     { label: '20 词', value: 20 },
-    { label: '50 词', value: 50 }
+    { label: '50 词', value: 50 },
+    { label: '全部', value: 0 }
 ];

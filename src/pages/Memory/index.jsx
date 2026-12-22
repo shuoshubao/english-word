@@ -66,7 +66,7 @@ export default function Memory() {
             return;
         }
         const sorted = [...words].sort((first, second) => priorityOf(second.word, mode) - priorityOf(first.word, mode));
-        startSession(sorted.slice(0, count), mode);
+        startSession(count ? sorted.slice(0, count) : sorted, mode);
     };
 
     const handleRetryWrong = () => {
@@ -198,7 +198,7 @@ export default function Memory() {
                             <Button type="primary" size="large" onClick={handleStart}>
                                 开始默写
                             </Button>
-                            <span className="text-sm text-[#666]">本次 {Math.min(count, words.length)} 词, 优先练习易错和久未默写的词</span>
+                            <span className="text-sm text-[#666]">本次 {count ? Math.min(count, words.length) : words.length} 词, 优先练习易错和久未默写的词</span>
                         </div>
                     </>
                 )}
