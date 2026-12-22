@@ -69,7 +69,7 @@ export default function Collection({ collection, emptyText }) {
                         onClick={() => openBook(book)}
                         className="cursor-pointer"
                         title={book.title}
-                        extra={<span className="text-xs text-[#333]">共 {book.total} 词</span>}
+                        extra={<span className="text-xs text-[#333]">{book.total}</span>}
                     >
                         <div className="flex flex-col items-center">
                             <span className="text-3xl font-semibold text-[#6652d1]">{book.count}</span>

@@ -68,7 +68,7 @@ export default function Library() {
                         onClick={() => navigate(`/book/${book.id}`)}
                         className="cursor-pointer"
                         title={book.title}
-                        extra={<span className="text-xs text-[#333]">共 {book.total} 词</span>}
+                        extra={<span className="text-xs text-[#333]">{book.total}</span>}
                     >
                         <Progress percent={book.percent} strokeColor="#6652d1" railColor="#ece9f8" />
                         <div className="flex justify-between mt-2 text-center">
