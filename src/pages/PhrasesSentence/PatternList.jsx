@@ -9,8 +9,7 @@ export default function PatternList({ patterns }) {
         const text = keyword.trim().toLowerCase();
         const map = new Map();
         patterns.forEach(item => {
-            const hit =
-                !text || item.title?.toLowerCase().includes(text) || item.category?.toLowerCase().includes(text);
+            const hit = !text || item.title?.toLowerCase().includes(text) || item.category?.toLowerCase().includes(text);
             if (!hit) {
                 return;
             }

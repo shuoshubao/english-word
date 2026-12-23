@@ -38,11 +38,15 @@ export default function Camin() {
         if (!text) {
             return groups ?? [];
         }
-        return (groups ?? []).map(group => {
-            const groupHit = group.name?.toLowerCase().includes(text) || group.desc?.toLowerCase().includes(text);
-            const children = groupHit ? group.children : group.children?.filter(child => child.name?.toLowerCase().includes(text) || child.desc?.toLowerCase().includes(text));
-            return children?.length ? { ...group, children } : null;
-        }).filter(Boolean);
+        return (groups ?? [])
+            .map(group => {
+                const groupHit = group.name?.toLowerCase().includes(text) || group.desc?.toLowerCase().includes(text);
+                const children = groupHit
+                    ? group.children
+                    : group.children?.filter(child => child.name?.toLowerCase().includes(text) || child.desc?.toLowerCase().includes(text));
+                return children?.length ? { ...group, children } : null;
+            })
+            .filter(Boolean);
     }, [groups, keyword]);
 
     if (failed) {
@@ -64,20 +68,19 @@ export default function Camin() {
         label: (
             <div className="flex flex-wrap items-center gap-2">
                 <span className="font-semibold text-[#1f1a33]">{group.name}</span>
-                <Text type="secondary" className="text-xs">{group.desc}</Text>
-                <Tag bordered={false} className="text-xs">{group.children?.length ?? 0}</Tag>
+                <Text type="secondary" className="text-xs">
+                    {group.desc}
+                </Text>
+                <Tag bordered={false} className="text-xs">
+                    {group.children?.length ?? 0}
+                </Tag>
             </div>
         ),
         children: (
             <div className="flex flex-col gap-1">
                 {group.children?.map(child => (
                     <div key={child.name} className="flex items-start gap-2 py-1 border-b border-[#f0f0f0] last:border-b-0">
-                        <Button
-                            type="text"
-                            size="small"
-                            icon={<SoundOutlined />}
-                            onClick={() => speak(child.name)}
-                        />
+                        <Button type="text" size="small" icon={<SoundOutlined />} onClick={() => speak(child.name)} />
                         <span className="font-medium text-[#1f1a33] shrink-0 min-w-20">{child.name}</span>
                         <span className="text-sm text-[#555]">{child.desc}</span>
                     </div>
@@ -89,14 +92,10 @@ export default function Camin() {
     return (
         <div className="flex flex-col gap-4">
             <div className="flex flex-wrap items-center gap-3">
-                <Input.Search
-                    className="max-w-sm"
-                    placeholder="搜索词根或单词"
-                    allowClear
-                    value={keyword}
-                    onChange={event => setKeyword(event.target.value)}
-                />
-                <span className="text-xs text-[#333]">共 {groups.length} 组词根 / {wordCount} 个单词{keyword ? ` · 命中 ${filtered.length} 组` : ''}</span>
+                <Input.Search className="max-w-sm" placeholder="搜索词根或单词" allowClear value={keyword} onChange={event => setKeyword(event.target.value)} />
+                <span className="text-xs text-[#333]">
+                    共 {groups.length} 组词根 / {wordCount} 个单词{keyword ? ` · 命中 ${filtered.length} 组` : ''}
+                </span>
             </div>
 
             {items.length ? <Collapse ghost items={items} /> : <Empty className="py-10" description="没有匹配的词根或单词" />}

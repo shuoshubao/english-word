@@ -178,14 +178,7 @@ export default function Memory() {
             <div className="flex flex-col gap-5">
                 <div>
                     <div className="mb-2">阶段</div>
-                    <Segmented
-                        block
-                        aria-label="阶段"
-                        classNames={{ label: 'px-1!' }}
-                        options={stages}
-                        value={stage}
-                        onChange={handleChangeStage}
-                    />
+                    <Segmented block aria-label="阶段" classNames={{ label: 'px-1!' }} options={stages} value={stage} onChange={handleChangeStage} />
                 </div>
 
                 <div>
@@ -254,7 +247,9 @@ export default function Memory() {
                             <Button type="primary" size="large" onClick={handleStart}>
                                 开始默写
                             </Button>
-                            <span className="text-sm text-[#666]">本次 {count ? Math.min(count, words.length) : words.length} 词, 优先练习易错和久未默写的词</span>
+                            <span className="text-sm text-[#666]">
+                                本次 {count ? Math.min(count, words.length) : words.length} 词, 优先练习易错和久未默写的词
+                            </span>
                         </div>
                     </>
                 )}

@@ -59,7 +59,15 @@ const titleOf = (pathname, vocabularyCatalog) => {
             return book ? book.title : '词书';
         }
         case 'topics': {
-            const titles = { topic: '主题分类', special: '特殊单词', roots: '词缀', collocations: '固定搭配', irregulars: '不规则动词', 'phrases-sentence': '高中英语短语与句型', camin: '速记2000单词' };
+            const titles = {
+                topic: '主题分类',
+                special: '特殊单词',
+                roots: '词缀',
+                collocations: '固定搭配',
+                irregulars: '不规则动词',
+                'phrases-sentence': '高中英语短语与句型',
+                camin: '速记2000单词'
+            };
             const section = parts[1];
             const raw = dec(parts[2]);
             if (!section) {

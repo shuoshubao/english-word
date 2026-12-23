@@ -105,13 +105,7 @@ export default function PhraseList({ phrases }) {
     return (
         <div className="flex flex-col gap-3">
             <div className="flex flex-wrap items-center gap-3">
-                <Input.Search
-                    className="max-w-sm"
-                    placeholder="搜索短语或释义"
-                    allowClear
-                    value={keyword}
-                    onChange={handleChangeKeyword}
-                />
+                <Input.Search className="max-w-sm" placeholder="搜索短语或释义" allowClear value={keyword} onChange={handleChangeKeyword} />
                 <Select className="w-36" options={unitOptions} value={unit} onChange={handleChangeUnit} />
                 <Dropdown menu={{ items: ShuffleMenuItems, onClick: handleShuffleMenu }} trigger={['click']}>
                     <Button size="small" icon={<SwapOutlined />}>
@@ -139,14 +133,7 @@ export default function PhraseList({ phrases }) {
                         }}
                     />
                     <div className="flex justify-end">
-                        <Pagination
-                            size="small"
-                            current={page}
-                            pageSize={PageSize}
-                            total={filtered.length}
-                            showSizeChanger={false}
-                            onChange={setPage}
-                        />
+                        <Pagination size="small" current={page} pageSize={PageSize} total={filtered.length} showSizeChanger={false} onChange={setPage} />
                     </div>
                 </>
             ) : (

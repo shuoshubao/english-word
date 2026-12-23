@@ -14,9 +14,7 @@ export default function ExamList({ phrases, patterns }) {
 
     // id 固定为原始顺序, 乱序/翻页后作答记录不会错位
     const questions = useMemo(() => {
-        return [...phrases, ...patterns]
-            .flatMap(item => item.exam?.questions ?? [])
-            .map((item, index) => ({ ...item, id: index }));
+        return [...phrases, ...patterns].flatMap(item => item.exam?.questions ?? []).map((item, index) => ({ ...item, id: index }));
     }, [phrases, patterns]);
 
     // 乱序全部: 打乱整个题库再分页, 翻页保持乱序

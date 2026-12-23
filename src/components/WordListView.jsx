@@ -1,7 +1,17 @@
 import { speak, speakSentence } from '@/utils/audio';
 import { filterWordsByProgress, getWordProgress, setKnowledge, toggleStar } from '@/utils/state';
 import { useLearningState } from '@/utils/useStore';
-import { DislikeFilled, DislikeOutlined, HeartFilled, HeartOutlined, LikeFilled, LikeOutlined, RightOutlined, ShakeOutlined, SoundOutlined } from '@ant-design/icons';
+import {
+    DislikeFilled,
+    DislikeOutlined,
+    HeartFilled,
+    HeartOutlined,
+    LikeFilled,
+    LikeOutlined,
+    RightOutlined,
+    ShakeOutlined,
+    SoundOutlined
+} from '@ant-design/icons';
 import { Button, Listy, message, Progress, Segmented, Space, Table, Tag, Tooltip } from 'antd';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
