@@ -33,12 +33,14 @@ export default function Camin() {
         };
     }, []);
 
+    const indexed = useMemo(() => (groups ?? []).map((group, index) => ({ ...group, index })), [groups]);
+
     const filtered = useMemo(() => {
         const text = keyword.trim().toLowerCase();
         if (!text) {
-            return groups ?? [];
+            return indexed;
         }
-        return (groups ?? [])
+        return indexed
             .map(group => {
                 const groupHit = group.name?.toLowerCase().includes(text) || group.desc?.toLowerCase().includes(text);
                 const children = groupHit
@@ -47,7 +49,7 @@ export default function Camin() {
                 return children?.length ? { ...group, children } : null;
             })
             .filter(Boolean);
-    }, [groups, keyword]);
+    }, [indexed, keyword]);
 
     if (failed) {
         return <Empty className="py-20" description="数据加载失败, 请检查网络后重试" />;
@@ -64,7 +66,7 @@ export default function Camin() {
     const wordCount = groups.reduce((total, group) => total + (group.children?.length ?? 0), 0);
 
     const items = filtered.map(group => ({
-        key: group.name,
+        key: String(group.index),
         label: (
             <div className="flex flex-wrap items-center gap-2">
                 <span className="font-semibold text-[#1f1a33]">{group.name}</span>
