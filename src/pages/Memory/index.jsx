@@ -1,13 +1,16 @@
 import { stages } from '@/data/catalog';
 import { normalizeKey, priorityOf } from '@/utils/memory';
+import { filterWordsByProgress } from '@/utils/state';
+import { useLearningState } from '@/utils/useStore';
 import { useMemoryState } from '@/utils/useMemoryStore';
 import { useVocabularyCatalog } from '@/utils/useVocabularyCatalog';
+import { ensureStages, getBookWords } from '@/utils/words';
 import { Button, Card, Empty, Segmented, Select, Spin, Statistic, Tag } from 'antd';
 import { useEffect, useMemo, useState } from 'react';
 import CardSession from './CardSession';
 import { MemoryRecordCard } from './MemoryRecordCard';
 import { CountOptions, ModeHints, ModeLabels, ModeOptions, ScopeOptions } from './config';
-import { loadScopeWords } from './words';
+import { loadScopeWords, uniqueWords } from './words';
 
 const formatDuration = ms => {
     const seconds = Math.round(ms / 1000);
@@ -16,11 +19,13 @@ const formatDuration = ms => {
 
 export default function Memory() {
     const vocabularyCatalog = useVocabularyCatalog();
+    const state = useLearningState();
     const memory = useMemoryState();
     const [stage, setStage] = useState('');
     const [bookId, setBookId] = useState(null);
     const [scope, setScope] = useState('');
     const [wordsByScope, setWordsByScope] = useState(null);
+    const [stageBookIds, setStageBookIds] = useState(null);
     const [mode, setMode] = useState('cn2en');
     const [count, setCount] = useState(20);
     const [session, setSession] = useState(null);
@@ -29,11 +34,40 @@ export default function Memory() {
 
     const words = wordsByScope?.[scope];
 
-    // 这本书里已有默写记录的词数(记录按单词归一化, 跨词书共享)
-    const practiced = useMemo(() => {
-        const all = wordsByScope?.all ?? [];
-        return all.filter(item => memory.words?.[normalizeKey(item.word)]).length;
-    }, [wordsByScope, memory]);
+    // 下拉里要直接看到每本书的进度, 所以把当前阶段的书全部加载(有内存缓存)
+    useEffect(() => {
+        if (!stage) {
+            setStageBookIds(null);
+            return;
+        }
+        let alive = true;
+        setStageBookIds(null);
+        ensureStages([stage]).then(() => {
+            if (alive) {
+                setStageBookIds(vocabularyCatalog.filter(item => item.stage === stage).map(item => item.id));
+            }
+        });
+        return () => {
+            alive = false;
+        };
+    }, [stage, vocabularyCatalog]);
+
+    // 每本书的进度: 默写记录按单词归一化, 跨词书共享
+    const bookStats = useMemo(() => {
+        const stats = {};
+        (stageBookIds ?? []).forEach(id => {
+            const list = uniqueWords(getBookWords(id));
+            stats[id] = {
+                total: list.length,
+                practiced: list.filter(item => memory.words?.[normalizeKey(item.word)]).length,
+                unknown: filterWordsByProgress(list, 'unknown').length,
+                star: filterWordsByProgress(list, 'star').length,
+                unread: filterWordsByProgress(list, 'unread').length,
+                known: filterWordsByProgress(list, 'known').length
+            };
+        });
+        return stats;
+    }, [stageBookIds, memory, state]);
 
     const handleChangeBook = value => {
         setBookId(value);
@@ -133,7 +167,7 @@ export default function Memory() {
     const bookOptions = vocabularyCatalog
         .filter(item => item.stage === stage)
         .map(item => {
-            return { value: item.id, label: item.title };
+            return { value: item.id, label: item.title, stats: bookStats[item.id] ?? null };
         });
     const scopeOptions = ScopeOptions.map(({ label, value }) => {
         return { value, label: wordsByScope ? `${label} (${wordsByScope[value].length})` : label };
@@ -164,16 +198,25 @@ export default function Memory() {
                         className="w-full"
                         placeholder={stage ? '请选择书籍' : '请先选择阶段'}
                         disabled={!stage}
-                        loading={!vocabularyCatalog.length}
+                        loading={!vocabularyCatalog.length || (Boolean(stage) && !stageBookIds)}
                         value={bookId}
                         options={bookOptions}
                         onChange={handleChangeBook}
+                        optionRender={option => {
+                            const { stats } = option.data;
+                            return (
+                                <div className="flex flex-col">
+                                    <span>{option.data.label}</span>
+                                    {stats ? (
+                                        <span className="text-xs text-[#666]">
+                                            已默写 {stats.practiced}/{stats.total} · 生词 {stats.unknown} · 收藏 {stats.star} · 未读 {stats.unread} · 认识{' '}
+                                            {stats.known}
+                                        </span>
+                                    ) : null}
+                                </div>
+                            );
+                        }}
                     />
-                    {wordsByScope ? (
-                        <div className="mt-2 text-sm text-[#666]">
-                            本书已默写 {practiced} / {wordsByScope.all.length} 词
-                        </div>
-                    ) : null}
                 </div>
 
                 <div>

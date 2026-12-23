@@ -3,7 +3,7 @@ import { filterWordsByProgress, whenReady } from '@/utils/state';
 import { ensureBookWords } from '@/utils/words';
 import { ScopeOptions } from './config';
 
-const uniqueWords = words => {
+export const uniqueWords = words => {
     const seen = new Set();
     return words.filter(item => {
         const key = normalizeKey(item.word);
