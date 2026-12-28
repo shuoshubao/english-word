@@ -14,7 +14,8 @@ const ENTRIES = [
         to: '/topics/phrases-sentence',
         background: 'linear-gradient(135deg, #e85d75, #f59aa8)'
     },
-    { title: '速记2000单词', sub: '初阶+高阶 · 359 组 / 3012 词', to: '/topics/camin', background: 'linear-gradient(135deg, #d4762b, #edab6b)' }
+    { title: '速记2000单词', sub: '初阶+高阶 · 359 组 / 3012 词', to: '/topics/camin', background: 'linear-gradient(135deg, #d4762b, #edab6b)' },
+    { title: '70篇短文核心词汇', sub: '短文语境记忆 · 1600 核心词分级词表', to: '/topics/essays70', background: 'linear-gradient(135deg, #4b8de3, #8ab6f5)' }
 ];
 
 export default function Topics() {

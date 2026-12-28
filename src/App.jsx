@@ -3,6 +3,7 @@ import Camin from '@/pages/Camin';
 import Collection from '@/pages/Collection';
 import CollectionDetail from '@/pages/CollectionDetail';
 import Collocations from '@/pages/Collocations';
+import Essays70 from '@/pages/Essays70';
 import Irregulars from '@/pages/Irregulars';
 import Library from '@/pages/Library';
 import Memory from '@/pages/Memory';
@@ -66,7 +67,8 @@ const titleOf = (pathname, vocabularyCatalog) => {
                 collocations: '固定搭配',
                 irregulars: '不规则动词',
                 'phrases-sentence': '高中英语短语与句型',
-                camin: '速记2000单词'
+                camin: '速记2000单词',
+                essays70: '70篇短文核心词汇'
             };
             const section = parts[1];
             const raw = dec(parts[2]);
@@ -161,6 +163,7 @@ export default function App() {
                 <Route path="/topics/collocations/:level" element={<Book mode="collocation" />} />
                 <Route path="/topics/phrases-sentence" element={<PhrasesSentence />} />
                 <Route path="/topics/camin" element={<Camin />} />
+                <Route path="/topics/essays70" element={<Essays70 />} />
                 <Route path="/topics/irregulars" element={<Irregulars />} />
                 <Route path="/profile" element={<Profile />} />
                 <Route path="/book/:stage/:name" element={<Book mode="book" />} />

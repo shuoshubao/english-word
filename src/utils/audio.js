@@ -38,6 +38,10 @@ const playByKey = async (key, load, onEnd, onError) => {
             let blob;
             try {
                 blob = await load();
+                // 空音频 blob 会让浏览器对 blob: 发起的 Range 请求返回 416 (ERR_REQUEST_RANGE_NOT_SATISFIABLE)
+                if (!blob || !blob.size) {
+                    throw new Error('音频内容为空');
+                }
             } catch (error) {
                 inflight.delete(key);
                 console.warn('音频加载失败', error);
