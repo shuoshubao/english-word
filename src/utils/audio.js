@@ -11,6 +11,7 @@ const youdaoUrl = (word, accent) => `${PROXY}/youdao/dictvoice?audio=${encodeURI
 const baiduTranslateUrl = (word, accent) => `${PROXY}/fanyi/gettts?lan=${accent === 'uk' ? 'uk' : 'en'}&text=${encodeURIComponent(word)}&spd=3&source=web`;
 
 let current = null; // 当前播放中的 Audio
+let generation = 0; // 播放代次, 停止后递增以丢弃仍在下载中的旧音频
 const blobCache = new Map(); // url -> objectURL(同一 URL 复用, 不重复请求; 会话内保留, 不 revoke)
 const inflight = new Set(); // 正在下载的去重, 连点同一句只发一次
 
@@ -25,10 +26,17 @@ const stopCurrent = () => {
     }
 };
 
+// 停止当前播放, 并作废尚未返回的下发请求
+export const stopAudio = () => {
+    generation += 1;
+    stopCurrent();
+};
+
 // 统一播放: key 命中缓存直接播; load() 负责产出音频 blob
 const playByKey = async (key, load, onEnd, onError) => {
     try {
         stopCurrent();
+        const token = generation;
         let objectUrl = blobCache.get(key);
         if (!objectUrl) {
             if (inflight.has(key)) {
@@ -56,6 +64,9 @@ const playByKey = async (key, load, onEnd, onError) => {
             objectUrl = URL.createObjectURL(new Blob([blob], { type: 'audio/mpeg' }));
             blobCache.set(key, objectUrl);
             inflight.delete(key);
+        }
+        if (token !== generation) {
+            return;
         }
         const audio = new Audio(objectUrl);
         current = audio;
@@ -138,6 +149,20 @@ const wordVoiceOf = (source, info, accent) => {
 
 const ttsWordKey = (source, accent, info, word) => `word-${source}-${accent}-${ttsCredentials(source, info)}-${word}`;
 
+// 校验句子 TTS 配置, 未配置时提示并返回空
+export const checkSentenceTtsConfig = (sourceOverride) => {
+    const source = sourceOverride || getSentenceTtsSource();
+    const info = readSentenceTtsInfo(source);
+    if (!hasSentenceTtsConfig(source, info)) {
+        Modal.error({
+            title: '未配置TTS',
+            content: `请先到「我的 - 句子发音」配置${source === 'baidu' ? '百度TTS' : '豆包TTS'}的必填项`
+        });
+        return null;
+    }
+    return { source, info };
+};
+
 // 英文句子(例句/调试句)朗读: 按当前音源走百度或豆包, 失败不回退
 // 缓存由 playByKey 统一处理, key 含音源+凭证+音色+语速+文本, 命中不再请求接口.
 export const speakSentence = (text, onEnd, onError, sourceOverride) => {
@@ -147,18 +172,14 @@ export const speakSentence = (text, onEnd, onError, sourceOverride) => {
         }
         return;
     }
-    const source = sourceOverride || getSentenceTtsSource();
-    const info = readSentenceTtsInfo(source);
-    if (!hasSentenceTtsConfig(source, info)) {
-        Modal.error({
-            title: '未配置TTS',
-            content: `请先到「我的 - 句子发音」配置${source === 'baidu' ? '百度TTS' : '豆包TTS'}的必填项`
-        });
+    const config = checkSentenceTtsConfig(sourceOverride);
+    if (!config) {
         if (onEnd) {
             onEnd();
         }
         return;
     }
+    const { source, info } = config;
     const key = `tts-${source}-${ttsCredentials(source, info)}-${text}`;
     playByKey(key, () => synthesizeSentence(text, source, info), onEnd, onError);
 };
@@ -171,18 +192,14 @@ export const speakSsml = (ssml, onEnd, onError, sourceOverride) => {
         }
         return;
     }
-    const source = sourceOverride || getSentenceTtsSource();
-    const info = readSentenceTtsInfo(source);
-    if (!hasSentenceTtsConfig(source, info)) {
-        Modal.error({
-            title: '未配置TTS',
-            content: `请先到「我的 - 句子发音」配置${source === 'baidu' ? '百度TTS' : '豆包TTS'}的必填项`
-        });
+    const config = checkSentenceTtsConfig(sourceOverride);
+    if (!config) {
         if (onEnd) {
             onEnd();
         }
         return;
     }
+    const { source, info } = config;
     // 百度 SSML 语速固定为 0, 缓存 key 用标记与其他语速隔离
     const speedMark = source === 'baidu' ? 'spd0' : 'default';
     const key = `ssml-${source}-${speedMark}-${ttsCredentials(source, info)}-${ssml}`;

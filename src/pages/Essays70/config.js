@@ -10,3 +10,5 @@ export const LevelMeta = {
     medium: { label: '中频', color: '#3b73d6', bg: '#e8f0fe' },
     basic: { label: '基础', color: '#2f9e67', bg: '#e8f7ef' }
 };
+
+export const SentenceAbbreviations = new Set(['mr', 'mrs', 'ms', 'dr', 'st', 'jr', 'sr', 'etc', 'u.s', 'u.k', 'a.m', 'p.m', 'vs', 'no']);

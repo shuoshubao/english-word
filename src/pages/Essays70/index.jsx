@@ -1,9 +1,9 @@
 import essays from '@/data/essays70/index.json';
-import { speak } from '@/utils/audio';
-import { LeftOutlined, RightOutlined, SoundOutlined } from '@ant-design/icons';
+import { checkSentenceTtsConfig, speak, speakSentence, stopAudio } from '@/utils/audio';
+import { LeftOutlined, RightOutlined, SoundOutlined, StopOutlined } from '@ant-design/icons';
 import { Button, Card, Empty, Segmented, Select, Space, Switch, Tag, Typography } from 'antd';
-import { useState } from 'react';
-import { LevelMeta, LevelOptions } from './config.js';
+import { useEffect, useRef, useState } from 'react';
+import { LevelMeta, LevelOptions, SentenceAbbreviations } from './config.js';
 
 const { Text, Title } = Typography;
 
@@ -26,11 +26,49 @@ const renderHighlighted = (text, levelMap, enabled) => {
     });
 };
 
+const renderParagraphs = (text, renderContent = paragraph => paragraph) => {
+    return text.split('\n\n').map((paragraph, index) => {
+        return <p key={index} className={index > 0 ? 'mt-3' : undefined}>{renderContent(paragraph)}</p>;
+    });
+};
+
+// 按段落拆句, 去掉括号内中文注释; 缩写与人名首字母不视为句末
+const splitIntoSentences = text => {
+    return text.split('\n\n').flatMap(paragraph => {
+        const clean = paragraph.replace(/\([^)]*\)/g, '').replace(/\s+/g, ' ').trim();
+        if (!clean) {
+            return [];
+        }
+        const sentences = [];
+        let start = 0;
+        const pattern = /[.!?]+["']?(?=\s|$)/g;
+        let match = pattern.exec(clean);
+        while (match) {
+            const end = match.index + match[0].length;
+            const sentence = clean.slice(start, end).trim();
+            const bare = sentence.replace(/["']+$/, '');
+            const lastWord = bare.match(/([A-Za-z.]+)\.$/)?.[1]?.toLowerCase();
+            if (!SentenceAbbreviations.has(lastWord) && !/\b[A-Z]\.$/.test(bare)) {
+                sentences.push(sentence);
+                start = end;
+            }
+            match = pattern.exec(clean);
+        }
+        const rest = clean.slice(start).trim();
+        if (rest) {
+            sentences.push(rest);
+        }
+        return sentences;
+    });
+};
+
 export default function Essays70() {
     const [currentId, setCurrentId] = useState(1);
     const [level, setLevel] = useState('all');
     const [showChinese, setShowChinese] = useState(true);
     const [showHighlight, setShowHighlight] = useState(true);
+    const [reading, setReading] = useState(false);
+    const readingRef = useRef(false);
 
     const current = essays.find(essay => essay.id === currentId) ?? essays[0];
     const currentIndex = essays.findIndex(essay => essay.id === current.id);
@@ -49,17 +87,77 @@ export default function Essays70() {
         basic: (current?.words ?? []).filter(item => item.level === 'basic').length
     };
 
+    const stopReading = () => {
+        readingRef.current = false;
+        stopAudio();
+        setReading(false);
+    };
+
+    // 一句读完再请求下一句, 中途停止/切换/刷新都不会再发起后续请求
+    const readSentences = sentences => {
+        let index = 0;
+        const speakNext = () => {
+            if (!readingRef.current) {
+                return;
+            }
+            if (index >= sentences.length) {
+                readingRef.current = false;
+                setReading(false);
+                return;
+            }
+            const sentence = sentences[index];
+            speakSentence(
+                sentence,
+                () => {
+                    if (!readingRef.current) {
+                        return;
+                    }
+                    index += 1;
+                    speakNext();
+                },
+                () => {
+                    readingRef.current = false;
+                    setReading(false);
+                }
+            );
+        };
+        readingRef.current = true;
+        setReading(true);
+        speakNext();
+    };
+
+    const handleToggleRead = () => {
+        if (reading) {
+            stopReading();
+            return;
+        }
+        if (!checkSentenceTtsConfig()) {
+            return;
+        }
+        readSentences(splitIntoSentences(current.english));
+    };
+
     const handleSelect = id => {
+        stopReading();
         setCurrentId(id);
     };
 
     const handlePrev = () => {
+        stopReading();
         setCurrentId(essays[(currentIndex - 1 + essays.length) % essays.length].id);
     };
 
     const handleNext = () => {
+        stopReading();
         setCurrentId(essays[(currentIndex + 1) % essays.length].id);
     };
+
+    useEffect(() => {
+        return () => {
+            readingRef.current = false;
+            stopAudio();
+        };
+    }, []);
 
     if (!current) {
         return <Empty className="py-20" description="暂无短文数据" />;
@@ -89,11 +187,17 @@ export default function Essays70() {
             </div>
 
             <Card styles={{ body: { padding: '20px 24px' } }}>
-                <div className="text-sm text-[#6652d1] font-semibold mb-1">C{current.id}</div>
-                <Title level={4} style={{ margin: 0 }}>
-                    {current.title}
-                </Title>
-                {showChinese ? <div className="text-sm text-[#666] mt-1">{current.titleZh}</div> : null}
+                <div className="flex items-start justify-between gap-3">
+                    <div className="min-w-0">
+                        <Title level={4} style={{ margin: 0 }}>
+                            {current.title}
+                        </Title>
+                        {showChinese ? <div className="text-sm text-[#666] mt-1">{current.titleZh}</div> : null}
+                    </div>
+                    <Button type="text" size="small" icon={reading ? <StopOutlined /> : <SoundOutlined />} onClick={handleToggleRead}>
+                        {reading ? '停止' : '朗读'}
+                    </Button>
+                </div>
                 <div className="flex flex-wrap gap-2 mt-2">
                     <Tag color="error" bordered={false}>
                         高频 {counts.high}
@@ -106,9 +210,9 @@ export default function Essays70() {
                     </Tag>
                 </div>
                 <div className="my-4 border-t border-[#f0f0f5]" />
-                <div className="text-base leading-8 text-[#262238] whitespace-pre-line">{renderHighlighted(current.english, levelMap, showHighlight)}</div>
+                <div className="text-base leading-8 text-[#262238]">{renderParagraphs(current.english, paragraph => renderHighlighted(paragraph, levelMap, showHighlight))}</div>
                 {showChinese ? (
-                    <div className="mt-5 pt-4 border-t border-[#f0f0f5] text-sm leading-7 text-[#555] whitespace-pre-line">{current.chinese}</div>
+                    <div className="mt-5 pt-4 border-t border-[#f0f0f5] text-sm leading-7 text-[#555]">{renderParagraphs(current.chinese)}</div>
                 ) : null}
             </Card>
 
