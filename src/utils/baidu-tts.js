@@ -1,11 +1,8 @@
 // 百度智能云 TTS(短文本在线合成 text2audio), 用于整句朗读与 SSML 调试.
-// 本地走 Vite 代理(/baidu-aip /baidu-tts), 线上走 Vercel 转发(/aip /bdaitts).
 // 凭证: API Key / Secret Key 从百度智能云控制台获取, 与百度网盘开放平台是两套.
 const VERCEL_PROXY = 'https://truethy.vercel.app';
-const isLocal = window.location.hostname === 'localhost';
-const PREFIX = { aip: '/baidu-aip', tts: '/baidu-tts' };
-const TARGET = { aip: 'aip', tts: 'bdaitts' };
-const apiBase = key => (isLocal ? PREFIX[key] : `${VERCEL_PROXY}/${TARGET[key]}`);
+const API_AIP = `${VERCEL_PROXY}/aip`;
+const API_TTS = `${VERCEL_PROXY}/bdaitts`;
 
 const INFO_KEY = 'BaiduTtsInfo';
 const TOKEN_KEY = 'BaiduTtsToken';
@@ -55,7 +52,7 @@ const getAccessToken = async info => {
         client_id: info.apiKey,
         client_secret: info.secretKey
     });
-    const res = await fetch(`${apiBase('aip')}/oauth/2.0/token?${params}`);
+    const res = await fetch(`${API_AIP}/oauth/2.0/token?${params}`);
     if (!res.ok) {
         throw new Error(`获取 token 失败 (HTTP ${res.status})`);
     }
@@ -93,7 +90,7 @@ export const synthesize = async (text, info, { ssml = false, lang = 'zh' } = {})
     if (ssml) {
         body.set('xml', '1');
     }
-    const res = await fetch(`${apiBase('tts')}/text2audio`, {
+    const res = await fetch(`${API_TTS}/text2audio`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
         body

@@ -1,7 +1,6 @@
 // 豆包 TTS 大模型 2.0 (V3 SSE), 例句朗读与调试卡片共用
 const VERCEL_PROXY = 'https://truethy.vercel.app';
-const isLocal = window.location.hostname === 'localhost';
-const API = isLocal ? '/doubao-tts/api/v3/tts/unidirectional/sse' : `${VERCEL_PROXY}/doubaotts/api/v3/tts/unidirectional/sse`;
+const API = `${VERCEL_PROXY}/doubaotts/api/v3/tts/unidirectional/sse`;
 
 export const DOUBAO_INFO_KEY = 'DoubaoTtsInfo';
 export const DEFAULT_VOICE = 'zh_female_tianmeitaozi_uranus_bigtts';

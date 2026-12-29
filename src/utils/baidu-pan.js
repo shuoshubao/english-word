@@ -1,20 +1,16 @@
-// 百度网盘同步: 本地走 Vite 代理, 线上走 Vercel 转发
+// 百度网盘同步
 // 应用根目录 /apps/EnglishWord, 进度存其下 progress/, 默写记录存 memory/, 文件名: <毫秒时间戳>.json
 import { createBackup } from './backup-file';
 
 const VERCEL_PROXY = 'https://truethy.vercel.app';
 export const isLocal = window.location.hostname === 'localhost';
-// 本地前缀对应 vite.config.js 的 proxy, 线上 target 对应 Vercel proxy/config.js
-const API_PREFIX = { pan: '/baidu-api', upload: '/baidu-upload' };
-const API_TARGET = { pan: 'baidupan', upload: 'baiduupload' };
-const apiBase = key => (isLocal ? API_PREFIX[key] : `${VERCEL_PROXY}/${API_TARGET[key]}`);
-const NETDISK = `${apiBase('pan')}/rest/2.0/xpan`;
-const UPLOAD = `${apiBase('upload')}/rest/2.0/pcs`;
+const NETDISK = `${VERCEL_PROXY}/baidupan/rest/2.0/xpan`;
+const UPLOAD = `${VERCEL_PROXY}/baiduupload/rest/2.0/pcs`;
 // 授权 URL 与 token 换取走服务端专用端点, 密钥不下发浏览器
 const PAN_AUTH_URL = `${VERCEL_PROXY}/pan-auth-url`;
 const PAN_TOKEN_URL = `${VERCEL_PROXY}/pan-token`;
 // dlink 会 302 到 CDN 域名(无 CORS 头), 交给服务端代理跟随重定向后再返回
-const DL = isLocal ? '/baidu-dl' : `${VERCEL_PROXY}/dl`;
+const DL = `${VERCEL_PROXY}/dl`;
 const APP_DIR = '/apps/EnglishWord';
 // 备份按用途分目录: progress 学习进度, memory 默写记录
 const dirOf = kind => `${APP_DIR}/${kind === 'memory' ? 'memory' : 'progress'}`;
